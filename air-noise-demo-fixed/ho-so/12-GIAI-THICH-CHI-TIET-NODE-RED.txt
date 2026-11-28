@@ -1,0 +1,523 @@
+NOISEWATCH - GIẢI THÍCH CHI TIẾT NODE-RED VÀ CÁCH MÔ HÌNH HOẠT ĐỘNG
+Đối chiếu code hiện tại ngày 28/11/2026
+
+Thành viên:
+  Bùi Đức Duy - 2001230111
+  Phạm Qui Dân - 2001230096
+  Huỳnh Minh Đức - 2001230184
+
+Tài liệu dành cho người mới. Đọc phần 1-6 để hiểu luồng, phần 7-13 để
+hiểu thuật toán, phần 14-20 để thực hành và chuẩn bị thuyết trình.
+
+1. NHÌN TOÀN BỘ MÔ HÌNH TRƯỚC
+=============================
+
+Hệ thống có bốn trạm được cấu hình:
+  N01: Khu vực tuyến đường.
+  N02: Khu vực dân cư.
+  N03: Khu vực trường học.
+  N04: Khu vực bệnh viện.
+
+Mỗi trạm ESP32 chạy trong Wokwi. Biến trở tạo đầu vào mô phỏng mức ồn.
+ESP32 điều khiển LED, OLED, còi và gửi số liệu qua mạng.
+
+Đường số liệu đi lên:
+  ESP32 Wokwi -> broker MQTT -> Node-RED -> API -> web NoiseWatch.
+
+Đường lệnh đi xuống:
+  Người dùng trên web -> API -> Node-RED -> broker MQTT -> ESP32.
+
+Đường phản hồi sau lệnh:
+  ESP32 -> broker MQTT -> Node-RED -> cập nhật kết quả cho web.
+
+Phần trung gian chính là Node-RED cùng node xử lý riêng của NoiseWatch.
+Nhóm hiện chưa chế tạo bộ đo ESP32 vật lý. Số dB* từ biến trở là số mô
+phỏng. Chế độ mic laptop thu tín hiệu thật tại laptop nhưng dùng dBFS.
+
+2. PHÂN BIỆT NHỮNG THỨ DỄ NHẦM
+==============================
+
+Node.js: môi trường chạy JavaScript phía máy chủ.
+Node-RED: phần mềm xây dựng ứng dụng bằng flow, chạy trên nền Node.js.
+Node trong flow: một khối thực hiện một công việc, không phải một ESP32.
+Flow: các node và dây nối mô tả đường xử lý thông điệp.
+Wokwi: môi trường mô phỏng mạch và firmware ESP32.
+MQTT: giao thức gửi/nhận thông điệp theo topic.
+Broker: máy chủ trung chuyển MQTT, ở đây mặc định dùng HiveMQ công cộng.
+API: đường giao tiếp để web hỏi trạng thái hoặc gửi yêu cầu điều khiển.
+Dashboard: giao diện người dùng xem số đo, trạm và lịch sử.
+
+Mở Node-RED không tự mở Wokwi. Chọn N03 trên web cũng không tự tạo ESP32
+N03. Muốn N03 có mẫu mới thì phải chạy simulator N03 đúng cấu hình.
+
+3. HAI ĐỊA CHỈ LOCALHOST CÓ VAI TRÒ GÌ?
+======================================
+
+http://localhost:8000/
+  Web NoiseWatch: người xem chọn trạm, xem mức ồn, cảnh báo, gửi lệnh,
+  xem sự kiện và tải CSV. Đây là giao diện trình diễn kết quả.
+
+http://localhost:1880/
+  Node-RED Editor: xem và sửa flow xử lý. Đây là nơi nhìn các khối MQTT
+  In, Status, NoiseWatch Engine và MQTT Out.
+
+localhost là chính máy tính đang mở trình duyệt. Hai cổng khác nhau
+phục vụ hai giao diện khác nhau trong cùng phiên Node-RED của project.
+Điện thoại gõ localhost sẽ trỏ tới chính điện thoại. Bản hiện tại bind
+127.0.0.1 nên chưa mở trực tiếp cho thiết bị khác trong LAN.
+
+4. ĐỌC TỪNG KHỐI TRONG FLOW HIỆN TẠI
+===================================
+
+4.1. Khối “Số đo và ACK 4 trạm”
+
+Loại node: MQTT In. Nó kết nối broker và đăng ký nhận thông điệp.
+Thông điệp nhận được có topic và payload. Payload hiện là chuỗi JSON
+UTF-8, được đưa sang khối xử lý ở giữa.
+
+Hai loại dữ liệu chính cần dùng:
+  data: số đo và trạng thái trạm.
+  ack: phản hồi của ESP32 đối với một lệnh có ID.
+
+Nó nhận dữ liệu theo cấu hình topic, không trực tiếp đo tiếng ồn.
+
+4.2. Khối “Kết nối MQTT”
+
+Loại node: Status. Nó quan sát trạng thái MQTT In rồi gửi msg.status
+tới custom node. Khi trạng thái là connected, runtime cập nhật cờ
+broker/subscribed. Khi mất kết nối, cờ sẵn sàng bị hạ xuống.
+
+Điểm giới hạn: đây là cách project hiện suy trạng thái sẵn sàng từ
+Status của MQTT In, không phải kiểm chứng riêng từng ESP32 hay từng
+SUBACK. Bản Node-RED không dùng monitorSubscriptions của server cũ.
+
+4.3. Khối “Ngưỡng · sự cố · ACK · lưu file · API”
+
+Loại node đăng ký trong code: noisewatch-engine.
+Đây là custom node của dự án, có một đầu vào và một đầu ra.
+Nó tạo runtime, gọi Fleet/Engine, phục vụ web/API và ghi file.
+
+Biểu tượng giống chữ f không chứng minh đây là Function node mặc định.
+Nhóm chưa kéo thả từng quy tắc thành nhiều Function/Switch/Delay node.
+Nghiệp vụ vẫn nằm trong các module JavaScript, được đóng gói và chạy
+trong vòng đời node của Node-RED.
+
+4.4. Khối “Lệnh về đúng ESP32”
+
+Loại node: MQTT Out. Nó nhận msg.topic và msg.payload từ custom node.
+Topic quyết định trạm đích. Payload chứa JSON lệnh.
+Nó publish bản tin qua broker, rồi ESP32 đang subscribe topic sẽ nhận.
+
+4.5. Dòng chữ dài phía trên
+
+Đó là Comment node, chỉ để ghi chú. Nó không nhận số đo, không đếm
+thời gian và không thực hiện lệnh. Dòng này nhắc web ở cổng 8000, mic
+chạy trong browser và tránh chạy server.cjs cũ cùng lúc.
+
+5. DÂY NỐI TRONG FLOW THỂ HIỆN GÌ?
+=================================
+
+Một dây nối đưa thông điệp JavaScript gọi là msg sang node kế tiếp.
+Đây là dây logic phần mềm, không phải dây điện GPIO trên mạch Wokwi.
+
+Ví dụ sau khi MQTT In nhận dữ liệu:
+  msg.topic = iot/nhom-iot-demo-7381/airnoise/N02/data
+  msg.payload = chuỗi JSON do ESP32 gửi.
+
+Ví dụ khi Engine gửi lệnh:
+  msg.topic = iot/nhom-iot-demo-7381/airnoise/N02/command
+  msg.payload = chuỗi JSON lệnh dành cho N02.
+
+Không phải bản tin đầu vào nào cũng tạo ngay một bản tin đầu ra.
+Engine có thể chỉ lưu mẫu, ghép ACK hoặc cập nhật trạng thái.
+Lệnh cũng có thể bắt nguồn từ API của web và đi ra output của node.
+
+Web không có dây riêng trong hình vì custom node tự mở HTTP server
+cổng 8000. Việc phục vụ API nằm bên trong phần triển khai node.
+
+6. MQTT, BROKER, TOPIC VÀ JSON TRONG BÀI
+=======================================
+
+Broker mặc định: broker.hivemq.com, cổng 1883, MQTT không TLS.
+Nhóm mặc định: nhom-iot-demo-7381.
+Giá trị thực tế có thể thay đổi qua MQTT_URL và MQTT_GROUP trong .env.
+Server và firmware phải cùng broker/nhóm để giao tiếp đúng.
+
+Ba topic chính của N02:
+  iot/nhom-iot-demo-7381/airnoise/N02/data
+  iot/nhom-iot-demo-7381/airnoise/N02/command
+  iot/nhom-iot-demo-7381/airnoise/N02/ack
+
+Topic giống địa chỉ phân loại thư. Payload là nội dung thư.
+
+Trong launcher hiện tại, NOISEWATCH_TOPIC được tạo thành:
+  iot/<nhóm>/+/+/+
+
+Dấu + đại diện đúng một cấp topic. Cấu hình nhận này rộng hơn chỉ
+airnoise, nhằm giữ phần tương thích airnoise-real trong backend.
+Runtime bỏ bản tin không kết thúc bằng data hoặc ack, nên command
+của chính hệ thống nhận lại từ wildcard không được xử lý thành số đo.
+Nhánh real còn trong backend tương thích, không phải menu phần cứng
+thật đang trình diễn.
+
+Ví dụ JSON minh họa, không phải capture phép đo thực:
+  {"node":"N02","noise":62,"timestamp":12000,"simulated":true,
+   "muted":false,"appliedLevel":2,"noiseLimit":55,
+   "controlSource":"middleware","timeSynced":true,"inputSource":"web"}
+
+Ý nghĩa:
+  node: trạm gửi tin.
+  noise: mức ồn mô phỏng.
+  timestamp: millis() từ lúc ESP32 khởi động, không phải ngày giờ UTC.
+  simulated: dữ liệu có phải mô phỏng hay không.
+  muted: trạng thái tắt còi tạm thời.
+  appliedLevel: mức đầu ra thiết bị đang áp dụng, 0/1/2.
+  noiseLimit: mốc thiết bị đang dùng.
+  controlSource: nguồn điều khiển thiết bị đang báo.
+  timeSynced: đã đồng bộ thời gian tại ESP32 hay chưa.
+  inputSource: web hoặc biến trở.
+
+Engine thêm thời điểm nhận bằng đồng hồ máy chạy Node-RED.
+Lịch sử web và bộ đếm sự cố dùng thời điểm nhận này.
+
+7. MỘT MẪU ĐI QUA ENGINE NHƯ THẾ NÀO?
+====================================
+
+Bước 1: MQTT In chuyển bản tin tới custom node.
+Bước 2: runtime bỏ bản tin retained, payload lớn hơn 4096 byte hoặc
+        loại topic không dùng, rồi parse JSON.
+Bước 3: Fleet lấy Engine đúng trạm. ID trong JSON phải khớp ID topic.
+Bước 4: Engine kiểm tra noise là số hữu hạn trong khoảng 0-150.
+        Đây là kiểm tra backend; input mô phỏng Wokwi/web là 30-110.
+Bước 5: Engine lấy ngưỡng theo trạm và giờ Việt Nam.
+Bước 6: phân mức, cập nhật latest, series và trạng thái online.
+Bước 7: ghi sample; ghi thêm sự kiện đổi mức/đổi đầu ra khi có thay đổi.
+Bước 8: khi cần, tạo set_alert đồng bộ mức và ngưỡng xuống ESP32.
+Bước 9: cập nhật bộ đếm mở sự cố hoặc phục hồi.
+Bước 10: lưu snapshot. Web hỏi API khoảng mỗi giây để hiện trạng thái.
+
+Fleet có bốn Engine riêng. N02 nhận mẫu không làm bộ đếm N03 tăng.
+Mỗi Engine có latest, series, incident và danh sách lệnh của mình.
+
+8. NGƯỠNG VÀ MÀU HOẠT ĐỘNG
+===========================
+
+Gọi ngưỡng hiện hành là L:
+  noise < L-5: xanh, mã level 0.
+  L-5 <= noise <= L: vàng, mã level 1.
+  noise > L: đỏ, mã level 2.
+
+Ví dụ N02 lúc 10 giờ, L=55:
+  40: xanh.
+  52: vàng.
+  55: vẫn vàng.
+  62: đỏ.
+
+Các mốc đang cấu hình theo giờ Việt Nam:
+  N01: 68 từ 06h đến trước 22h; 58 từ 22h đến trước 06h.
+  N02: 55 lúc 06-18h; 50 lúc 18-22h; 45 lúc 22-06h.
+  N03: 50 lúc 06-18h; 45 lúc 18-22h; 40 lúc 22-06h.
+  N04: như N03.
+
+Nguồn cấu hình chung: website/noise-policy.js.
+N01 theo kịch bản giao thông đường bộ, Bảng 5, vùng A/B/C.
+N02 theo nguồn máy móc/thiết bị, Bảng 1 cơ sở, vùng B.
+N03/N04 theo nguồn đó tác động vùng A.
+Đây là kịch bản đã chọn cho đồ án. Các số tham chiếu lấy từ chính sách
+QCVN 26:2025/BNNMT đang có trong code, chưa áp dụng đầy đủ các hiệu
+chỉnh để đánh giá tuân thủ. Không dùng số dB* mô phỏng kết luận vi phạm.
+
+9. LED ĐỎ VÀ “MỞ SỰ CỐ” KHÁC NHAU THẾ NÀO?
+==========================================
+
+Phân mức đỏ xảy ra khi số mới lớn hơn L. Thiết bị có thể phản ứng ngay
+theo chu kỳ cập nhật. Nhật ký level_changed có thể xuất hiện ngay.
+
+Mở sự cố yêu cầu chuỗi mẫu đỏ kéo dài ít nhất 15 giây tính theo thời
+điểm server nhận. Engine kiểm tra điều kiện khi nhận mẫu, nên thời
+điểm thực tế mở có thể muộn hơn đúng mốc 15,000 giây một chút.
+
+Ví dụ:
+  10:00:00 nhận đỏ đầu tiên: bắt đầu đếm.
+  10:00:02 ... 10:00:14 vẫn đỏ: chưa đủ 15 giây.
+  10:00:16 nhận đỏ tiếp: đủ thời gian, tạo incident_open.
+
+Ví dụ bị ngắt:
+  Đỏ 8 giây -> vàng -> đỏ 8 giây.
+  Không cộng thành đỏ liên tục 16 giây. Đoạn vàng làm tính lại.
+
+Khi sự cố đã mở, Engine tiếp tục theo dõi đỉnh mức ồn.
+Muốn phục hồi phải xuống xanh liên tục ít nhất 15 giây.
+Vàng không đủ điều kiện phục hồi. Khi đủ, ghi incident_recovered.
+
+Không tạo một incident mới cho từng mẫu đỏ. Một đợt đỏ kéo dài nằm
+trong cùng sự cố đang mở cho đến khi được phục hồi.
+
+10. MẤT TÍN HIỆU VÀ KHOẢNG TRỐNG DỮ LIỆU
+=======================================
+
+Timer của runtime gọi tick() khoảng mỗi 500 ms.
+Quá 30 giây từ mẫu cuối, Engine đánh dấu offline, ghi device_offline,
+xóa các bộ đếm liên tục và đánh dấu sự cố đang mở là gián đoạn.
+
+Giới hạn cần hiểu đúng: ngưỡng offline hiện là 30 giây. Những khoảng
+giữa hai mẫu chưa vượt ngưỡng này chưa tự động bị coi là mất tín hiệu.
+Hệ thống theo dõi theo chuỗi mẫu nhận được, không biết đầy đủ tín hiệu
+âm thanh trong khoảng không có mẫu.
+
+Khi nhận mẫu mới, trạm online trở lại và có sự kiện kết nối lại.
+Nếu uptime ESP32 giảm so với mẫu trước, Engine ghi device_restart.
+
+connected màu xanh dưới MQTT node chỉ nói kết nối broker còn hoạt động.
+Một ESP32 bị Stop vẫn có thể offline trong khi MQTT node connected.
+
+11. LỆNH, ID, ACK VÀ TIMEOUT
+============================
+
+Các action đang dùng:
+  set_noise: đặt mức mô phỏng từ web.
+  use_sensor: trả input về biến trở trong Wokwi.
+  set_alert: đồng bộ level và limit xuống thiết bị.
+  mute: tắt còi tạm 60 giây.
+  unmute: cho phép còi trở lại.
+
+Ví dụ JSON minh họa:
+  {"id":"demo-001","node":"N02","action":"mute","seconds":60}
+
+Engine tạo UUID mới trong lệnh thực tế, lưu pending rồi publish.
+Trạm phải đang online và broker sẵn sàng để lệnh đi được.
+MQTT Out gửi tin không có nghĩa thiết bị đã thực hiện.
+
+ESP32 kiểm tra trạm, action và giá trị, áp dụng rồi phản hồi:
+  {"node":"N02","id":"demo-001","status":"applied","muted":true}
+
+ACK phải có ID đang chờ, đúng node và status applied/rejected.
+  applied: thiết bị báo đã áp dụng.
+  rejected: thiết bị từ chối lệnh.
+  timeout: quá 10 giây chưa có ACK phù hợp.
+  failed: lỗi khi gửi, ví dụ broker chưa sẵn sàng.
+
+Timeout không chứng minh lệnh chưa bao giờ được thiết bị thực thi.
+ACK có thể mất hoặc đến trễ. Cần đối chiếu telemetry/trạng thái thiết bị.
+Code hiện bỏ ACK khi lệnh không còn nằm trong pending.
+
+Firmware nhớ 12 ID gần nhất để hạn chế thực thi lặp.
+Engine làm mới set_alert khi đổi mức, đổi ngưỡng hoặc khoảng 10 giây
+khi có mẫu mới. Vì vậy có command tự động dù bạn chưa bấm nút.
+
+Mute tắt còi, không tắt LED, không ngừng lấy mẫu và không xóa sự cố.
+Thời gian mute tính theo đồng hồ ESP32, có thể lệch đồng hồ thực khi
+simulator chạy chậm. Firmware còn có luật cục bộ khi lệnh điều khiển
+từ middleware hết thời hạn. Xem src/main.cpp để đối chiếu phần này.
+
+12. DỮ LIỆU LƯU Ở ĐÂU VÀ WEB LẤY TỪ ĐÂU?
+========================================
+
+Mặc định trong thư mục data, trừ khi đặt DATA_DIR:
+  samples.jsonl: mỗi dòng là một mẫu số đo hợp lệ server đã nhận.
+  events.jsonl: đổi mức, đầu ra, online/offline, lệnh, ACK, timeout...
+  incidents.jsonl: các bản ghi vòng đời sự cố.
+  state.json: snapshot latest/series/incident để khôi phục.
+  telegram-outbox.json: hàng đợi thông báo khi có cấu hình phù hợp.
+
+JSONL là nhiều dòng JSON độc lập, không phải một mảng JSON lớn.
+Project đang lưu file, chưa dùng MySQL.
+
+Web hỏi GET /api/state?node=N02 để lấy snapshot của N02.
+Khi bấm lệnh, web gửi POST /api/command.
+CSV số đo: /api/export.csv?node=N02
+CSV sự kiện: /api/events.csv?node=N02
+CSV sự cố: /api/incidents.csv?node=N02
+
+Đóng tab dashboard không làm Node-RED dừng. Nếu tiến trình vẫn chạy,
+nó vẫn nhận mẫu và ghi file. Đóng tiến trình Node-RED thì phần này dừng.
+Không có hàng đợi gửi bù toàn bộ mẫu ESP32 khi server tắt hoặc mất mạng.
+
+Sau restart: đọc snapshot/lịch sử nhưng trạng thái trạm chờ mẫu mới.
+Danh sách pending/lệnh trong RAM không được khôi phục đầy đủ từ snapshot.
+Lịch sử sự kiện vẫn được lưu trong JSONL để tra cứu.
+
+Telegram là kênh tùy cấu hình, không phải điều kiện để web có số đo.
+Không đưa token hoặc .env có thông tin riêng vào bài nộp công khai.
+
+13. MIC LAPTOP CÓ ĐI QUA FLOW NÀY KHÔNG?
+======================================
+
+Hiện tại không. Ba chế độ của web:
+  /      : ESP32 Wokwi, qua MQTT và Node-RED.
+  /demo  : sinh dữ liệu demo trong browser, độc lập với đường MQTT.
+  /mic   : thu micro laptop và xử lý trong browser.
+
+Ở /mic: lấy PCM, bỏ DC, tính RMS rồi 20 log10(RMS) để có dBFS.
+Đạt/vượt ngưỡng liên tục 5 giây: báo đỏ, bíp 5 giây, nghỉ 1 giây rồi
+nhắc lại khi điều kiện vẫn còn. Dưới ngưỡng làm tính lại bộ đếm.
+
+Mic dùng dBFS tương đối, không dùng trực tiếp các mốc dBA 68/55/50.
+Dữ liệu mic trong bộ nhớ tab và xuất CSV, không ghi vào samples.jsonl
+của ESP32. Mic không phát lệnh MQTT và không điều khiển còi ESP32.
+
+14. CHẠY DEMO TỪ ĐẦU
+====================
+
+A. Mở thư mục air-noise-demo-fixed, nơi có package.json.
+B. Lần đầu nhận project, chạy npm ci để cài dependency theo lockfile.
+C. Chạy npm start. Giữ tiến trình mở.
+D. Mở http://localhost:1880 để xem flow.
+E. Mở http://localhost:8000 để xem dashboard.
+F. Nếu hiện Enable Update Notifications, có thể chọn No để bỏ qua.
+G. Mở riêng 4-tram-wokwi/N02 trong VS Code.
+H. F1 -> Wokwi: Start Simulator. Quan sát simulator đang chạy.
+I. Chọn N02 trên dashboard, xem tuổi mẫu và bộ đếm gói tăng.
+
+Nếu server cũ còn chiếm cổng: dùng Khoi-dong-lai-NoiseWatch.vbs.
+Không chạy npm run start:legacy đồng thời với npm start.
+Muốn bốn trạm cùng có mẫu thì Start từng simulator N01-N04.
+Mở một N02 không tự tạo dữ liệu cho ba trạm còn lại.
+
+15. MỘT KỊCH BẢN TRÌNH DIỄN DỄ HIỂU
+==================================
+
+Ví dụ N02 lúc 10 giờ, mốc 55:
+1) Đặt Xanh 40: web xanh, LED xanh, xem ACK.
+2) Đặt Vàng 52: web vàng, thiết bị đổi mức và có nhật ký.
+3) Đặt Đỏ 62: web/LED đỏ, bắt đầu đếm sự cố.
+4) Giữ đỏ ít nhất 15 giây theo chuỗi mẫu server nhận, chờ sự cố mở.
+5) Bấm Tắt còi 60 giây: quan sát ACK và muted; LED đỏ/sự cố vẫn còn.
+6) Đặt Xanh, chờ xanh đủ 15 giây, kiểm tra sự cố phục hồi.
+7) Tải CSV mẫu, CSV sự kiện và CSV sự cố đúng N02.
+8) Bấm Quay lại biến trở; xoay biến trở trên Wokwi, so sánh số đo.
+9) Stop simulator. Sau quá 30 giây, dashboard báo offline.
+10) Start lại, xem mẫu mới và sự kiện kết nối lại/khởi động lại.
+
+Ở giờ khác, dùng nút Xanh/Vàng/Đỏ của web để lấy mức phù hợp ngưỡng.
+Không cố định 40 luôn là xanh vì N03/N04 ban đêm có mốc 40.
+
+16. DEPLOY VÀ CHỈNH FLOW CẦN HIỂU GÌ?
+===================================
+
+Deploy áp dụng thay đổi flow. Nó không build firmware cho Wokwi.
+Chế độ deploy khác nhau có thể khởi động lại các node khác nhau.
+Nếu Engine bị khởi động lại, nó dừng timer, lưu snapshot, đóng web
+server rồi tạo runtime mới. Các trạm cần mẫu mới để được online.
+
+Đổi vị trí node chỉ thay bố cục. Đổi topic/broker hoặc tháo dây sẽ
+ảnh hưởng đường dữ liệu. Tháo MQTT Out thì lệnh không đến thiết bị.
+Tháo MQTT In thì mất đầu vào; tháo Status làm trạng thái sẵn sàng của
+runtime không được cập nhật đúng sau kết nối/mất kết nối.
+
+Flow lưu ở node-red/flows.json. Sao lưu file này trước khi sửa lớn.
+tools/migrate-node-red.cjs là script sinh ban đầu, có thể ghi đè flow.
+Không chạy lại script này để khởi động demo thông thường.
+
+17. XỬ LÝ CÁC LỖI THƯỜNG GẶP
+=============================
+
+Trang 1880 không truy cập được:
+  Kiểm tra npm start còn chạy, xem terminal và cổng 1880.
+  Chạy Wokwi đơn lẻ không tự bật Node-RED.
+
+Trang 1880 trắng:
+  Ctrl+F5 sau restart. Bản hiện tại đã sửa lỗi hai HTTP request listener
+  cùng xử lý tài nguyên giao diện. Có script kiểm tra editor bằng Chrome.
+  Nếu vẫn lỗi, xem tmp/server-8000.error.log và Console của trình duyệt.
+
+MQTT connected nhưng N03 mất tín hiệu:
+  Kiểm tra đúng simulator N03 đã Start, cùng broker, nhóm và firmware.
+  connected chỉ chứng minh Node-RED đang nối broker.
+
+Web vẫn có số cũ:
+  Xem tuổi mẫu/trạng thái offline. Dữ liệu khôi phục từ file không phải
+  mẫu mới. Kiểm tra bộ đếm gói tăng để biết trạm đang thực sự gửi.
+
+Web hiện đỏ nhưng chưa có sự cố:
+  Phải giữ đỏ liên tục ít nhất 15 giây. Đổi vàng/xanh làm tính lại.
+
+Đã bấm lệnh nhưng timeout:
+  Kiểm tra online, MQTT Out, topic command, ACK và tốc độ Wokwi.
+  Mạng QoS 0 có thể mất tin. Không suy ra thành công chỉ từ nút bấm.
+
+Thử mic nhưng flow không có dữ liệu:
+  Đúng với thiết kế hiện tại: /mic xử lý trong trình duyệt riêng.
+
+18. NHỮNG FILE NÊN MỞ KHI MUỐN HIỂU CODE
+========================================
+
+package.json: npm start gọi middleware/node-red.cjs.
+middleware/node-red.cjs: nạp .env, cấu hình và khởi động Node-RED.
+node-red/flows.json: node, dây nối, broker, topic và tên hiển thị.
+node-red/nodes/noisewatch.js: custom node, input/output và vòng đời.
+node-red/nodes/noisewatch.html: đăng ký giao diện node trong editor.
+middleware/node-red-runtime.cjs: web/API, MQTT adapter, file và timer.
+middleware/fleet.cjs: tạo bốn Engine và định tuyến theo node.
+middleware/engine.cjs: phân mức, sự cố, ACK, offline, khôi phục.
+website/noise-policy.js: khu vực và lịch ngưỡng.
+middleware/incident-store.cjs: lưu và tổng hợp lịch sử sự cố.
+middleware/telegram.cjs: hàng đợi và gửi thông báo tùy cấu hình.
+src/main.cpp: firmware ESP32, GPIO, ADC, OLED, còi và MQTT.
+website/station.js: hiển thị web và gọi API.
+website/mic.js, mic-core.js: xử lý phần mic độc lập.
+
+Luồng gọi hàm quan trọng:
+  MQTT In -> custom node input -> client.emit('message')
+  -> runtime -> Fleet.receive() -> Engine.sample() hoặc Engine.ack().
+
+Luồng lệnh:
+  POST /api/command -> Engine.command() -> Fleet publish
+  -> adapter client.publish() -> node.send() -> MQTT Out.
+
+19. GIỚI HẠN VÀ KIỂM THỬ CẦN TRÌNH BÀY ĐÚNG
+===========================================
+
+Đã có 50 kiểm thử nghiệp vụ đạt trong đợt chuyển đổi.
+tests/node-red-integration.cjs kiểm tra qua MQTT với bốn thiết bị PHẦN
+MỀM: định tuyến, ACK, dữ liệu sai trạm, CSV, lịch sử và restart.
+tools/verify-node-red-editor.cjs kiểm tra editor tải, node hiện hữu,
+không có pageerror hoặc HTTP lỗi trong lượt kiểm tra bằng Chrome.
+
+Các kiểm thử này không tự chứng minh bốn Wokwi chạy đồng thời, chất
+lượng microphone thật hoặc độ lớn âm báo vật lý.
+
+Đường MQTT dùng QoS 0 và broker công cộng, chưa có TLS/ACL riêng.
+ACK xác nhận nghiệp vụ, không phải cơ chế xác thực danh tính.
+Chưa có đăng nhập dashboard cho triển khai rộng.
+Chưa gửi bù toàn bộ mẫu khi mất mạng.
+Flow hiện gom nghiệp vụ trong một custom node, chưa biểu diễn từng
+quy tắc bằng các Function/Switch/Trigger node độc lập.
+
+20. CÂU HỎI KHI BẢO VỆ VÀ CÁCH TRẢ LỜI
+======================================
+
+Hỏi: Tại sao dùng Node-RED?
+Đáp: Để quản lý luồng kết nối MQTT, xử lý và điều khiển trong môi trường
+flow trực quan. Phần nghiệp vụ của dự án được tái sử dụng bằng custom node.
+
+Hỏi: Đổi sang Node-RED có bỏ Node.js hoàn toàn không?
+Đáp: Không. Node-RED chạy trên nền Node.js và custom node dùng JavaScript.
+
+Hỏi: Số tiếng ồn đến từ đâu?
+Đáp: Wokwi dùng biến trở hoặc input đặt trên web. Phần mic thu riêng
+tại laptop. Hai phần dùng đơn vị, thuật toán và nơi lưu khác nhau.
+
+Hỏi: Tại sao MQTT xanh mà trạm không online?
+Đáp: MQTT xanh là kết nối broker. Trạm online cần gửi mẫu mới đúng ID.
+
+Hỏi: Tại sao có LED đỏ mà chưa có sự cố?
+Đáp: Đỏ là mức tức thời. Sự cố yêu cầu đỏ liên tục ít nhất 15 giây.
+
+Hỏi: Làm sao biết lệnh đã thực hiện?
+Đáp: Xem ACK applied đúng ID/trạm và đối chiếu trạng thái thiết bị.
+
+Hỏi: Tại sao không thấy node web hay node ghi file trong flow?
+Đáp: Custom node đã chứa HTTP server và gọi các module ghi file bên trong.
+
+ĐOẠN TRÌNH BÀY GỢI Ý
+“Hệ thống gồm bốn cấu hình ESP32 mô phỏng trên Wokwi. Thiết bị gửi số
+đo qua broker MQTT. MQTT In trong Node-RED chuyển dữ liệu đến node
+NoiseWatch Engine để phân ngưỡng theo trạm, quản lý sự cố, lưu lịch sử
+và cung cấp API cho web. Khi người dùng điều khiển trên web, Engine
+tạo lệnh có ID, MQTT Out gửi về đúng ESP32. Thiết bị trả ACK để xác
+nhận kết quả. Node Status theo dõi kết nối tới broker. Mic laptop là
+chế độ riêng xử lý trong trình duyệt với cảnh báo sau năm giây.”
+
+Tài liệu này giải thích phiên bản code hiện tại. Khi thay đổi ngưỡng,
+thời gian, topic hoặc cách lưu dữ liệu, cần cập nhật lại nội dung.

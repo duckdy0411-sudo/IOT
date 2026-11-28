@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NoiseWatch · Bốn trạm tiếng ồn</title><link rel="stylesheet" href="/station.css"></head><body><main>
 <header><div><small>NOISEWATCH / ĐỒ ÁN IoT</small><h1>Trạm giám sát tiếng ồn</h1><p id="stationName">N01 · Khu vực tuyến đường</p></div><span id="connection" class="pill">Đang kết nối middleware…</span></header>
-<nav class="mode-links" aria-label="Chế độ"><a href="/mic">Mic laptop</a> · <a href="/demo">Demo trên web</a> · <strong>ESP32 Wokwi</strong></nav>
+<nav class="mode-links" aria-label="Chế độ"><a href="/mic">Mic laptop</a> · <a href="/demo">Demo trên web</a> · <strong>ESP32 Wokwi</strong> · <a href="http://localhost:1880/" target="_blank" rel="noopener">Node-RED (mở flow)</a></nav>
 <div class="station-picker"><label for="stationSelect">Chọn trạm</label><select id="stationSelect"><option value="N01">N01 · Khu vực tuyến đường</option><option value="N02">N02 · Khu vực dân cư</option><option value="N03">N03 · Khu vực trường học</option><option value="N04">N04 · Khu vực bệnh viện</option></select><span>Chọn để xem dữ liệu và điều khiển riêng từng trạm.</span></div>
 <p class="notice">Dữ liệu Wokwi là dB* mô phỏng, chưa hiệu chuẩn. Ngưỡng tham chiếu theo QCVN 26:2025/BNNMT, phân theo nguồn ồn và khu vực của từng trạm trong bảng bên dưới.</p>
 <section id="fleet" class="fleet" aria-label="Chon tram"></section>

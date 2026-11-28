@@ -1,0 +1,31 @@
+28 Nov 10:47:04 - [info] 
+
+Welcome to Node-RED
+===================
+
+28 Nov 10:47:04 - [info] Node-RED version: v5.0.10
+28 Nov 10:47:04 - [info] Node.js  version: v24.11.0
+28 Nov 10:47:04 - [info] Windows_NT 10.0.26200 x64 LE
+28 Nov 10:47:05 - [info] Loading palette nodes
+28 Nov 10:47:06 - [info] Context store  : 'default' [module=memory]
+28 Nov 10:47:06 - [info] User directory : C:\Users\Admin\Downloads\IOT_DT24\IOT_DT24\air-noise-demo-fixed\node-red
+28 Nov 10:47:06 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+28 Nov 10:47:06 - [info] Flows file     : C:\Users\Admin\Downloads\IOT_DT24\IOT_DT24\air-noise-demo-fixed\node-red\flows.json
+28 Nov 10:47:06 - [warn] 
+
+---------------------------------------------------------------------
+Your flow credentials file is encrypted using a system-generated key.
+
+If the system-generated key is lost for any reason, your credentials
+file will not be recoverable, you will have to delete it and re-enter
+your credentials.
+
+You should set your own key using the 'credentialSecret' option in
+your settings file. Node-RED will then re-encrypt your credentials
+file using your chosen key the next time you deploy a change.
+---------------------------------------------------------------------
+
+28 Nov 10:47:06 - [warn] Encrypted credentials not found
+28 Nov 10:47:06 - [info] Starting flows
+28 Nov 10:47:06 - [info] Started flows
+28 Nov 10:47:11 - [info] [mqtt-broker:HiveMQ] Connected to broker: mqtt://broker.hivemq.com:1883
