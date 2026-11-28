@@ -1,0 +1,32 @@
+flowchart TD
+ A["Khởi động ESP32: GPIO, OLED, Wi-Fi, MQTT, NTP"] --> B["Đọc millis hiện tại"]
+ B --> C{"Đến kỳ lấy mẫu 1 giây?"}
+ C -->|Có| D{"Nguồn input web?"}
+ D -->|Có| E["Lấy mức mô phỏng đã đặt"]
+ D -->|Không| F["Trung bình 12 ADC GPIO33; ánh xạ 30–110 dB*"]
+ E --> G["Cập nhật OLED"]
+ F --> G
+ C -->|Chưa| H["Kiểm tra hết mute 60 giây"]
+ G --> H
+ H --> I{"Lease middleware còn hiệu lực?"}
+ I -->|Có| J["Dùng mức cảnh báo remote"]
+ I -->|Không| K["Phân mức cục bộ theo giờ và input"]
+ J --> L["Cập nhật LED và nhịp còi nếu không muted"]
+ K --> L
+ L --> M{"Wi-Fi / MQTT đã kết nối?"}
+ M -->|Không| N["Thử kết nối theo timer; mỗi lần có timeout"]
+ M -->|Có| O["MQTT loop; xử lý command nhận được"]
+ O --> P{"Node, ID, action và giá trị hợp lệ?"}
+ P -->|Không| Q["Bỏ qua hoặc ACK rejected"]
+ P -->|Có| R{"ID đã xử lý?"}
+ R -->|Có| S["Gửi lại ACK đã nhớ"]
+ R -->|Không| T["Thực thi set_alert / set_noise / use_sensor / mute / unmute"]
+ T --> U["ACK applied; ghi nhớ ID; set_noise/use_sensor gửi mẫu ngay"]
+ N --> V{"Đến kỳ publish 2 giây?"}
+ Q --> V
+ S --> V
+ U --> V
+ V -->|Có| W["Publish telemetry nếu MQTT đang kết nối"]
+ V -->|Chưa| X["delay 1 ms"]
+ W --> X
+ X --> B

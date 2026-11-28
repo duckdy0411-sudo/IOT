@@ -1,0 +1,41 @@
+flowchart TD
+ A["Khởi động: đọc cấu hình, journal, snapshot và Telegram outbox"] --> B["MQTT subscribe data và ack của từng trạm"]
+ B --> C{"Loại sự kiện"}
+ C -->|Telemetry| D["Bỏ retained/quá lớn; parse JSON; kiểm tra topic, node, noise"]
+ D --> E{"Hợp lệ?"}
+ E -->|Không| F["Bỏ bản tin, ghi lỗi không chứa token"]
+ E -->|Có| G["Online/reconnected; gắn giờ nhận; tính limit và level; lưu mẫu"]
+ G --> H["Phát set_alert khi thay đổi hoặc cần làm mới lease"]
+ H --> I{"Level đỏ?"}
+ I -->|Có| J["Theo dõi redAt và đỉnh; hủy timer xanh"]
+ J --> K{"Đỏ liên tục ít nhất 15 giây, chưa có sự cố?"}
+ K -->|Có| L["incident_open; journal; xếp hàng Telegram nếu cấu hình"]
+ K -->|Chưa| M["Tiếp tục theo dõi"]
+ I -->|Không| N{"Có sự cố và level xanh?"}
+ N -->|Có| O["Theo dõi greenAt"]
+ O --> P{"Xanh liên tục ít nhất 15 giây?"}
+ P -->|Có| Q["incident_recovered; duration null nếu gián đoạn; lưu và thông báo"]
+ P -->|Chưa| M
+ N -->|Không| M
+ C -->|ACK| R["Chỉ khớp pending command theo ID, node và status hợp lệ"]
+ R --> S["Cập nhật applied/rejected; lưu event"]
+ C -->|Tick 500 ms| T{"Mẫu cuối quá 30 giây?"}
+ T -->|Có| U["Offline; reset timer; đánh dấu incident interrupted"]
+ T -->|Không| V["Kiểm tra pending quá 10 giây"]
+ U --> V
+ V --> W["Command timeout nếu chưa ACK"]
+ C -->|HTTP command| X["Kiểm tra Origin, kích thước, action, node và online"]
+ X --> Y["Tạo ID, pending; MQTT publish; trả 202, chưa coi là thực thi"]
+ C -->|Tick Telegram| Z["Gửi tin đến hạn; không để phục hồi vượt cảnh báo đang chờ"]
+ Z --> AA{"API xác nhận gửi?"}
+ AA -->|Có| AB["Lưu sent"]
+ AA -->|Không| AC["Lưu lỗi; retry theo backoff/429 hoặc failed cho 400/401/403"]
+ F --> C
+ L --> C
+ M --> C
+ Q --> C
+ S --> C
+ W --> C
+ Y --> C
+ AB --> C
+ AC --> C

@@ -1,0 +1,12 @@
+{"kind":"deck","id":"pr/ch8ktr","name":"Deck"}
+{"kind":"layout","id":"ly/tcbu9w7u","editable":false,"name":"Master","type":"master"}
+{"kind":"layout","id":"ly/hcretwja","editable":false,"name":"Title Slide","type":"title","placeholders":[{"name":"title","type":"title"},{"name":"subtitle","type":"subtitle"}]}
+{"kind":"layout","id":"ly/wbmhczqd","editable":false,"name":"Section Header","type":"sectionHeader","placeholders":[{"name":"title","type":"title"}]}
+{"kind":"layout","id":"ly/ul0belof","editable":false,"name":"Title and Body","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/ne1knmhw","editable":false,"name":"Title and Two Column","type":"twoColTx","placeholders":[{"name":"title","type":"title"},{"name":"Left column","type":"body"},{"name":"Right column","type":"body"}]}
+{"kind":"layout","id":"ly/ovipszel","editable":false,"name":"Title and One Column","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/w729gru1","editable":false,"name":"Blank","type":"blank"}
+{"kind":"slide","id":"sl/7zo2yr","slideIndex":0,"layout":{"id":"ly/w729gru1","name":"Blank"},"title":"NoiseWatch · Giám sát tiếng ồn","textShapes":1,"backgroundColor":"rgba(245,244,239,1)"}
+{"kind":"textbox","id":"sh/fatcr2dg","slideIndex":0,"position":{"left":72,"top":72,"width":1100,"height":100},"text":"NoiseWatch · Giám sát tiếng ồn","geometry":"rect","lineWidth":0,"style":{"fontSize":48,"typeface":"Arial","color":"#12343B","bold":true,"alignment":"left"}}
+{"kind":"table","id":"tb/l4nq9oje","slideIndex":0,"position":{"left":72,"top":240,"width":1100,"height":180},"name":"","rows":2,"cols":2,"preview":"Mục | Kết quả"}
+{"kind":"notes","id":"nt/7zo2yr","slideIndex":0,"text":""}

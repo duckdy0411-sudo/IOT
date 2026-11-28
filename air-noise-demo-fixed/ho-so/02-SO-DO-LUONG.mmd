@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph physical["Tầng 1 — Sensing / Physical"]
+    P["Biến trở GPIO33 / input mô phỏng"] --> E["ESP32 N01–N04"]
+    E --> O["OLED + LED xanh/vàng/đỏ + còi"]
+  end
+  subgraph network["Tầng 2 — Network"]
+    M["Wi-Fi + MQTT broker\ndata / command / ack theo trạm"]
+  end
+  subgraph middleware["Tầng 3 — Middleware Node.js"]
+    V["Kiểm tra node/noise"] --> R["Phân mức + timer sự cố + timeout"]
+    R --> S["JSONL / journal / snapshot"]
+    R --> Q["Hàng đợi Telegram"]
+    C["Quản lý lệnh + chờ ACK"]
+  end
+  subgraph application["Tầng 4 — Application"]
+    W["Dashboard / lịch sử / CSV / phiếu in"]
+    T["Telegram cá nhân khi cấu hình"]
+  end
+  E -->|telemetry| M
+  M --> V
+  R -->|API state| W
+  W -->|HTTP command| C
+  C -->|MQTT command| M
+  M -->|thực thi lệnh| E
+  E -->|MQTT ACK| M
+  M -->|khớp node và ID| C
+  C -->|trạng thái thực thi| W
+  Q --> T

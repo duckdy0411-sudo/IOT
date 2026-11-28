@@ -1,0 +1,185 @@
+DANH SÁCH CÔNG VIỆC HOÀN THIỆN ĐỒ ÁN IoT
+Đề tài: Trạm giám sát và cảnh báo tiếng ồn ứng dụng IoT
+Ngày lập: 26/11/2026
+Đối chiếu tiến độ: 27/11/2026.
+
+Ưu tiên hoàn chỉnh N01 trước, sau đó kiểm tra mở rộng N02–N04.
+Đánh dấu [x] khi công việc đã hoàn thành và có bằng chứng kiểm tra.
+[~] = đã làm một phần hoặc mới kiểm tra logic/API, còn bước xác nhận cụ thể.
+[ ] = chưa hoàn thành/chưa có minh chứng phù hợp.
+
+1. CHỐT PHẠM VI VÀ CÁCH TRÌNH BÀY
+
+[x] Chốt tên, mục tiêu, đối tượng sử dụng và phạm vi đề tài.
+[x] Phân biệt ba chế độ: demo trình duyệt, ESP32 Wokwi và thiết bị thực tế.
+[x] Bổ sung Mic laptop (/mic) riêng: RMS dBFS, ngưỡng tùy chỉnh, cảnh báo sau 5 giây, không lưu bản ghi tiếng nói.
+[x] Kiểm thử tín hiệu PCM tổng hợp qua getUserMedia/Web Audio và xử lý quyền/dừng/đổi trạm trên Chrome.
+[ ] Người dùng cấp quyền mic vật lý, đặt ngưỡng theo mức nền và đối chiếu banner/tiếng bíp trên laptop thật.
+[x] Ghi rõ dB* hiện là dữ liệu mô phỏng bằng biến trở, chưa phải dBA đã hiệu chuẩn.
+[x] Trích dẫn tài liệu về ngưỡng tham chiếu và giải thích phạm vi áp dụng.
+[x] Giải thích lý do chọn ba mức cảnh báo và quy tắc thời gian 15 giây.
+
+2. HOÀN TẤT N01 XUYÊN SUỐT
+
+Luồng phải chứng minh được:
+Input/biến trở -> ESP32 -> MQTT -> middleware -> web
+Web -> middleware -> MQTT -> ESP32 -> ACK xác nhận.
+
+[x] Chạy Wokwi N01 bằng firmware bản cuối.
+[~] Kiểm tra mức xanh: web, OLED, LED và còi phản ứng đúng.
+[~] Kiểm tra mức vàng: web, OLED, LED và còi phản ứng đúng.
+[~] Kiểm tra mức đỏ: web, OLED, LED và còi phản ứng đúng.
+[x] Đỏ liên tục 15 giây: mở một sự cố và lưu lịch sử.
+[x] Xanh liên tục 15 giây: ghi phục hồi và đóng sự cố.
+[x] Chỉnh input mô phỏng từ web: đúng N01 nhận lệnh và trả ACK.
+[x] Quay lại biến trở Wokwi: thiết bị xác nhận đúng nguồn input.
+[x] Tắt còi từ web: N01 thực thi và trả ACK.
+[x] Hết thời gian tắt còi: còi tự trở lại theo trạng thái đo.
+[x] Dừng mô phỏng/mất kết nối: web báo mất tín hiệu đúng thời gian quy định.
+[x] Chạy lại/kết nối lại: nhận mẫu mới và tiếp tục hoạt động.
+[x] Khởi động lại middleware: lịch sử còn, trạng thái và khoảng gián đoạn được ghi đúng.
+[~] Lưu ảnh, log hoặc video cho từng tình huống kiểm thử.
+
+3. HOÀN TẤT TELEGRAM
+
+Đã cấu hình và gửi/nhận thật hai tin đỏ/phục hồi của N01. Người dùng đã
+cung cấp ảnh cuộc trò chuyện Telegram xác nhận cùng mã sự cố. Ảnh cho thấy
+giao diện Telegram máy tính; chưa có xác nhận thử riêng trên điện thoại.
+
+[x] Tạo bot bằng @BotFather.
+[~] Nhập token vào cấu hình riêng trên máy, không đưa vào source nộp.
+[x] Mở bot, bấm Start và xác định Chat ID cá nhân.
+[x] Điền Chat ID rồi khởi động lại middleware.
+[~] Thử nhận cảnh báo đỏ trên điện thoại.
+[~] Thử nhận tin phục hồi trên điện thoại.
+[x] Kiểm tra tin có mã trạm, mã sự cố, thời gian, mức ồn và mốc tham chiếu.
+[x] Kiểm tra không gửi dồn theo từng mẫu đo.
+[~] Kiểm tra thử lại khi mất Internet rồi có mạng trở lại.
+[~] Lưu ảnh tin nhắn và trạng thái gửi làm bằng chứng.
+
+Hướng dẫn cấu hình chi tiết: TELEGRAM.md.
+
+Ghi chú: lỗi mạng/429 và thứ tự gửi đã được thử bằng phản hồi HTTP giả lập,
+chưa cắt/kết nối lại Internet thật để kiểm tra Telegram. Token nằm trong .env
+và được bỏ qua bởi Git/whitelist đóng gói; vẫn phải rà soát gói nộp cuối.
+
+4. RÀ SOÁT WEB VÀ DỮ LIỆU
+
+[x] Các chế độ hiển thị rõ nguồn dữ liệu và giới hạn của số đo.
+[x] Demo trình duyệt không ghi lẫn vào dữ liệu thiết bị.
+[x] Chỉnh mức mô phỏng không làm thay đổi dữ liệu thiết bị thực tế.
+[x] Trạng thái online/offline sau restore hiển thị đúng trong Chrome với dữ liệu test riêng.
+[x] Trạng thái chờ ACK, đã thực thi, hết thời gian chờ hiển thị đúng trong Chrome với fixture UI.
+[x] Lịch sử sự cố phân biệt đúng từng trạm.
+[x] CSV xuất đúng dữ liệu và ghi rõ nguồn mô phỏng/thiết bị.
+[~] Phiếu In/PDF sự cố hiển thị đúng nội dung và trạm.
+[x] Mở link phiếu từ dashboard, gọi print, CSS in và xuất PDF bằng Chrome headless; đã render/xem PDF một trang.
+[ ] Thao tác hộp thoại Save as PDF/máy in Windows thực tế.
+[x] Khoảng gián đoạn không bị trình bày như dữ liệu đo liên tục.
+[x] Kiểm tra Chrome desktop 1440px và viewport mobile 390/320px của ba chế độ; không tràn ngang toàn trang.
+[ ] Kiểm tra trên điện thoại thật; viewport headless chưa thay cho thiết bị thật.
+[x] File outbox Telegram hỏng được giữ riêng, server khởi động tiếp và xử lý tin mới.
+[x] Kênh thực tế khôi phục 300 sự kiện mới nhất sau restart, bỏ dòng hỏng và không gửi lại lịch sử.
+[x] Hoàn thiện hướng dẫn để người khác tự cài đặt và chạy được.
+
+Hướng dẫn các chế độ web: WEB-MODES.md.
+
+5. KIỂM TRA MỞ RỘNG BỐN TRẠM
+
+[x] N01–N04 có mã trạm và MQTT topic riêng.
+[x] Chỉnh N01 không ảnh hưởng N02–N04.
+[x] Tắt còi chỉ tác động đến trạm được chọn.
+[x] Một trạm mất kết nối không làm các trạm khác ngừng hoạt động.
+[x] Lịch sử, sự cố và ACK phân biệt đúng từng trạm.
+[x] Kiểm tra chạy đồng thời bốn mô phỏng và lưu minh chứng.
+
+Bốn trạm là phần mở rộng. Ưu tiên chốt N01 ổn định trước.
+
+6. HOÀN THIỆN HỒ SƠ KỸ THUẬT
+
+[x] Bài toán, mục tiêu, phạm vi và use case.
+[x] Sơ đồ bốn tầng: Sensing -> Network -> Middleware -> Application.
+[x] Danh sách linh kiện/BOM và sơ đồ nối dây.
+[x] Bảng MQTT topic cho telemetry, command và ACK.
+[x] Ví dụ payload và giải thích từng trường dữ liệu.
+[x] Lưu đồ xử lý firmware và middleware.
+[x] Mô tả ba mức cảnh báo và cách chọn ngưỡng.
+[x] Mô tả ít nhất hai luật tự động và một tình huống bất thường.
+[x] Bảng test: đầu vào, kết quả mong đợi, kết quả thực tế và bằng chứng.
+[x] Hướng dẫn cài đặt, chạy mô phỏng, chạy web và xử lý lỗi.
+[~] Phân công công việc và nhật ký thực hiện theo thời lượng thầy yêu cầu.
+[~] Hoàn thiện báo cáo theo mẫu của môn học.
+
+7. CHUẨN BỊ NGHIỆM THU VÀ GÓI NỘP
+
+[x] Chạy lại các bài kiểm tra phần mềm phù hợp với bản code cuối.
+[x] Kiểm chứng lại trên Wokwi; phân biệt với kiểm thử thiết bị giả bằng Node.js.
+[x] Chốt source, firmware, project Wokwi và hướng dẫn cùng một phiên bản.
+[x] Loại token, dữ liệu riêng và file không cần thiết khỏi gói nộp.
+[x] Thử giải nén gói nộp sang thư mục mới và chạy theo hướng dẫn.
+[ ] Hoàn thiện slide trình bày.
+[ ] Quay video luồng hai chiều và ACK.
+[ ] Quay video cảnh báo đỏ, phục hồi và nhận Telegram.
+[ ] Quay video mất tín hiệu và kết nối lại.
+[ ] Chuẩn bị demo trực tiếp và video dự phòng.
+[ ] Chuẩn bị trả lời vai trò middleware, ngưỡng cảnh báo, ACK và xử lý mất mạng.
+[ ] Chuẩn bị giải thích giới hạn mô phỏng và khác biệt so với đo tiếng ồn thực tế.
+
+8. PHẦN CỨNG THỰC TẾ — NẾU LÀM THÊM
+
+Theo bảng yêu cầu thầy đã cung cấp, phần cứng thực tế là tùy chọn/bonus.
+Trang thiết bị thực tế hiện mới có giao diện và kênh tiếp nhận dữ liệu;
+chưa có firmware đo cho cảm biến cụ thể.
+
+[ ] Chọn cảm biến phù hợp và xác định đại lượng đo cần cung cấp.
+[ ] Thiết kế, đấu nối và kiểm tra phần cứng.
+[ ] Viết firmware lấy mẫu và xử lý tín hiệu âm thanh.
+[ ] Hiệu chuẩn và đối chiếu với thiết bị tham chiếu phù hợp.
+[ ] Kết nối kênh MQTT thực tế và kiểm tra điều khiển/ACK.
+[ ] Kiểm tra toàn bộ luồng với thiết bị vật lý và ghi nhận sai số, giới hạn.
+
+Không đổi cờ simulated thành false trên firmware biến trở rồi coi là đo thật.
+Giá trị ADC của micro không tự trở thành số đo dBA đã hiệu chuẩn.
+
+THỨ TỰ THỰC HIỆN ĐỀ XUẤT
+
+1) Hoàn tất Telegram và kiểm chứng nhận tin thật.
+2) Chốt N01 ổn định với đủ các tình huống và luồng hai chiều.
+3) Hoàn thiện bảng test, ảnh/log và video minh chứng.
+4) Hoàn thiện báo cáo, sơ đồ và slide.
+5) Kiểm tra mở rộng bốn trạm.
+6) Đóng gói và thử chạy bản nộp từ đầu.
+7) Cân nhắc phần cứng thực tế nếu còn thời gian.
+
+LƯU Ý NGHIỆM THU
+
+BẰNG CHỨNG VÀ PHẦN CÒN CHỜ (27/11/2026)
+- N01: data/wokwi-verification.json có 10 bước PASS; mức đo, ACK, timer còi,
+  phục hồi, quay lại biến trở và CSV đã kiểm chứng trên Wokwi.
+- Offline/restart/reconnect: data/verification/n01-lifecycle.json có 4 bước
+  PASS; offline sau 30044 ms từ mẫu cuối, giữ lịch sử và đánh dấu gián đoạn.
+- Bốn Wokwi: data/fleet-wokwi-verification.json có 9 bước PASS.
+  data/verification/four-station-outage.json xác nhận dừng N04, ba trạm còn
+  online và tiếp tục gửi mẫu mới; chạy lại N04 thì cả bốn online.
+- Telegram: data/verification/telegram-n01-1795778042033.json có 5 bước PASS;
+  người dùng đã gửi ảnh tin đỏ lúc 18:14:19 và phục hồi lúc 18:14:46,
+  ngày 27/11/2026, cùng mã 45379590-a115-4026-9e5e-cb67dc735277.
+  Ảnh đang ở cuộc trò chuyện, cần lưu bản ảnh vào bộ minh chứng nộp.
+- Mức xanh/vàng/đỏ đã kiểm chứng bằng telemetry/deviceLevel/ACK. Còn rà soát
+  đầy đủ trực quan web, nội dung OLED và nghe còi cho cả ba mức.
+- Web đã có kiểm thử DOM/API và tách nguồn dữ liệu; chưa hoàn tất kiểm tra
+  giao diện desktop/mobile và thao tác In/Lưu PDF thực trong trình duyệt.
+- Hồ sơ nằm trong ho-so/: nội dung báo cáo, sơ đồ kiến trúc, BOM/wiring,
+  MQTT/API, danh sách test, hướng dẫn chạy và khung phân công/nhật ký.
+  Đã bổ sung hai lưu đồ thuật toán và kết quả T01–T37, ghi rõ mục đạt một phần.
+  Còn tên nhóm/thành viên/số giờ thực tế và mẫu báo cáo của thầy.
+- Bản ZIP đã thử giải nén mới, npm ci, 23 test và chạy HTTP thành công;
+  không kèm .env/node_modules, không chứa token bot đang cấu hình.
+  Minh chứng: data/verification/release-smoke.json. Mã runtime trong ZIP
+  cuối được đối chiếu SHA256 với runtime đã kiểm tra.
+- Chưa hoàn thành video, slide và các thao tác UI/điện thoại còn đánh dấu chờ.
+
+Demo trình duyệt giúp trình bày dễ hiểu nhưng không thay thế minh chứng
+Wokwi + MQTT + middleware + dashboard theo yêu cầu đủ bốn tầng IoT.
+Chỉ đánh dấu hoàn thành khi có kết quả kiểm tra thực tế tương ứng;
+bài test phần mềm đạt không tự chứng minh thiết bị hoặc Telegram đã chạy thật.

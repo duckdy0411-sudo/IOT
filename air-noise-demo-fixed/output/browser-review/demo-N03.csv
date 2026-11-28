@@ -1,0 +1,6 @@
+﻿mode,node,time_utc,noise_db,reference_limit,level
+browser-demo,N03,2026-11-27T18:59:26.402Z,40,40,1
+browser-demo,N03,2026-11-27T18:59:26.677Z,47,40,2
+browser-demo,N03,2026-11-27T18:59:42.678Z,47,40,2
+browser-demo,N03,2026-11-27T18:59:42.791Z,30,40,0
+browser-demo,N03,2026-11-27T18:59:58.791Z,30,40,0

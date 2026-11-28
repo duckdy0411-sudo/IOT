@@ -1,0 +1,84 @@
+HỢP ĐỒNG MQTT VÀ HTTP — NOISEWATCH
+
+Broker mặc định: mqtt://broker.hivemq.com:1883
+Group mặc định: nhom-iot-demo-7381
+Firmware Wokwi hiện hard-code group này. Nếu đổi MQTT_GROUP cho middleware,
+phải đồng bộ group trong firmware và build lại. Không đổi riêng một phía.
+NODE là N01, N02, N03 hoặc N04. Bản tin JSON UTF-8.
+
+1. TOPIC WOKWI
+Uplink:   iot/<group>/airnoise/<NODE>/data
+Downlink: iot/<group>/airnoise/<NODE>/command
+ACK:      iot/<group>/airnoise/<NODE>/ack
+QoS hiện tại 0; không retained. Middleware bỏ qua bản tin retained nhận vào.
+Không chạy hai thiết bị cùng node/group để tránh tranh chấp dữ liệu/lệnh.
+
+2. TELEMETRY — VÍ DỤ CẤU TRÚC, KHÔNG PHẢI MINH CHỨNG ĐO
+{"node":"N01","noise":75,"timestamp":42000,"simulated":true,
+ "muted":false,"appliedLevel":2,"noiseLimit":68,
+ "controlSource":"middleware","timeSynced":true,"inputSource":"web"}
+
+node: phải khớp node trong topic.
+noise: số hữu hạn; firmware mô phỏng 30–110, middleware nhận 0–150.
+timestamp: millis của ESP32, KHÔNG phải thời gian Unix.
+simulated: true đối với firmware Wokwi.
+muted: trạng thái tạm tắt còi do thiết bị báo.
+appliedLevel: 0 xanh, 1 vàng, 2 đỏ đang được firmware áp dụng.
+noiseLimit: mốc firmware đang dùng.
+controlSource: middleware khi lease còn hiệu lực, local khi fallback.
+timeSynced: firmware đã nhận giờ NTP hay chưa.
+inputSource: web hoặc potentiometer.
+Middleware thêm at theo đồng hồ nhận bản tin và tính lại limit/level.
+
+3. COMMAND
+Các ví dụ JSON sau chỉ minh họa cấu trúc. id do middleware tạo là UUID;
+node phải khớp trạm nhận, issuedAt là milliseconds Unix của middleware.
+
+{"id":"example-1","node":"N01","action":"set_alert","level":2,"limit":68}
+{"id":"example-2","node":"N01","action":"set_noise","noise":75}
+{"id":"example-3","node":"N01","action":"use_sensor"}
+{"id":"example-4","node":"N01","action":"mute","seconds":60}
+{"id":"example-5","node":"N01","action":"unmute"}
+
+set_alert: level nguyên 0–2. limit phải thuộc cấu hình của đúng trạm:
+N01: 68/58; N02: 55/50/45; N03/N04: 50/45/40. Firmware kiểm tra giá trị.
+set_noise: chỉ cho mô phỏng, giá trị số 30–110.
+use_sensor: quay về biến trở Wokwi, không phải tự chuyển thành micro thật.
+mute: chỉ chấp nhận 60 giây trong phiên bản firmware này.
+unmute: cho phép còi trở lại ngay theo mức cảnh báo.
+
+4. ACK
+{"node":"N01","id":"example-4","status":"applied","reason":"",
+ "appliedLevel":2,"muted":true,"controlSource":"middleware",
+ "inputSource":"web","noise":75}
+
+status: applied hoặc rejected. reason mô tả lý do từ chối nếu có.
+Middleware chỉ nhận ACK khớp node và ID đang pending; quá 10 giây là timeout.
+Thiết bị nhớ 12 ID gần nhất, ACK lại lệnh trùng mà không áp dụng lần nữa.
+ACK là trạng thái firmware, không phải phép đo âm lượng loa bên ngoài.
+
+5. KÊNH THỰC TẾ
+Thay airnoise bằng airnoise-real cho data/command/ack. Dữ liệu lưu data/real/.
+Chỉ nhận data simulated:false và không nhận inputSource:web.
+Đây là kiểm tra hợp đồng dữ liệu, không xác thực rằng cảm biến đã hiệu chuẩn.
+API thực tế không cho set_noise; chỉ mute, unmute, sync_alert.
+
+6. HTTP
+GET /api/state?node=N01: dữ liệu Wokwi, stations, commands, events, incidents,
+online/broker/subscribed và trạng thái Telegram (không có token).
+POST /api/command với JSON {"node":"N01","action":"set_noise","noise":75}.
+sync_alert là action HTTP ánh xạ thành MQTT set_alert theo latest.
+202: đã tạo lệnh; KHÔNG đồng nghĩa ESP32 đã thực thi. Theo dõi ACK ở state.
+400: input/action/node không hợp lệ hoặc trạm chưa sẵn sàng.
+403: Origin không hợp lệ nếu request có Origin khác host server.
+
+GET /api/export: JSONL mẫu Wokwi.
+GET /api/export.csv?node=N01: CSV mẫu Wokwi theo trạm.
+GET /api/export.csv: CSV các trạm Wokwi.
+GET /api/incidents.csv?node=N01: CSV sự cố theo trạm.
+GET /api/incident-report?node=N01&id=<ID>: phiếu in của sự cố đúng trạm.
+GET /api/real/state?node=N01: trạng thái kênh thiết bị thực tế.
+POST /api/real/command: lệnh kênh thực tế.
+
+Server mặc định: http://127.0.0.1:8000. GET /demo chỉ mô phỏng trình duyệt;
+GET / là Wokwi; GET /real chờ dữ liệu thiết bị. Không gửi token qua API.

@@ -1,0 +1,80 @@
+HƯỚNG DẪN CHẠY, DEMO VÀ XỬ LÝ LỖI
+
+A. CHUẨN BỊ
+1. Cài Node.js 24 LTS hoặc bản hỗ trợ process.loadEnvFile, npm, VS Code,
+   extension Wokwi và giấy phép Wokwi hợp lệ. Cần Internet tới broker MQTT.
+2. Giải nén gói dự án, mở terminal tại thư mục có package.json.
+3. Chạy npm ci lần đầu. Chạy npm start; mở http://localhost:8000.
+4. Mở riêng project 4-tram-wokwi/N01 trong VS Code. Bấm F1, chọn
+   Wokwi: Start Simulator. Firmware build sẵn nằm trong firmware/.
+5. Chờ dashboard báo N01 online. Giữ tab Wokwi hiển thị khi kiểm thử;
+   một số môi trường giảm tốc hoặc ngừng mô phỏng khi webview chạy nền.
+
+Nếu build lại:
+PlatformIO run -e n01 (tại root) rồi npm run sync:stations để đồng bộ.
+Hoặc build trực tiếp project con; post script cập nhật firmware/.
+Không mở đồng thời root N01 và project con N01 cùng group.
+
+B. DEMO N01
+1. Chọn N01 trên web; đặt 40 dB*, quan sát ACK và LED/OLED.
+2. Đặt Vàng L-3, sau đó Đỏ L+7; đối chiếu số web và thiết bị.
+3. Giữ đỏ ít nhất 15 giây theo middleware; xem mã sự cố và tin Telegram
+   nếu đã cấu hình. Không nhầm 15 giây mở sự cố với cảnh báo LED tức thời.
+4. Bấm tắt còi; ACK muted=true, LED đỏ vẫn sáng. Chờ 60 giây theo thời gian
+   ESP32, có thể lâu hơn 60 giây đồng hồ thật nếu máy mô phỏng chậm.
+5. Về 40; giữ xanh 15 giây, xem phục hồi đúng mã và tin Telegram.
+6. Quay lại biến trở, thay đổi biến trở trực tiếp và xem telemetry/web.
+7. Dừng Wokwi; sau hơn 30 giây tính từ mẫu cuối xem offline.
+8. Chạy lại Wokwi; xem reconnected, gửi lệnh mới và kiểm tra ACK.
+9. Xuất CSV, mở phiếu sự cố rồi In/Lưu PDF.
+
+Kiểm tra tự động khi Wokwi N01 đang online: npm run verify:n01.
+Lệnh này tạo mức thử và tạm tắt còi; nếu bot đã cấu hình, sự cố thử cũng
+được gửi Telegram tới người nhận đã cấu hình. Không chạy khi đang demo khác.
+
+C. TELEGRAM CÁ NHÂN
+1. Tạo bot riêng qua @BotFather, /newbot. Giữ token trên máy.
+2. Chạy npm run telegram:setup. Token được nhập ẩn trong PowerShell.
+3. Script kiểm tra bot, yêu cầu bấm Start/nhắn hello, liệt kê chat riêng;
+   chọn chính mình rồi nhập LUU để ghi .env. Không đưa .env vào gói nộp.
+4. Dừng middleware cũ rồi npm start lại để đọc cấu hình mới.
+5. Chạy bài N01 ở trên; tự xác nhận điện thoại nhận đủ đỏ/phục hồi.
+6. Chụp phần nội dung tin nhắn, tránh token và thông tin cá nhân không cần thiết.
+
+Nếu chính sách PowerShell của máy chặn script, có thể điền .env theo
+TELEGRAM.md bằng trình soạn thảo và chạy npm run telegram:chats để đọc ID.
+Không cần thay đổi chính sách bảo mật máy để dùng cách cấu hình thủ công.
+
+D. BỐN TRẠM
+Mở N01–N04 trong bốn cửa sổ riêng và chạy Wokwi ở từng cửa sổ.
+Có thể dùng start-four-stations.ps1 để mở các project, nhưng vẫn cần start
+simulator. Sau khi cả bốn online, chạy npm run verify:four.
+Kiểm tra mức khác nhau và mute riêng N03; dừng một trạm và xem các trạm còn lại.
+
+E. WEB DEMO VÀ THỰC TẾ
+/demo: chạy trong trình duyệt; có âm thanh sau khi bấm bật âm thanh demo.
+/ (trang chính): Wokwi và các chức năng lịch sử/Telegram/phiếu sự cố.
+Server mặc định local 127.0.0.1. Không hứa truy cập được từ điện thoại qua LAN
+khi chưa triển khai hoặc cấu hình mạng riêng; Telegram vẫn nhận qua Internet.
+
+F. XỬ LÝ LỖI
+- Web không có API: chạy npm start, không dùng Live Server thay middleware.
+- Port 8000 bận: xác định đúng server đang chạy; dừng bản cũ của dự án rồi
+  khởi động lại. Không đóng tiến trình không rõ nguồn gốc.
+- ESP32 online trong Wokwi nhưng web chờ: kiểm tra broker, group, node,
+  kết nối Wi-Fi, Internet và tab mô phỏng có đang chạy hay không.
+- Lệnh timeout: xem trạm đã subscribe command chưa, có hai N01 trùng không,
+  webview có chạy nền không; timeout không phải ACK applied.
+- Telegram chưa nhận: kiểm tra Start/hello, bot token, Chat ID dương cho chat
+  riêng, Internet, trạng thái outbox và đã restart middleware sau sửa .env chưa.
+- Mất dữ liệu khi đóng terminal: middleware phải tiếp tục chạy; VBS/script
+  khởi động có thể chạy ẩn, nhưng cần kiểm tra đúng server và log.
+- Simulator chậm: giảm số cửa sổ đang chạy, giữ tab hiển thị; phân biệt
+  thời gian ESP32 với đồng hồ middleware khi kiểm tra timer.
+
+G. QUAY VIDEO VÀ ĐỐI ĐÁP
+Video nên thể hiện liên tục: sơ đồ bốn tầng, Wokwi + web, đổi mức, ACK,
+mở sự cố, tin Telegram, mute, phục hồi, offline/reconnect và CSV/phiếu in.
+Có thể cắt thời gian chờ nhưng phải ghi rõ, không giả thành sự kiện tức thời.
+Giải thích middleware xử lý gì, vì sao chọn mốc, ý nghĩa ACK, giới hạn dB*
+và vì sao demo trình duyệt không thay thế minh chứng ESP32/MQTT.

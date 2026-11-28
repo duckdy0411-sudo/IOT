@@ -1,0 +1,61 @@
+KẾT QUẢ KIỂM THỬ — ĐỐI CHIẾU 05-BANG-KIEM-THU.txt
+Ngày đối chiếu: 27/11/2026
+
+PASS: đã đạt đúng phạm vi bằng chứng ghi trong dòng.
+MỘT PHẦN: phần logic/API đạt nhưng còn thao tác hoặc quan sát thực tế.
+CHỜ: chưa có bằng chứng phù hợp. Không đồng nhất test Node.js với Wokwi.
+
+Mã | Kết quả thực tế | Loại và nguồn bằng chứng
+T01 | PASS: Wokwi N01 online, có uptime ESP32 | WOKWI: verification/wokwi-verification.json
+T02 | PASS: đặt 40, nhận ACK, telemetry mức xanh | WOKWI: cùng tệp T01
+T03 | PASS: đặt L-3, ACK và deviceLevel vàng | WOKWI: cùng tệp T01
+T04 | PASS: đặt 75, ACK và deviceLevel đỏ | WOKWI: cùng tệp T01
+T05 | PASS: đỏ kéo dài mở sự cố, có mã sự cố | WOKWI: cùng tệp T01; Telegram live test
+T06 | PASS: muted=true, vẫn giữ mức đỏ | WOKWI: cùng tệp T01
+T07 | PASS: tự unmute sau bộ đếm ESP32 | WOKWI: cùng tệp T01; chưa đo âm lượng bên ngoài
+T08 | PASS: xanh kéo dài ghi phục hồi đúng mã | WOKWI: cùng tệp T01
+T09 | PASS: use_sensor có ACK và nguồn potentiometer | WOKWI: cùng tệp T01
+T10 | CHỜ: chưa lưu bài đổi biến trở trực tiếp với nhiều vị trí núm | Cần thao tác Wokwi và lưu mẫu/ảnh
+T11 | MỘT PHẦN: firmware/telemetry đúng; chưa đối chiếu đầy đủ OLED/LED/nghe còi cả ba mức | Cần quan sát UI/âm thanh
+T12 | PASS: offline sau 30044 ms từ mẫu cuối | WOKWI: verification/n01-lifecycle.json
+T13 | PASS: sự cố được đánh dấu interrupted khi offline | WOKWI: cùng tệp T12
+T14 | PASS: restart giữ mẫu/sự cố ở trạng thái offline | WOKWI: cùng tệp T12
+T15 | PASS: Wokwi kết nối lại, nhận lệnh và ACK | WOKWI: cùng tệp T12
+T16 | PASS: phục hồi sự cố gián đoạn, durationMs=null | WOKWI: cùng tệp T12
+T17 | PASS theo logic: ACK sai node/ID không hoàn tất nhầm | UNIT: tests/engine.test.cjs, tests/fleet.test.cjs
+T18 | PASS logic và UI: pending/applied/timeout hiển thị riêng | UNIT: engine.test.cjs; Chrome với fixture UI: verification/browser-review.json
+T19 | PASS theo logic: từ chối input thiếu/sai/ngoài biên | UNIT: tests/commands.test.cjs, tests/engine.test.cjs
+T20 | PASS: N01=40, N02=65, N03=75, N04=50 và không lẫn | WOKWI: verification/fleet-wokwi-verification.json
+T21 | PASS: mute N03, ba trạm còn lại không bị mute | WOKWI: cùng tệp T20
+T22 | PASS: dừng N04, ba trạm còn online và có hai lượt mẫu mới; N04 chạy lại, cả bốn online | WOKWI: verification/four-station-outage.json
+T23 | PASS: payload node sai topic bị từ chối | MQTT: tests/fleet-integration.cjs, thiết bị phần mềm
+T24 | PASS theo logic DOM: demo không gọi API gửi dữ liệu | UNIT/DOM: tests/experience.test.cjs
+T25 | PASS: trang thực tế chờ khi chưa có thiết bị, không sinh mẫu | UNIT/DOM và HTTP: tests/experience.test.cjs
+T26 | PASS: kênh thực tế từ chối simulated:true và set_noise | UNIT/MQTT: tests/real-runtime.test.cjs, tests/fleet-integration.cjs
+T27 | PASS về dữ liệu: CSV có node, nguồn input và simulated; lọc trạm đúng | MQTT/HTTP và mã xuất CSV; chưa đối chiếu bằng Excel
+T28 | PASS về dữ liệu: CSV sự cố giữ mã/trạng thái và khoảng trống thời gian khi interrupted | UNIT/MQTT: incident-store.test.cjs, fleet-integration.cjs
+T29 | MỘT PHẦN: link đúng trạm, gọi print, CSS in và PDF Chrome đạt; đã render/xem PDF một trang | UNIT + Chrome headless/fixture: verification/browser-review.json; còn hộp thoại in Windows
+T30 | PASS theo viewport: Chrome desktop 1440px, mobile 390/320px không tràn ngang; đã xem ảnh | Chrome headless: verification/browser-review.json; chưa thử thiết bị điện thoại thật
+T31 | PASS theo logic: Telegram disabled không gửi/không xếp hàng sự cố cũ | UNIT: tests/telegram.test.cjs
+T32 | MỘT PHẦN: nhận thật hai tin, đúng mã, người dùng đã gửi ảnh Telegram máy tính | verification/telegram-n01-1795778042033.json; ảnh trong chat; chưa xác nhận riêng điện thoại
+T33 | PASS: đúng hai thông báo cho một sự cố mở/phục hồi, không xếp hàng mỗi mẫu | WOKWI + Telegram API + ảnh người dùng
+T34 | MỘT PHẦN: retry lỗi mạng/429 và giữ thứ tự đỏ trước phục hồi đã đạt bằng mock HTTP | UNIT: tests/telegram.test.cjs; chưa ngắt Internet thật
+T35 | PASS theo logic: 401 ghi failed, không giả sent; setup báo lỗi không in token | UNIT + kiểm tra PowerShell bằng lỗi 401 giả lập
+T36 | PASS theo logic: outbox giữ trạng thái qua restart, không lặp cùng event | UNIT: tests/telegram.test.cjs
+T37 | PASS: ZIP có Mic laptop cài sạch npm ci, 42 test đạt, bốn chế độ/assets trả 200, có station-picker.js và dropdown N04 | verification/release-smoke.json; mã runtime trong ZIP cuối khớp SHA256 của bản đã cài sạch
+T38 | PASS: 5 dạng file lỗi được giữ nguyên trong .corrupt-*, gửi tin mới bằng mock được; server khởi động qua MQTT/HTTP | UNIT: telegram.test.cjs; MQTT: fleet-integration.cjs; Chrome headless
+T39 | PASS: nạp 300 sự kiện mới nhất, bỏ dòng hỏng, lọc trạm, không gửi lại lịch sử; MQTT/HTTP giữ ID sau restart | UNIT: real-runtime.test.cjs; MQTT: fleet-integration.cjs
+T40 | PASS: chọn N01–N04 ở ba chế độ, khi mất API và đang chờ lệnh; không nhận nhầm telemetry hoặc chuyển đích lệnh, polling giữ nguyên nút | UNIT: station-selection.test.cjs; Chrome: verification/browser-review.json (23 kiểm tra)
+T41 | PASS logic và Chrome với WAV tổng hợp: RMS dBFS, đủ 5 giây mới báo, không lặp, dưới mốc/gap reset, đổi trạm đóng stream, xử lý từ chối quyền và tải CSV | UNIT: mic.test.cjs; verification/mic-review.json (12 kiểm tra). Chưa thử mic vật lý/nghe loa thật.
+
+ĐƯỜNG DẪN BẰNG CHỨNG
+Trong thư mục làm việc, verification/*.json trong bảng tương ứng với
+data/verification/*.json; hai tệp Wokwi tổng nằm trực tiếp trong data/.
+Trong ZIP phát hành, bằng chứng được chép sang thư mục verification/.
+
+Ảnh Telegram người dùng gửi thể hiện cùng sự cố
+45379590-a115-4026-9e5e-cb67dc735277, đỏ 18:14:19, xanh 18:14:46 ngày
+27/11/2026. Ảnh chưa có file cục bộ trong dự án; cần lưu để nộp cùng video.
+
+Các mục CHỜ/MỘT PHẦN cần hoàn thiện đúng phạm vi ghi trên, không tự chuyển
+thành PASS chỉ vì có thêm source hoặc script. Xem checklist tiến độ cập nhật.

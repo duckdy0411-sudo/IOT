@@ -1,0 +1,388 @@
+NOISEWATCH: GIẢI THÍCH MÔ HÌNH, WOKWI VÀ CÁCH TRÌNH DIỄN
+Đối chiếu mã nguồn tại thời điểm cập nhật: 28/11/2026
+
+THÀNH VIÊN
+1. Bùi Đức Duy - 2001230111
+2. Phạm Qui Dân - 2001230096
+3. Huỳnh Minh Đức - 2001230184
+
+1. MÔ HÌNH NÀY GIẢI QUYẾT VIỆC GÌ?
+
+NoiseWatch là đồ án mô phỏng hệ thống giám sát và cảnh báo tiếng ồn theo
+bốn khu vực. Mỗi trạm có số đo, ngưỡng, trạng thái LED/còi, lệnh điều khiển,
+lịch sử và sự cố riêng. Web cho phép chọn trạm để xem và điều khiển.
+
+Các trạm hiện tại:
+  N01: Khu vực tuyến đường.
+  N02: Khu vực dân cư.
+  N03: Khu vực trường học.
+  N04: Khu vực bệnh viện.
+
+Đồ án có ba chế độ trên web:
+  - ESP32 Wokwi, địa chỉ /: chạy firmware ESP32 mô phỏng, có MQTT, server,
+    web, lệnh/ACK và lưu file. Đây là phần thể hiện luồng IoT bốn tầng.
+  - Demo trên web, địa chỉ /demo: trình duyệt tự tạo dữ liệu mô phỏng,
+    không cần Wokwi, không đưa dữ liệu demo vào nhật ký thiết bị trên server.
+  - Mic laptop, địa chỉ /mic: thu PCM từ microphone của laptop và xử lý
+    RMS dBFS trong trình duyệt. Phần này hoạt động độc lập với ESP32/MQTT.
+
+Nhóm chưa chế tạo bộ đo ESP32 vật lý. Mục Thiết bị thực tế đã bỏ khỏi menu.
+Trong code vẫn có phần tương thích kênh /api/real; đây không phải chế độ
+thiết bị đang được trình diễn. Đường dẫn trang /real cũ chuyển sang /demo.
+
+2. WOKWI LÀ GÌ VÀ ĐANG ĐÓNG VAI TRÒ NÀO?
+
+Wokwi là môi trường chạy mô phỏng mạch và firmware. Trong đồ án này,
+Wokwi đóng vai trò trạm thiết bị: ESP32, biến trở, OLED, ba LED và buzzer.
+Máy tính chạy mô phỏng, nhưng firmware vẫn thực hiện các hàm đọc ADC,
+kết nối Wi-Fi, publish/subscribe MQTT và điều khiển GPIO.
+
+Wokwi không tự đóng vai server web. Server Node.js là tiến trình riêng,
+phải chạy bằng npm start hoặc công cụ khởi động của project. Việc mở
+trang web cũng không tự bật bốn ESP32 trong Wokwi.
+
+Tệp quan trọng:
+  src/main.cpp: nguồn firmware chính.
+  diagram.json: linh kiện và dây nối của mạch mô phỏng.
+  platformio.ini: board ESP32, thư viện và các môi trường n01 đến n04.
+  wokwi.toml: chỉ đường dẫn firmware .bin và .elf mà Wokwi sẽ nạp.
+  4-tram-wokwi/N01 đến N04: bốn project trạm, mỗi project có ID riêng.
+  tools/sync-stations.cjs: sinh cấu hình ngưỡng, đồng bộ nguồn và firmware.
+
+Phân biệt ba thao tác:
+  - Sửa main.cpp: thay đổi mã nguồn, chưa tự thay firmware đang chạy.
+  - Build bằng PlatformIO: tạo .bin/.elf mới từ mã nguồn.
+  - Stop rồi Start Simulator: Wokwi nạp firmware và chạy lại từ setup().
+
+Project trạm đã có firmware build sẵn. Khi chỉ đổi tên hiển thị trên web,
+không nhất thiết build ESP32. Khi đổi thuật toán/ngưỡng firmware thì cần
+build, đồng bộ và chạy lại simulator. Không chạy hai bản N01 cùng một nhóm
+MQTT; ví dụ root N01 và project con N01 cùng lúc sẽ gây lẫn dữ liệu/lệnh.
+
+3. MẠCH WOKWI GỒM NHỮNG GÌ?
+
+Mỗi trạm mô phỏng gồm:
+  ESP32 DevKit C V4: xử lý đầu vào, mạng và đầu ra.
+  Biến trở: mô phỏng mức tiếng ồn, chân SIG vào GPIO33, nguồn 3V3/GND.
+  OLED SSD1306: 128 x 64, I2C địa chỉ 0x3C, SDA GPIO21, SCL GPIO22.
+  LED xanh: GPIO27.
+  LED vàng: GPIO14.
+  LED đỏ: GPIO26.
+  Buzzer: GPIO25 và GND.
+
+Ba LED phản ánh ba mức vận hành. OLED hiển thị ID trạm, số đo, mốc,
+mức cảnh báo, trạng thái còi và nguồn input. Buzzer phát nhịp theo mức.
+
+Biến trở không phải micro và không thu tiếng nói trong phòng. Xoay biến
+trở là thay đổi giá trị giả lập để kiểm chứng thuật toán và đường truyền.
+Giá trị dB* trên Wokwi chưa phải kết quả đo âm học đã hiệu chuẩn.
+Thiết kế điện vật lý còn cần chọn micro, điện trở LED, nguồn và mạch tải.
+
+4. FIRMWARE ESP32 HOẠT ĐỘNG RA SAO?
+
+4.1. Khi bắt đầu
+setup() cấu hình GPIO, ADC 12 bit, I2C/OLED, Wi-Fi Wokwi-GUEST, broker
+MQTT và đồng bộ giờ NTP theo UTC+7. CPU cấu hình 80 MHz để giảm tải mô phỏng.
+AIR_NODE_ID xác định trạm là N01, N02, N03 hay N04.
+
+4.2. Đọc input
+Mỗi 1 giây mô phỏng, readNoiseInput() đọc 12 giá trị ADC rồi lấy trung bình:
+
+  noise = 30 + (ADC trung bình / 4095) x 80
+
+ADC 0 tương ứng 30 dB*, ADC 4095 tương ứng 110 dB*. Đây là ánh xạ mô phỏng.
+Ngoài biến trở, ESP32 có thể dùng input web: server gửi lệnh set_noise,
+ESP32 giữ mức đã đặt đến khi nhận use_sensor hoặc khởi động lại.
+
+4.3. Điều khiển LED và còi
+Gọi ngưỡng hiện hành của trạm là L:
+  Xanh: noise < L - 5. LED xanh sáng, còi tắt.
+  Vàng: L - 5 <= noise <= L. LED vàng sáng, còi 1400 Hz, kêu 150 ms
+        trong mỗi chu kỳ 1500 ms.
+  Đỏ: noise > L. LED đỏ sáng, còi 2400 Hz, kêu 150 ms
+      trong mỗi chu kỳ 350 ms.
+
+Khoảng cảnh báo sớm 5 dB là lựa chọn của đồ án. Khi noise đúng bằng L,
+trạm ở mức vàng theo code, chưa phải đỏ.
+
+Mute chỉ tắt còi tạm 60 giây theo đồng hồ ESP32, không tắt LED và không
+dừng ghi dữ liệu. Hết thời gian, firmware tự cho phép còi trở lại.
+
+4.4. Vòng lặp chính
+loop() gọi đọc mẫu/hiển thị, cập nhật đầu ra, xử lý mạng và gửi số đo.
+Lịch chạy dựa trên millis(). Code không tạo hai tác vụ FreeRTOS riêng
+trên hai nhân ESP32. Mỗi lần thử kết nối có giới hạn thời gian; mô phỏng
+vẫn có thể chậm hơn đồng hồ thực nếu máy thiếu tài nguyên.
+
+4.5. Khi mất middleware
+Lệnh set_alert của middleware có thời hạn hiệu lực 20 giây mô phỏng.
+Middleware làm mới điều khiển khoảng 10 giây/lần khi có mẫu và kết nối.
+Quá thời hạn, ESP32 phân mức bằng lịch ngưỡng cục bộ của chính trạm.
+Nếu chưa đồng bộ NTP, firmware dùng mốc ban đêm của trạm và báo
+timeSynced=false. Mất MQTT không làm ESP32 ngừng xử lý đầu vào tại chỗ.
+
+5. MQTT ĐANG LÀM GÌ TRONG BÀI?
+
+Luồng số đo:
+  ESP32 Wokwi -> broker MQTT -> server Node.js -> API -> trình duyệt.
+
+Luồng điều khiển:
+  Nút trên web -> API server -> MQTT command -> ESP32 -> MQTT ack -> web.
+
+Broker mặc định: broker.hivemq.com, cổng 1883.
+Nhóm mặc định: nhom-iot-demo-7381. Firmware và server phải cùng nhóm.
+
+Ví dụ ba topic của N03:
+  iot/nhom-iot-demo-7381/airnoise/N03/data
+  iot/nhom-iot-demo-7381/airnoise/N03/command
+  iot/nhom-iot-demo-7381/airnoise/N03/ack
+
+data: ESP32 gửi lên khoảng 2 giây/lần theo thời gian mô phỏng. Firmware
+gửi thêm khi đổi mức LED hoặc trạng thái mute trong lúc MQTT kết nối.
+Các trường gồm node, noise, timestamp, simulated, muted, appliedLevel,
+noiseLimit, controlSource, timeSynced và inputSource.
+timestamp là millis() kể từ khi ESP32 khởi động, không phải giờ UTC.
+Server bổ sung thời điểm nhận mẫu bằng đồng hồ của máy chạy Node.js.
+
+command: server gửi các action set_noise, use_sensor, set_alert, mute,
+unmute. Nhiều action cùng đi qua một topic command, không phải topic riêng.
+Ví dụ JSON minh họa:
+  {"node":"N03","id":"demo-command","action":"mute","seconds":60}
+
+ack: ESP32 kiểm tra node, ID, action và giá trị rồi trả applied hoặc
+rejected. ACK có ID lệnh để server đối chiếu. Bấm nút gửi lệnh thành công
+chưa đồng nghĩa ESP32 đã thực hiện; cần xem ACK applied.
+
+Firmware nhớ 12 ID lệnh gần nhất để chống thực thi lại lệnh trùng.
+Nếu server chờ quá 10 giây thực mà chưa nhận ACK khớp ID/trạm, lệnh timeout.
+
+Hệ thống đang dùng QoS 0, không retain lệnh. Broker công cộng phục vụ demo,
+chưa có TLS, tài khoản/ACL và đăng nhập web cho triển khai rộng.
+ACK không thay thế xác thực bảo mật. Code chưa có hàng đợi gửi bù toàn bộ
+mẫu/sự kiện ESP32 phát sinh trong lúc mất mạng hoặc server không hoạt động.
+
+6. SERVER NODE.JS VÀ WEB LÀM NHỮNG GÌ?
+
+middleware/server.cjs kết nối broker, phục vụ trang web và các API.
+middleware/fleet.cjs quản lý một Engine cho mỗi N01-N04.
+middleware/engine.cjs kiểm tra số đo, chọn ngưỡng, phân mức, xử lý lệnh,
+ACK, offline và sự cố. Node.js hiện thực phần xử lý trung gian; không cần
+cài Node-RED để chạy đường chính của project.
+
+middleware/mqtt-subscriptions.cjs quản lý đăng ký topic sau mỗi lần
+kết nối MQTT. Nó buộc đăng ký lại, kiểm tra SUBACK có đủ topic, thử lại
+khi bị từ chối/thiếu và bỏ qua callback cũ sau khi đã mất kết nối.
+
+Web đọc /api/state?node=N03 khoảng 1 giây/lần. Nếu chỉ có Wokwi N01 chạy,
+chỉ N01 có dữ liệu mới; chọn N02 không làm N01 biến thành N02. Một simulator
+đang mở không tự đại diện bốn ESP32 đồng thời.
+
+Web có bộ chọn trạm, số đo, mốc theo giờ, nguồn input, trạng thái kết nối,
+ba topic MQTT, số gói nhận trong phiên server, bảng 20 mẫu gần nhất,
+biểu đồ, nút điều khiển, lịch sử lệnh/ACK, sự kiện và sự cố.
+Số đo lưu từ phiên trước có nhãn MẪU CŨ khi trạm đang offline.
+
+Quy tắc sự cố IoT:
+  - Đỏ liên tục ít nhất 15 giây theo chuỗi mẫu server nhận được: mở sự cố.
+  - Xanh liên tục ít nhất 15 giây: ghi phục hồi. Vàng chưa tính phục hồi.
+  - Quá 30 giây không có mẫu: offline, ngắt chuỗi giữ ngưỡng.
+  - Đổi mức đỏ ngắn vẫn có nhật ký level_changed, dù chưa mở sự cố 15 giây.
+
+LED/còi phản ứng theo mức tại thiết bị; bộ đếm 15 giây quyết định mở hồ sơ
+sự cố trên middleware. Hai việc này có thời điểm khác nhau.
+
+7. NGƯỠNG CỦA BỐN TRẠM HIỆN TẠI
+
+Cấu hình chung: website/noise-policy.js. Browser/server đọc cùng cấu hình;
+tools/sync-stations.cjs sinh các hàm ngưỡng tương ứng vào firmware C++.
+Giờ dưới đây là giờ Việt Nam, lấy đầu khoảng và không lấy cuối khoảng.
+
+N01 - Khu vực tuyến đường:
+  Nguồn: giao thông đường bộ tác động vùng A/B/C, Bảng 5.
+  06:00 đến trước 22:00: 68 dBA tham chiếu.
+  22:00 đến trước 06:00: 58 dBA tham chiếu.
+
+N02 - Khu vực dân cư:
+  Nguồn máy móc/thiết bị thuộc mục 1.3.3.1 tác động vùng B, mốc cơ sở Bảng 1.
+  06:00-18:00: 55; 18:00-22:00: 50; 22:00-06:00: 45 dBA tham chiếu.
+
+N03 - Khu vực trường học và N04 - Khu vực bệnh viện:
+  Nguồn thuộc mục 1.3.3.1 tác động vùng A, mốc cơ sở Bảng 1.
+  06:00-18:00: 50; 18:00-22:00: 45; 22:00-06:00: 40 dBA tham chiếu.
+
+Ví dụ lúc 23h: N03 có L=40. Input 30 là xanh, 38 là vàng, 47 là đỏ.
+Do đó không dùng cố định 40 làm mẫu xanh cho mọi trạm vào mọi giờ.
+Nút Xanh trên web tính giá trị phù hợp cho trạm đang chọn.
+
+Các mốc này tham chiếu QCVN 26:2025/BNNMT theo kịch bản nguồn đã chọn.
+N02-N04 chưa áp dụng hiệu chỉnh thời gian phát ồn ở Bảng 2. Đồ án chưa
+tính đầy đủ hiệu chỉnh nền hoặc Leq,T để đánh giá tuân thủ. Quy tắc 15 giây
+là quy tắc demo, không phải thời gian đo pháp lý tối thiểu 15 phút.
+
+Nguồn chính thức:
+https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/5/44899/56350-1-2025713-71401-2025-tt-bnnmt.pdf
+Thông tư có hiệu lực 14/11/2025, có điều khoản chuyển tiếp cho một số
+cơ sở đến hết 31/12/2026. Đồ án chủ động dùng mốc tham chiếu bản 2025.
+
+8. DỮ LIỆU VÀ CẢNH BÁO ĐƯỢC GHI Ở ĐÂU?
+
+  data/samples.jsonl: mỗi dòng là một mẫu hợp lệ server đã nhận.
+  data/events.jsonl: đổi mức, đổi trạng thái đầu ra, kết nối/mất tín hiệu,
+    đặt lại uptime, gửi lệnh, ACK, timeout, sự cố và phục hồi.
+  data/incidents.jsonl: journal riêng của các sự cố kéo dài.
+  data/state.json: snapshot mẫu cuối, chuỗi biểu đồ và sự cố đang mở.
+  data/telegram-outbox.json: hàng đợi thông báo nếu đã cấu hình Telegram.
+
+JSONL nghĩa là từng dòng là một JSON độc lập, có node để tách trạm.
+CSV là định dạng xuất dữ liệu để xem và đối chiếu. Project chưa dùng MySQL.
+
+Khi đóng tab web, server vẫn nhận MQTT và ghi file nếu tiến trình còn chạy.
+Khi đóng server, không còn tiến trình nhận/ghi dữ liệu. Sau restart,
+server khôi phục dữ liệu cũ nhưng trạm chờ mẫu mới để được coi là online.
+Sự cố có khoảng mất dữ liệu được đánh dấu gián đoạn, không tự suy ra
+thời gian tiếng ồn cho khoảng không có phép đo.
+
+Web chỉ hiển thị cửa sổ dữ liệu gần nhất. CSV sự kiện đọc toàn bộ file
+theo trạm, không chỉ các dòng đang hiện trên màn hình:
+  /api/export.csv?node=N03      : số đo N03.
+  /api/events.csv?node=N03      : nhật ký sự kiện N03.
+  /api/incidents.csv?node=N03   : hồ sơ sự cố N03.
+  Liên kết In/PDF trong bảng sự cố tạo phiếu để lưu/in.
+
+Telegram chỉ gửi khi có bot/Chat ID hợp lệ và sự kiện phù hợp. Nó là kênh
+thông báo tùy cấu hình, không phải điều kiện để số đo hiện trên web.
+Không chia sẻ file .env, bot token hoặc thông tin riêng khi nộp bài.
+
+9. MIC LAPTOP KHÁC GÌ VỚI WOKWI?
+
+Ở /mic, người dùng bấm Bật mic và cấp quyền. getUserMedia đưa luồng âm
+thanh vào Web Audio. Trình duyệt đọc cửa sổ 8192 mẫu PCM khoảng 100 ms/lần,
+trừ thành phần trung bình DC, tính RMS rồi tính 20 log10(RMS) để có dBFS.
+
+dBFS là mức tương đối của tín hiệu số, thường từ số âm đến 0. Số gần 0
+thể hiện tín hiệu mạnh hơn. dBA là đại lượng âm học có trọng số A và
+tham chiếu áp suất âm. Chưa có hiệu chuẩn thì không đổi trực tiếp dBFS
+thành dBA và không đưa các số 68/55/50 vào ô ngưỡng dBFS.
+
+Ngưỡng mic từ -90 đến 0 dBFS, mặc định -25 chỉ là giá trị thử.
+Nếu nền khoảng -50, khi nói khoảng -30, có thể thử ngưỡng -40 rồi
+bấm Áp dụng ngưỡng. Mức thực tế phụ thuộc micro, gain và thiết bị.
+
+Khi RMS đạt hoặc vượt ngưỡng liên tục ít nhất 5 giây, web báo đỏ và
+phát tiếng bíp 880 Hz dài 5 giây, nghỉ 1 giây rồi nhắc lại nếu vẫn cảnh báo.
+Dưới ngưỡng, đổi ngưỡng, tắt âm hoặc Dừng mic sẽ ngắt âm đang phát theo
+chức năng tương ứng. Đổi trạm hoặc rời tab sẽ dừng thu và giải phóng mic.
+Gián đoạn lấy mẫu quá 1 giây ngắt chuỗi giữ ngưỡng, không cộng dồn khoảng trống.
+
+Nút Thử loa kiểm tra đường phát âm mà không cần đợi cảnh báo. Nếu không
+nghe, kiểm tra âm lượng Windows, tab Chrome, loa/tai nghe và Bluetooth.
+
+Một mic chỉ thu tại vị trí laptop. N01-N04 ở trang mic là nhãn cho từng
+phiên, không phải bốn vị trí thu đồng thời. Code không lưu/gửi âm thanh
+thô hoặc bản ghi tiếng nói lên server. Mỗi trạm giữ tối đa 180 mẫu mức
+và 50 cảnh báo trong bộ nhớ tab. Xuất CSV trước khi đóng/tải lại trang.
+Mic không gửi MQTT, không điều khiển còi ESP32 và không gửi Telegram.
+
+10. CÁCH CHẠY VÀ TRÌNH DIỄN
+
+A. Chuẩn bị
+Mở đúng thư mục có package.json. Cần Node.js >=22.11, VS Code, extension
+Wokwi và giấy phép phù hợp. Cần Internet để dùng broker MQTT công cộng.
+Lần đầu cài thư viện bằng npm ci.
+
+B. Khởi động web/server
+Mở Terminal tại thư mục project và chạy npm start. Giữ tiến trình này mở.
+Mở http://localhost:8000/ . Nếu bản server cũ đang chạy ẩn, bấm đúp
+Khoi-dong-lai-NoiseWatch.vbs trong project rồi Ctrl+F5 trên web.
+Công cụ restart kiểm tra API NoiseWatch/tiến trình server trước khi thay.
+
+C. Chạy Wokwi
+Mở riêng 4-tram-wokwi/N01 trong một cửa sổ VS Code.
+F1 -> Wokwi: Start Simulator. Quan sát nút điều khiển và bộ đếm thời gian
+thực sự chạy, OLED hiển thị, Serial có MQTT connected và DATA.
+Chọn N01 trên web. Bộ đếm gói và bảng mẫu phải tăng, trạng thái online.
+Muốn chạy bốn trạm thì mở N02, N03, N04 bằng các cửa sổ riêng và Start
+từng simulator. Khi chỉ chạy N01, các trạm khác vẫn chờ/mất tín hiệu.
+
+D. Kịch bản demo IoT
+1) Chọn một trạm, bấm Xanh để kiểm tra số đo và ACK.
+2) Bấm Vàng L-3, quan sát LED vàng và còi chậm.
+3) Bấm Đỏ L+7, quan sát LED đỏ/còi nhanh và nhật ký đổi mức ngay.
+4) Giữ đỏ đủ 15 giây để mở sự cố. Telegram gửi nếu đã bật/cấu hình hợp lệ.
+5) Bấm Tắt còi 60 giây. Kiểm tra ACK, còi tắt nhưng LED/sự cố còn hoạt động.
+6) Bấm Xanh, giữ 15 giây để ghi phục hồi đúng sự cố.
+7) Quay lại biến trở, xoay biến trở và đối chiếu số Wokwi với web.
+8) Stop một trạm. Quá 30 giây từ mẫu cuối, trạm đó offline.
+9) Start lại, xem kết nối lại và mẫu mới. Tải CSV và phiếu sự cố.
+
+E. Demo mic
+Mở /mic, Bật mic, cấp quyền, Thử loa. Đặt ngưỡng phù hợp, giữ tín hiệu
+vượt mốc đủ 5 giây. Kiểm tra banner đỏ, bíp 5 giây và nhịp lặp. Nói ngắn
+3 giây rồi im lặng xuống dưới ngưỡng, nói tiếp 3 giây thì chưa được cộng
+thành cảnh báo 6 giây. Tải CSV trước khi rời trang.
+
+F. Demo nhanh không cần Wokwi
+Mở /demo, chọn trạm, bấm Bật âm thanh demo nếu muốn nghe. Bấm Chạy kịch
+bản tự động: 5 giây xanh, 20 giây đỏ, 20 giây xanh. Cảnh báo 15 giây ở
+đây chỉ là mô phỏng trong trình duyệt; không chứng minh đường truyền MQTT.
+
+11. LỖI THƯỜNG GẶP VÀ CÁCH PHÂN BIỆT
+
+Web ERR_CONNECTION_REFUSED:
+  Server chưa chạy hoặc đã dừng. Khởi động Node.js, không chỉ mở Wokwi.
+
+MQTT connected nhưng không có mẫu:
+  Kiểm tra simulator có thật sự chạy hay đang Stop/Pause; kiểm tra đúng
+  wokwi.toml, NODE_ID, broker và GROUP_ID. Xem dòng DATA trong Serial.
+
+Web còn tên/ngưỡng cũ:
+  Có thể server cũ vẫn chiếm cổng 8000. Dùng công cụ restart rồi Ctrl+F5.
+  Firmware thay đổi cũng cần Stop/Start Simulator để nạp bản .bin mới.
+
+Web chọn N03 nhưng chỉ N01 hoạt động:
+  Chọn trạm trên web chỉ đổi dữ liệu đang xem, không tạo thêm ESP32.
+
+Lệnh timeout:
+  Kiểm tra trạm online, subscribe command, tốc độ mô phỏng và ID trùng.
+  Timeout không có nghĩa đã thực thi. Chỉ ACK applied xác nhận hoàn tất.
+
+Mic đỏ nhưng không nghe:
+  Bấm Thử loa, kiểm tra tùy chọn âm thanh và đầu ra Windows/Chrome.
+
+Mic không báo sau khi nói:
+  Quan sát số dBFS và bộ đếm. Mức phải liên tục đạt/vượt ngưỡng đủ 5 giây;
+  những khoảng xuống dưới mốc làm tính lại từ đầu.
+
+12. KIỂM THỬ VÀ GIỚI HẠN CẦN NÓI ĐÚNG KHI BẢO VỆ
+
+Các báo cáo hiện có ghi rõ phạm vi: 50 unit/DOM đạt, 21 kiểm tra giao diện
+Chrome đạt, 15 kiểm tra mic với âm thanh tổng hợp đạt; bài MQTT quan sát
+nhật ký có 7 kiểm tra đạt; bài reconnect nhận được tin ở ba phiên kết nối.
+Bốn firmware đã build thành công. Đợt sửa kết nối gần nhất có quan sát
+N01 Wokwi online và nhận mẫu/ACK; không suy ra đã thử đồng thời bốn trạm.
+
+Kiểm thử âm thanh tổng hợp đi qua Web Audio không chứng minh độ chính
+xác micro vật lý, độ lớn loa hoặc phép đo dBA. Các viewport di động trong
+Chrome cũng không tự thay thế thử nghiệm trên điện thoại thật.
+
+Nhóm có thể phát triển tiếp: micro cho ESP32, hiệu chuẩn, thiết kế điện,
+TLS/ACL và xác thực web, cơ sở dữ liệu và xoay log, gửi bù dữ liệu khi
+mất mạng. Các mục này là hướng phát triển, chưa phải chức năng đã hoàn tất.
+
+GỢI Ý ĐOẠN GIỚI THIỆU KHI THUYẾT TRÌNH
+“Nhóm mô phỏng bốn trạm tiếng ồn bằng ESP32 trên Wokwi. Biến trở tạo mức
+đầu vào để kiểm tra LED, OLED và còi. ESP32 gửi MQTT tới middleware Node.js;
+middleware phân mức theo trạm, quản lý sự cố và lưu dữ liệu để web hiển thị.
+Web điều khiển lại thiết bị qua lệnh có ACK. Ngoài luồng IoT, nhóm có chế độ
+mic laptop thu âm thanh trực tiếp và cảnh báo sau năm giây. Hai nguồn dùng
+đơn vị, bộ đếm và nơi lưu khác nhau nên nhóm trình bày tách rõ.”
+
+MÃ NGUỒN ĐỐI CHIẾU
+src/main.cpp; diagram.json; platformio.ini; wokwi.toml;
+tools/sync-stations.cjs; middleware/server.cjs; middleware/fleet.cjs;
+middleware/engine.cjs; middleware/mqtt-subscriptions.cjs;
+middleware/incident-store.cjs; middleware/telegram.cjs;
+website/noise-policy.js; website/station.js; website/experience.js;
+website/mic-core.js; website/mic.js; README.md; WEB-MODES.md;
+data/verification/browser-review.json; mic-review.json;
+mqtt-observability.json; mqtt-reconnect.json; release-smoke.json.

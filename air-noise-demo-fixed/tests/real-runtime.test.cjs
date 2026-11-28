@@ -1,0 +1,33 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {RealRuntime}=require('../middleware/real-runtime.cjs');
+test('real channel rejects simulation, persists physical readings and forbids editing measurements',t=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'noise-real-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));const published=[];
+ const options={directory,publish:(node,c)=>published.push({node,c})},real=new RealRuntime(options);
+ assert.equal(real.snapshot('N01').latest,null);
+ assert.throws(()=>real.receive('N01','data',{node:'N01',noise:70,simulated:true}));
+ assert.throws(()=>real.receive('N01','data',{node:'N01',noise:70,simulated:false,inputSource:'web'}));
+ real.receive('N01','data',{node:'N01',noise:70,simulated:false,inputSource:'sensor'});
+ assert.equal(real.snapshot('N01').latest.inputSource,'sensor');assert.equal(real.snapshot('N02').latest,null);
+ assert.throws(()=>real.command('N01','set_noise'));
+ const mute=real.command('N01','mute');assert.equal(mute.seconds,60);assert.equal(published.at(-1).node,'N01');
+ real.receive('N01','ack',{node:'N01',id:mute.id,status:'applied'});assert.equal(real.snapshot('N01').commands[0].status,'applied');
+ const restarted=new RealRuntime(options);assert.equal(restarted.snapshot('N01').latest.noise,70);assert.equal(restarted.snapshot('N01').online,false);
+ assert.deepEqual(restarted.snapshot('N01').events,real.snapshot('N01').events);
+});
+test('real event history survives broken log lines, stays bounded and never replays notifications',t=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'noise-real-history-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
+ const events=Array.from({length:350},(_,i)=>({id:'event-'+i,node:i%2?'N01':'N02',type:'device_online',at:i}));
+ const eventFile=path.join(directory,'events.jsonl');
+ fs.writeFileSync(eventFile,[...events.slice().reverse().map(e=>JSON.stringify(e)),'null','{}','{"node":"N05","type":"device_online","at":9999}','{"node":"N01","type":"sample","at":10000}','{broken-final'].join('\n'));
+ const notifications=[];const options={directory,publish:()=>{},notify:e=>notifications.push(e)};
+ const real=new RealRuntime(options);
+ assert.equal(real.events.length,300);assert.deepEqual(real.events.map(e=>e.at),events.slice(50).reverse().map(e=>e.at));
+ assert(real.snapshot('N01').events.every(e=>e.node==='N01'));assert(real.snapshot('N02').events.every(e=>e.node==='N02'));
+ assert.equal(notifications.length,0);
+ real.receive('N03','data',{node:'N03',noise:40,simulated:false,inputSource:'sensor'});
+ const newEvents=real.snapshot('N03').events;assert(newEvents.length>0);assert.equal(notifications.filter(e=>e.type!=='sample').length,newEvents.length);
+ const notificationCount=notifications.length;
+ const restarted=new RealRuntime(options);assert.deepEqual(restarted.snapshot('N03').events,newEvents);
+ assert.equal(notifications.length,notificationCount);assert.equal(restarted.events.length,300);
+ assert.equal(restarted.snapshot('N03').online,false);
+});

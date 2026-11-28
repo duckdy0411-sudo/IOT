@@ -1,0 +1,1 @@
+N04: Open this folder in a separate VS Code window. Build with PlatformIO esp32dev, then Wokwi: Start Simulator. Do not run two copies of the same station. Dashboard uses the shared middleware in the root project.

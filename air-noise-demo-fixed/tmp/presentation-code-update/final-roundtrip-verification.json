@@ -1,0 +1,100 @@
+{
+  "slideCount": 23,
+  "checks": [
+    {
+      "slide": 1,
+      "identical": true
+    },
+    {
+      "slide": 2,
+      "identical": true
+    },
+    {
+      "slide": 3,
+      "identical": true
+    },
+    {
+      "slide": 4,
+      "identical": true
+    },
+    {
+      "slide": 5,
+      "identical": true
+    },
+    {
+      "slide": 6,
+      "identical": true
+    },
+    {
+      "slide": 7,
+      "identical": true
+    },
+    {
+      "slide": 8,
+      "identical": true
+    },
+    {
+      "slide": 9,
+      "identical": true
+    },
+    {
+      "slide": 10,
+      "identical": true
+    },
+    {
+      "slide": 11,
+      "identical": true
+    },
+    {
+      "slide": 12,
+      "identical": true
+    },
+    {
+      "slide": 13,
+      "identical": true
+    },
+    {
+      "slide": 14,
+      "identical": true
+    },
+    {
+      "slide": 15,
+      "identical": true
+    },
+    {
+      "slide": 16,
+      "identical": true
+    },
+    {
+      "slide": 17,
+      "identical": true
+    },
+    {
+      "slide": 18,
+      "identical": true
+    },
+    {
+      "slide": 19,
+      "identical": true
+    },
+    {
+      "slide": 20,
+      "identical": true
+    },
+    {
+      "slide": 21,
+      "identical": true
+    },
+    {
+      "slide": 22,
+      "identical": true
+    },
+    {
+      "slide": 23,
+      "identical": true
+    }
+  ],
+  "sha256": "0cf815624f10057ae6b6008641706587eae2e68e673ccd13c31e792714b85f76",
+  "delivery": "C:/Users/Admin/Downloads/IOT_DT24/IOT_DT24/air-noise-demo-fixed/output/presentation/NoiseWatch-23-slide-Bam-sat-code.pptx",
+  "originalLocked": true
+}

@@ -1,0 +1,223 @@
+#include <WiFi.h>
+#include <time.h>
+#include <PubSubClient.h>
+#include <ArduinoJson.h>
+#include <DHT.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+// Wokwi inputs: potentiometers simulate PM2.5, CO2, and noise.
+constexpr uint8_t PIN_DHT = 15;
+constexpr uint8_t PIN_PM25 = 34;
+constexpr uint8_t PIN_CO2 = 32;
+constexpr uint8_t PIN_NOISE = 33;
+constexpr uint8_t PIN_LED_GREEN = 27;
+constexpr uint8_t PIN_LED_RED = 26;
+constexpr uint8_t PIN_LED_YELLOW = 14;
+constexpr uint8_t PIN_BUZZER = 25;
+constexpr uint32_t SEND_INTERVAL_MS = 5000;
+
+const char* WIFI_SSID = "Wokwi-GUEST";
+const char* WIFI_PASSWORD = "";
+const char* MQTT_HOST = "broker.hivemq.com";
+constexpr uint16_t MQTT_PORT = 1883;
+#ifndef AIR_NODE_ID
+#define AIR_NODE_ID "N01"
+#endif
+#ifndef AIR_SITE_NAME
+#define AIR_SITE_NAME "Tuyen duong"
+#endif
+const char* NODE_ID = AIR_NODE_ID;
+// Change this to a unique group name and use the same value in website/index.html.
+const char* GROUP_ID = "nhom-iot-demo-7381";
+
+String dataTopic;
+String alertTopic;
+WiFiClient wifiClient;
+PubSubClient mqtt(wifiClient);
+DHT dht(PIN_DHT, DHT22);
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+
+struct Reading { float pm25, co2, noise, temp, humidity; int aqi; };
+Reading reading{};
+uint32_t lastSent = 0;
+bool oledReady = false;
+
+float readAnalogAverage(uint8_t pin) {
+  uint32_t total = 0;
+  for (int i = 0; i < 12; ++i) { total += analogRead(pin); delay(2); }
+  return total / 12.0f;
+}
+
+struct Breakpoint { float cLow, cHigh; int iLow, iHigh; };
+const Breakpoint pm25Breakpoints[] = {
+  {0.0, 12.0, 0, 50}, {12.1, 35.4, 51, 100}, {35.5, 55.4, 101, 150},
+  {55.5, 150.4, 151, 200}, {150.5, 250.4, 201, 300},
+  {250.5, 350.4, 301, 400}, {350.5, 500.4, 401, 500}
+};
+
+int calculateAqi(float concentration) {
+  const float c = roundf(constrain(concentration, 0.0f, 500.4f) * 10.0f) / 10.0f;
+  for (const auto& bp : pm25Breakpoints) {
+    if (c <= bp.cHigh) {
+      const float value = (bp.iHigh - bp.iLow) * (c - bp.cLow) / (bp.cHigh - bp.cLow) + bp.iLow;
+      return lroundf(value);
+    }
+  }
+  return 500;
+}
+
+const char* aqiLabel(int aqi) {
+  if (aqi <= 50) return "Tot";
+  if (aqi <= 100) return "Trung binh";
+  if (aqi <= 150) return "Kem";
+  if (aqi <= 200) return "Xau";
+  if (aqi <= 300) return "Rat xau";
+  return "Nguy hai";
+}
+
+void connectWiFi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
+  Serial.print("Connecting to Wokwi WiFi");
+  while (WiFi.status() != WL_CONNECTED) { delay(300); Serial.print('.'); }
+  Serial.printf("\nWiFi connected, IP: %s\n", WiFi.localIP().toString().c_str());
+}
+
+void connectMqtt() {
+  while (!mqtt.connected()) {
+    const String clientId = String("air-noise-") + NODE_ID + "-" + String(random(0xffff), HEX);
+    Serial.print("Connecting to MQTT... ");
+    if (mqtt.connect(clientId.c_str())) Serial.println("connected");
+    else { Serial.printf("failed, state=%d; retry in 2 seconds\n", mqtt.state()); delay(2000); }
+  }
+}
+
+void readSensors() {
+  reading.pm25 = readAnalogAverage(PIN_PM25) * (300.0f / 4095.0f);
+  reading.co2 = 400.0f + readAnalogAverage(PIN_CO2) * (1600.0f / 4095.0f);
+  reading.noise = 30.0f + readAnalogAverage(PIN_NOISE) * (80.0f / 4095.0f);
+  const float temperature = dht.readTemperature();
+  const float humidity = dht.readHumidity();
+  if (!isnan(temperature)) reading.temp = temperature;
+  if (!isnan(humidity)) reading.humidity = humidity;
+  reading.aqi = calculateAqi(reading.pm25);
+}
+
+// Reference profiles, not a regulatory compliance measurement.
+// N01: road traffic affecting A/B/C, Table 5. Others: Table 1 baseline
+// for sources under 1.3.3.1; duration/background corrections not applied.
+bool referenceTimeReady = false;
+float noiseLimit() {
+  const time_t now = time(nullptr);
+  referenceTimeReady = now > 1700000000;
+  struct tm local{};
+  if (referenceTimeReady) localtime_r(&now, &local);
+  const int hour = referenceTimeReady ? local.tm_hour : 12;
+  const bool night = hour < 6 || hour >= 22;
+  if (String(NODE_ID) == "N01") return night ? 58.0f : 68.0f;
+  const bool sensitive = String(NODE_ID) == "N03" || String(NODE_ID) == "N04";
+  const float dayLimit = sensitive ? 50.0f : 55.0f;
+  return dayLimit - (night ? 10.0f : hour >= 18 ? 5.0f : 0.0f);
+}
+
+uint8_t noiseLevel() {
+  const float limit = noiseLimit();
+  return reading.noise > limit ? 2 : reading.noise >= limit - 5.0f ? 1 : 0;
+}
+
+String makeAlertMessage() {
+  const uint8_t level = noiseLevel();
+  if (!level) return String();
+  return String(level == 2 ? "Vuot moc tham chieu " : "Gan moc tham chieu ") + String(noiseLimit(), 0) + " dB (mo phong)";
+}
+
+void updateOutputs() {
+  const uint8_t level = noiseLevel();
+  digitalWrite(PIN_LED_GREEN, level == 0 ? HIGH : LOW);
+  digitalWrite(PIN_LED_YELLOW, level == 1 ? HIGH : LOW);
+  digitalWrite(PIN_LED_RED, level == 2 ? HIGH : LOW);
+  // Non-blocking beep cadence: yellow 150ms/1500ms; red 150ms/350ms.
+  static uint8_t previousLevel = 255;
+  static uint32_t cycleStart = 0;
+  const uint32_t now = millis();
+  if (level != previousLevel) { cycleStart = now; previousLevel = level; }
+  const uint32_t period = level == 2 ? 350 : 1500;
+  if (level && (now - cycleStart) % period < 150) tone(PIN_BUZZER, level == 2 ? 2400 : 1400);
+  else noTone(PIN_BUZZER);
+}
+
+void updateDisplay(bool alert) {
+  if (!oledReady) return;
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.printf("TRAM DO TIENG ON\n");
+  display.printf("On: %.1f dB*\n", reading.noise);
+  display.printf("Moc: %.0f dB* %s\n", noiseLimit(), referenceTimeReady ? "VN" : "NGAY*");
+  display.printf("%s\n", noiseLevel() == 2 ? "DO: NGUY CO CAO" : noiseLevel() == 1 ? "VANG: CANH BAO" : "XANH: BINH THUONG");
+  display.printf("*Mo phong, chua chuan\n");
+  display.printf("T:%.1fC H:%.0f%%", reading.temp, reading.humidity);
+  display.display();
+}
+
+void publishReading(const String& alertMessage) {
+  JsonDocument doc;
+  doc["node"] = NODE_ID;
+  doc["location"] = AIR_SITE_NAME;
+  doc["pm25"] = roundf(reading.pm25 * 10) / 10.0f;
+  doc["aqi"] = reading.aqi;
+  doc["level"] = aqiLabel(reading.aqi);
+  doc["co2"] = lroundf(reading.co2);
+  doc["noiseLevel"] = noiseLevel();
+  doc["noiseLimit"] = noiseLimit();
+  doc["timeSynced"] = referenceTimeReady;
+  doc["simulated"] = true;
+  doc["noise"] = roundf(reading.noise * 10) / 10.0f;
+  doc["temp"] = roundf(reading.temp * 10) / 10.0f;
+  doc["humidity"] = roundf(reading.humidity * 10) / 10.0f;
+  doc["alert"] = alertMessage.length() > 0;
+  doc["alertMessage"] = alertMessage;
+  doc["timestamp"] = millis();
+  char payload[768];
+  const size_t length = serializeJson(doc, payload, sizeof(payload));
+  const bool ok = mqtt.publish(dataTopic.c_str(), payload, length);
+  Serial.printf("%s %s\n", ok ? "Published:" : "Publish failed:", payload);
+  if (alertMessage.length() > 0) mqtt.publish(alertTopic.c_str(), alertMessage.c_str());
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_LED_GREEN, OUTPUT);
+  pinMode(PIN_LED_RED, OUTPUT);
+  pinMode(PIN_LED_YELLOW, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  analogReadResolution(12);
+  dht.begin();
+  Wire.begin(21, 22);
+  oledReady = display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  dataTopic = String("iot/") + GROUP_ID + "/airnoise/" + NODE_ID + "/data";
+  alertTopic = String("iot/") + GROUP_ID + "/airnoise/" + NODE_ID + "/alert";
+  connectWiFi();
+  configTime(7 * 3600, 0, "pool.ntp.org", "time.google.com");
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setBufferSize(1024);
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) connectWiFi();
+  if (!mqtt.connected()) connectMqtt();
+  mqtt.loop();
+  updateOutputs();
+  if (millis() - lastSent >= SEND_INTERVAL_MS) {
+    lastSent = millis();
+    readSensors();
+    const String alertMessage = makeAlertMessage();
+    const bool alert = alertMessage.length() > 0;
+
+    updateDisplay(alert);
+    publishReading(alertMessage);
+  }
+}

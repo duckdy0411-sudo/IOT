@@ -1,0 +1,30 @@
+BOM VÀ WIRING — ĐỐI CHIẾU diagram.json VÀ src/main.cpp
+
+Mỗi trạm Wokwi:
+1 ESP32 DevKit C V4; 1 biến trở; 1 OLED SSD1306 128x64 I2C địa chỉ 0x3C;
+1 LED xanh; 1 LED vàng; 1 LED đỏ; 1 buzzer; dây nối theo diagram.json.
+Bốn trạm: nhân số lượng trên với 4. Node.js và MQTT là thành phần phần mềm.
+Không dự toán giá mua: mô hình hiện dùng Wokwi, chưa chốt phần cứng thực.
+
+Thiết bị/chân              ESP32              Vai trò
+Biến trở VCC              3V3                Nguồn
+Biến trở GND              GND.1              Mass chung
+Biến trở SIG              GPIO33             ADC input mô phỏng
+OLED VCC                  3V3                Nguồn
+OLED GND                  GND.1              Mass chung
+OLED SDA                  GPIO21             I2C data
+OLED SCL                  GPIO22             I2C clock
+LED xanh A                GPIO27             Output xanh
+LED vàng A                GPIO14             Output vàng
+LED đỏ A                  GPIO26             Output đỏ
+Ba LED C                  GND.1              Mass chung
+Buzzer chân 2             GPIO25             Output âm thanh
+Buzzer chân 1             GND.1              Mass chung
+
+Nguồn chuẩn sơ đồ: diagram.json tại root và bản sao trong từng project trạm.
+Firmware: NOISE_PIN=33, GREEN_PIN=27, YELLOW_PIN=14, RED_PIN=26, BUZZER_PIN=25.
+N01–N04 dùng cùng wiring, khác mã node và firmware tương ứng.
+
+Đây là wiring mô phỏng. Nếu chuyển sang mạch vật lý, phải thiết kế điện trở
+hạn dòng LED, mức điện áp và mạch điều khiển tải phù hợp; không sao chép
+nguyên sơ đồ Wokwi rồi mặc định là mạch đo thực tế đã đạt yêu cầu.

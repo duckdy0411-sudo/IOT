@@ -1,0 +1,4818 @@
+[
+  {
+    "slide": 1,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "text_1",
+        "text": "ĐỒ ÁN MÔN HỌC INTERNET OF THINGS",
+        "frame": {
+          "left": 67.2,
+          "top": 96,
+          "width": 614.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "name": "text_2",
+        "text": "Hệ thống giám sát\nvà cảnh báo\ntiếng ồn",
+        "frame": {
+          "left": 67.2,
+          "top": 148.8,
+          "width": 614.4,
+          "height": 192
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_3",
+        "text": "NoiseWatch theo kiến trúc IoT 4 tầng",
+        "frame": {
+          "left": 67.2,
+          "top": 350.40000000000003,
+          "width": 614.4,
+          "height": 48
+        }
+      },
+      {
+        "index": 3,
+        "name": "card_4",
+        "text": "",
+        "frame": {
+          "left": 67.2,
+          "top": 441.6,
+          "width": 576,
+          "height": 163.20000000000002
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_5",
+        "text": "Nhóm thực hiện: …\nThành viên / MSSV: …\nGiảng viên hướng dẫn: …",
+        "frame": {
+          "left": 96,
+          "top": 460.8,
+          "width": 528,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 5,
+        "name": "card_6",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 86.4,
+          "width": 489.6,
+          "height": 547.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_7",
+        "text": "NOISEWATCH",
+        "frame": {
+          "left": 758.4,
+          "top": 105.60000000000001,
+          "width": 288,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 7,
+        "name": "lcd_8",
+        "text": "MIC LAPTOP",
+        "frame": {
+          "left": 1003.2,
+          "top": 100.8,
+          "width": 192,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 8,
+        "name": "slot_9",
+        "text": "",
+        "frame": {
+          "left": 763.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_11",
+        "text": "DƯỚI MỐC",
+        "frame": {
+          "left": 763.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "slot_12",
+        "text": "",
+        "frame": {
+          "left": 907.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_13",
+        "text": "ĐẾM 5s",
+        "frame": {
+          "left": 907.2,
+          "top": 240,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_14",
+        "text": "ĐẠT MỐC",
+        "frame": {
+          "left": 907.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 13,
+        "name": "slot_15",
+        "text": "",
+        "frame": {
+          "left": 1051.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 14,
+        "name": "text_17",
+        "text": "CẢNH BÁO",
+        "frame": {
+          "left": 1051.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 15,
+        "name": "lane_18",
+        "text": "",
+        "frame": {
+          "left": 763.2,
+          "top": 422.40000000000003,
+          "width": 412.8,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_22",
+        "text": "Đạt / vượt ngưỡng liên tục đủ 5 giây",
+        "frame": {
+          "left": 763.2,
+          "top": 561.6,
+          "width": 412.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 17,
+        "name": "NoiseWatch editable label",
+        "text": "MỨC ÂM THANH\nTỪ MICRO LAPTOP",
+        "frame": {
+          "left": 780,
+          "top": 443,
+          "width": 375,
+          "height": 68
+        }
+      },
+      {
+        "index": 18,
+        "name": "NoiseWatch editable label",
+        "text": "< ngưỡng",
+        "frame": {
+          "left": 772,
+          "top": 230,
+          "width": 105,
+          "height": 57
+        }
+      },
+      {
+        "index": 19,
+        "name": "NoiseWatch editable label",
+        "text": "≥ ngưỡng",
+        "frame": {
+          "left": 1061,
+          "top": 230,
+          "width": 105,
+          "height": 57
+        }
+      }
+    ],
+    "images": [],
+    "tables": []
+  },
+  {
+    "slide": 2,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "GIỚI THIỆU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Thành viên thực hiện",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_23",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_24",
+        "text": "",
+        "frame": {
+          "left": 175.20000000000002,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_26",
+        "text": "Thành viên 01",
+        "frame": {
+          "left": 57.6,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_27",
+        "text": "Họ tên / MSSV: …",
+        "frame": {
+          "left": 57.6,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_29",
+        "text": "",
+        "frame": {
+          "left": 456,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_30",
+        "text": "",
+        "frame": {
+          "left": 573.6,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_32",
+        "text": "Thành viên 02",
+        "frame": {
+          "left": 456,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_33",
+        "text": "Họ tên / MSSV: …",
+        "frame": {
+          "left": 456,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_35",
+        "text": "",
+        "frame": {
+          "left": 854.4,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_36",
+        "text": "",
+        "frame": {
+          "left": 972,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_38",
+        "text": "Thành viên 03",
+        "frame": {
+          "left": 854.4,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_39",
+        "text": "Họ tên / MSSV: …",
+        "frame": {
+          "left": 854.4,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 14,
+        "name": "Slide Number Placeholder 0",
+        "text": "2",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 208.8,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "13",
+        "frame": {
+          "left": 607.2,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "19",
+        "frame": {
+          "left": 1005.6,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 3,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "MỞ ĐẦU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Bối cảnh và đặt vấn đề",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_41",
+        "text": "Nhu cầu giám sát tiếng ồn",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 576,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "name": "card_42",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 249.60000000000002,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "name": "iconbg_43",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 268.8,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_45",
+        "text": "Số đo tức thời khó thể hiện một đợt tiếng ồn kéo dài. Cảnh báo cần xét cả mức và thời gian.",
+        "frame": {
+          "left": 168,
+          "top": 259.2,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_46",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 374.40000000000003,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_47",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 393.6,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_49",
+        "text": "Nhiều vị trí cần dữ liệu riêng để người dùng biết đúng nơi phát sinh cảnh báo.",
+        "frame": {
+          "left": 168,
+          "top": 384,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 9,
+        "name": "card_50",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 499.20000000000005,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 10,
+        "name": "iconbg_51",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 518.4,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_53",
+        "text": "Lịch sử và thời điểm phục hồi giúp đối chiếu sự cố sau khi mức ồn giảm.",
+        "frame": {
+          "left": 168,
+          "top": 508.8,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_54",
+        "text": "Yêu cầu khi xây dựng mô hình",
+        "frame": {
+          "left": 681.6,
+          "top": 187.20000000000002,
+          "width": 537.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "name": "card_55",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 249.60000000000002,
+          "width": 537.6,
+          "height": 168
+        }
+      },
+      {
+        "index": 14,
+        "name": "iconbg_56",
+        "text": "",
+        "frame": {
+          "left": 700.8000000000001,
+          "top": 297.6,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 15,
+        "name": "text_58",
+        "text": "Dữ liệu, lệnh điều khiển và phản hồi phải gắn đúng trạm N01–N04, kể cả khi đổi trạm trên web.",
+        "frame": {
+          "left": 796.8000000000001,
+          "top": 264,
+          "width": 403.2,
+          "height": 139.20000000000002
+        }
+      },
+      {
+        "index": 16,
+        "name": "card_59",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 436.8,
+          "width": 537.6,
+          "height": 168
+        }
+      },
+      {
+        "index": 17,
+        "name": "iconbg_60",
+        "text": "",
+        "frame": {
+          "left": 700.8000000000001,
+          "top": 484.8,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 18,
+        "name": "text_62",
+        "text": "Tách dữ liệu mô phỏng Wokwi với âm thanh mic laptop. Mỗi nguồn có đơn vị và quy tắc riêng.",
+        "frame": {
+          "left": 796.8000000000001,
+          "top": 451.2,
+          "width": 403.2,
+          "height": 139.20000000000002
+        }
+      },
+      {
+        "index": 19,
+        "name": "Slide Number Placeholder 0",
+        "text": "3",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 285.6,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 410.40000000000003,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 2,
+        "id": "16",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 535.2,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 3,
+        "id": "21",
+        "frame": {
+          "left": 718.8000000000001,
+          "top": 315.6,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 4,
+        "id": "25",
+        "frame": {
+          "left": 718.8000000000001,
+          "top": 502.8,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 4,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "MỞ ĐẦU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Mục tiêu và phạm vi đề tài",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_63",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_64",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_66",
+        "text": "Cảnh báo tại trạm",
+        "frame": {
+          "left": 196.8,
+          "top": 216,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_67",
+        "text": "ESP32 đọc input mô phỏng, phân mức xanh / vàng / đỏ và điều khiển LED, OLED, còi.",
+        "frame": {
+          "left": 196.8,
+          "top": 264,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_68",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_69",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 220.8,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_71",
+        "text": "Theo dõi bốn trạm",
+        "frame": {
+          "left": 792,
+          "top": 216,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_72",
+        "text": "N01–N04 có số đo, lịch sử, lệnh và ACK riêng. Dashboard cho phép chọn trạm trực tiếp.",
+        "frame": {
+          "left": 792,
+          "top": 264,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_73",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_74",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_76",
+        "text": "Thu âm bằng mic laptop",
+        "frame": {
+          "left": 196.8,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_77",
+        "text": "Xử lý RMS dBFS trong trình duyệt. Đạt / vượt ngưỡng liên tục 5 giây sẽ báo đỏ và phát bíp.",
+        "frame": {
+          "left": 196.8,
+          "top": 494.40000000000003,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 14,
+        "name": "card_78",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "name": "iconbg_79",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_81",
+        "text": "Điều khiển và lưu minh chứng",
+        "frame": {
+          "left": 792,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_82",
+        "text": "Gửi lệnh MQTT có mã ID, theo dõi ACK, lưu sự cố và xuất CSV để đối chiếu.",
+        "frame": {
+          "left": 792,
+          "top": 494.40000000000003,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 18,
+        "name": "Slide Number Placeholder 0",
+        "text": "4",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 108,
+          "top": 242.4,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 703.2,
+          "top": 242.4,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "frame": {
+          "left": 108,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "frame": {
+          "left": 703.2,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 5,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "KIẾN TRÚC",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Kiến trúc IoT 4 tầng tổng thể",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_83",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_84",
+        "text": "",
+        "frame": {
+          "left": 148.8,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_86",
+        "text": "Tầng 1",
+        "frame": {
+          "left": 57.6,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_87",
+        "text": "Thiết bị và chấp hành",
+        "frame": {
+          "left": 72,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_88",
+        "text": "4 ESP32 trên Wokwi\nBiến trở / input web\nLED xanh, vàng, đỏ\nOLED và buzzer",
+        "frame": {
+          "left": 76.8,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 7,
+        "name": "arrow_89",
+        "text": "",
+        "frame": {
+          "left": 330.24,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 8,
+        "name": "card_90",
+        "text": "",
+        "frame": {
+          "left": 362.88,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 9,
+        "name": "iconbg_91",
+        "text": "",
+        "frame": {
+          "left": 454.08000000000004,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "text_93",
+        "text": "Tầng 2",
+        "frame": {
+          "left": 362.88,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_94",
+        "text": "Mạng và kết nối",
+        "frame": {
+          "left": 377.28000000000003,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_95",
+        "text": "Wi-Fi và MQTT\nBroker HiveMQ\nTopic riêng theo trạm\nData, command và ACK",
+        "frame": {
+          "left": 382.08000000000004,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 13,
+        "name": "arrow_96",
+        "text": "",
+        "frame": {
+          "left": 635.52,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 14,
+        "name": "card_97",
+        "text": "",
+        "frame": {
+          "left": 668.1600000000001,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 15,
+        "name": "iconbg_98",
+        "text": "",
+        "frame": {
+          "left": 759.36,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_100",
+        "text": "Tầng 3",
+        "frame": {
+          "left": 668.1600000000001,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_101",
+        "text": "Xử lý trung gian\nNode.js",
+        "frame": {
+          "left": 682.5600000000001,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 18,
+        "name": "text_102",
+        "text": "Phân mức theo thời gian\nChạy 2 luật sự cố\nTheo dõi offline / ACK\nLưu JSONL và JSON",
+        "frame": {
+          "left": 687.36,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 19,
+        "name": "arrow_103",
+        "text": "",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 20,
+        "name": "card_104",
+        "text": "",
+        "frame": {
+          "left": 973.44,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 21,
+        "name": "iconbg_105",
+        "text": "",
+        "frame": {
+          "left": 1064.64,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 22,
+        "name": "text_107",
+        "text": "Tầng 4",
+        "frame": {
+          "left": 973.44,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 23,
+        "name": "text_108",
+        "text": "Ứng dụng Web",
+        "frame": {
+          "left": 987.84,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 24,
+        "name": "text_109",
+        "text": "Chọn N01–N04\nBiểu đồ và lịch sử\nĐiều khiển thiết bị\nMic laptop xử lý cục bộ",
+        "frame": {
+          "left": 992.64,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 25,
+        "name": "Slide Number Placeholder 0",
+        "text": "5",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 170.4,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "14",
+        "frame": {
+          "left": 475.68,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "21",
+        "frame": {
+          "left": 780.96,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "id": "28",
+        "frame": {
+          "left": 1086.24,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 6,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "KIẾN TRÚC",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Luồng dữ liệu hai chiều",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_110",
+        "text": "Chiều lên từ thiết bị tới ứng dụng",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "name": "card_111",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 4,
+        "name": "iconbg_112",
+        "text": "",
+        "frame": {
+          "left": 129.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_114",
+        "text": "Biến trở hoặc input web",
+        "frame": {
+          "left": 67.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 6,
+        "name": "arrow_115",
+        "text": "",
+        "frame": {
+          "left": 266.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 7,
+        "name": "card_116",
+        "text": "",
+        "frame": {
+          "left": 297.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 8,
+        "name": "iconbg_117",
+        "text": "",
+        "frame": {
+          "left": 369.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_119",
+        "text": "ESP32 lấy mẫu và phân mức",
+        "frame": {
+          "left": 307.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 10,
+        "name": "arrow_120",
+        "text": "",
+        "frame": {
+          "left": 506.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 11,
+        "name": "card_121",
+        "text": "",
+        "frame": {
+          "left": 537.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "iconbg_122",
+        "text": "",
+        "frame": {
+          "left": 609.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_124",
+        "text": "MQTT theo trạm",
+        "frame": {
+          "left": 547.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 14,
+        "name": "arrow_125",
+        "text": "",
+        "frame": {
+          "left": 746.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 15,
+        "name": "card_126",
+        "text": "",
+        "frame": {
+          "left": 777.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 16,
+        "name": "iconbg_127",
+        "text": "",
+        "frame": {
+          "left": 849.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_129",
+        "text": "Node.js xử lý và lưu",
+        "frame": {
+          "left": 787.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 18,
+        "name": "arrow_130",
+        "text": "",
+        "frame": {
+          "left": 986.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 19,
+        "name": "card_131",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 20,
+        "name": "iconbg_132",
+        "text": "",
+        "frame": {
+          "left": 1089.6000000000001,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 21,
+        "name": "text_134",
+        "text": "Dashboard hiển thị",
+        "frame": {
+          "left": 1027.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 22,
+        "name": "text_135",
+        "text": "Chiều xuống từ ứng dụng tới thiết bị",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 23,
+        "name": "card_136",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 24,
+        "name": "iconbg_137",
+        "text": "",
+        "frame": {
+          "left": 129.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 25,
+        "name": "text_139",
+        "text": "Người dùng chọn trạm và lệnh",
+        "frame": {
+          "left": 67.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 26,
+        "name": "arrow_140",
+        "text": "",
+        "frame": {
+          "left": 266.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 27,
+        "name": "card_141",
+        "text": "",
+        "frame": {
+          "left": 297.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 28,
+        "name": "iconbg_142",
+        "text": "",
+        "frame": {
+          "left": 369.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 29,
+        "name": "text_144",
+        "text": "Node.js tạo mã lệnh",
+        "frame": {
+          "left": 307.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 30,
+        "name": "arrow_145",
+        "text": "",
+        "frame": {
+          "left": 506.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 31,
+        "name": "card_146",
+        "text": "",
+        "frame": {
+          "left": 537.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 32,
+        "name": "iconbg_147",
+        "text": "",
+        "frame": {
+          "left": 609.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 33,
+        "name": "text_149",
+        "text": "MQTT gửi command",
+        "frame": {
+          "left": 547.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 34,
+        "name": "arrow_150",
+        "text": "",
+        "frame": {
+          "left": 746.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 35,
+        "name": "card_151",
+        "text": "",
+        "frame": {
+          "left": 777.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 36,
+        "name": "iconbg_152",
+        "text": "",
+        "frame": {
+          "left": 849.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 37,
+        "name": "text_154",
+        "text": "ESP32 kiểm tra và áp dụng",
+        "frame": {
+          "left": 787.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 38,
+        "name": "arrow_155",
+        "text": "",
+        "frame": {
+          "left": 986.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 39,
+        "name": "card_156",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 40,
+        "name": "iconbg_157",
+        "text": "",
+        "frame": {
+          "left": 1089.6000000000001,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 41,
+        "name": "text_159",
+        "text": "ACK khớp ID và trạm",
+        "frame": {
+          "left": 1027.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 42,
+        "name": "Slide Number Placeholder 0",
+        "text": "6",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "frame": {
+          "left": 144,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 1,
+        "id": "13",
+        "frame": {
+          "left": 384,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 2,
+        "id": "18",
+        "frame": {
+          "left": 624,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 3,
+        "id": "23",
+        "frame": {
+          "left": 864,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 4,
+        "id": "28",
+        "frame": {
+          "left": 1104,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 5,
+        "id": "33",
+        "frame": {
+          "left": 144,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 6,
+        "id": "38",
+        "frame": {
+          "left": 384,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 7,
+        "id": "43",
+        "frame": {
+          "left": 624,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 8,
+        "id": "48",
+        "frame": {
+          "left": 864,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 9,
+        "id": "53",
+        "frame": {
+          "left": 1104,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 7,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 1  PHẦN CỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Linh kiện và BOM mô phỏng Wokwi",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_160",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 633.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "text_163",
+        "text": "ESP32 DevKit C V4 kết nối Wi-Fi",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 187.20000000000002,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_165",
+        "text": "Biến trở giả lập mức ồn tại GPIO33",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 237.12,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_167",
+        "text": "3 LED xanh, vàng, đỏ hiển thị mức",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 287.04,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_169",
+        "text": "Buzzer phát nhịp cảnh báo tại GPIO25",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 336.96000000000004,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 7,
+        "name": "text_171",
+        "text": "OLED I²C hiển thị số đo và trạng thái",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 386.88,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_173",
+        "text": "Bốn trạm dùng cùng cấu hình phần cứng",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 436.8,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 9,
+        "name": "card_174",
+        "text": "",
+        "frame": {
+          "left": 720,
+          "top": 499.20000000000005,
+          "width": 499.20000000000005,
+          "height": 144
+        }
+      },
+      {
+        "index": 10,
+        "name": "text_175",
+        "text": "Phạm vi BOM\nDanh mục theo diagram.json, không có giá. Bốn trạm nhân số lượng với 4. Khi lắp thật cần chọn micro, nguồn và mạch tải phù hợp.",
+        "frame": {
+          "left": 744,
+          "top": 508.8,
+          "width": 460.8,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 11,
+        "name": "Slide Number Placeholder 0",
+        "text": "7",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 193.92000000000002,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 1,
+        "id": "9",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 243.84,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 2,
+        "id": "11",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 293.76,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 3,
+        "id": "13",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 343.68,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 4,
+        "id": "15",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 393.6,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 5,
+        "id": "17",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 443.52000000000004,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      }
+    ],
+    "tables": [
+      {
+        "rows": 7
+      }
+    ]
+  },
+  {
+    "slide": 8,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 1  PHẦN CỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Bảng nối dây và định danh trạm",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "Slide Number Placeholder 0",
+        "text": "8",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "rows": 7
+      }
+    ]
+  },
+  {
+    "slide": 9,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 1  FIRMWARE",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Kiến trúc phần mềm trên ESP32",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_177",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_178",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 216,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_180",
+        "text": "Đọc đầu vào",
+        "frame": {
+          "left": 177.6,
+          "top": 216,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_181",
+        "text": "Mỗi giây đọc trung bình 12 mẫu ADC. Có thể chuyển sang input web để thử các mức ồn.",
+        "frame": {
+          "left": 177.6,
+          "top": 264,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_182",
+        "text": "",
+        "frame": {
+          "left": 744,
+          "top": 187.20000000000002,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_183",
+        "text": "",
+        "frame": {
+          "left": 768,
+          "top": 216,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_185",
+        "text": "Điều khiển đầu ra",
+        "frame": {
+          "left": 864,
+          "top": 216,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_186",
+        "text": "Phân mức xanh / vàng / đỏ. Còi chạy theo nhịp, hỗ trợ mute 60 giây theo đồng hồ ESP32.",
+        "frame": {
+          "left": 864,
+          "top": 264,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_187",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_188",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 451.2,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_190",
+        "text": "Hiển thị và xác nhận",
+        "frame": {
+          "left": 177.6,
+          "top": 451.2,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_191",
+        "text": "OLED thể hiện số đo, mốc và nguồn input. ACK trả trạng thái sau khi áp dụng lệnh.",
+        "frame": {
+          "left": 177.6,
+          "top": 499.20000000000005,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 14,
+        "name": "card_192",
+        "text": "",
+        "frame": {
+          "left": 744,
+          "top": 422.40000000000003,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "name": "iconbg_193",
+        "text": "",
+        "frame": {
+          "left": 768,
+          "top": 451.2,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_195",
+        "text": "Mạng và MQTT",
+        "frame": {
+          "left": 864,
+          "top": 451.2,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_196",
+        "text": "Gửi telemetry mỗi 2 giây, thử kết nối lại có giới hạn thời gian và tiếp tục xử lý tại chỗ.",
+        "frame": {
+          "left": 864,
+          "top": 499.20000000000005,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 18,
+        "name": "hub_197",
+        "text": "Vòng lặp phối hợp theo millis()\nĐọc mẫu, cập nhật, mạng và gửi dữ liệu",
+        "frame": {
+          "left": 537.6,
+          "top": 302.40000000000003,
+          "width": 201.6,
+          "height": 201.6
+        }
+      },
+      {
+        "index": 19,
+        "name": "Slide Number Placeholder 0",
+        "text": "9",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 100.8,
+          "top": 235.20000000000002,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 787.2,
+          "top": 235.20000000000002,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "frame": {
+          "left": 100.8,
+          "top": 470.40000000000003,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "frame": {
+          "left": 787.2,
+          "top": 470.40000000000003,
+          "width": 38.4,
+          "height": 38.4
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 10,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 1  XỬ LÝ TÍN HIỆU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Lấy mẫu, lọc và giới hạn phép đo",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_198",
+        "text": "12 mẫu",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 3,
+        "name": "text_199",
+        "text": "Trung bình ADC trong một lần đọc",
+        "frame": {
+          "left": 316.8,
+          "top": 187.20000000000002,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_200",
+        "text": "1 giây",
+        "frame": {
+          "left": 57.6,
+          "top": 340.8,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_201",
+        "text": "Chu kỳ đọc input của ESP32",
+        "frame": {
+          "left": 316.8,
+          "top": 340.8,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_202",
+        "text": "2 giây",
+        "frame": {
+          "left": 57.6,
+          "top": 494.40000000000003,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 7,
+        "name": "text_203",
+        "text": "Chu kỳ gửi telemetry khi có mạng",
+        "frame": {
+          "left": 316.8,
+          "top": 494.40000000000003,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 8,
+        "name": "card_204",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 187.20000000000002,
+          "width": 489.6,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 9,
+        "name": "iconbg_205",
+        "text": "",
+        "frame": {
+          "left": 753.6,
+          "top": 211.20000000000002,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 10,
+        "name": "text_207",
+        "text": "Mức mô phỏng Wokwi",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 220.8,
+          "width": 355.2,
+          "height": 48
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_208",
+        "text": "Ánh xạ ADC sang 30–110 dB*. Mốc 68 ban ngày và 58 ban đêm là cấu hình tham chiếu của đồ án.",
+        "frame": {
+          "left": 753.6,
+          "top": 292.8,
+          "width": 446.40000000000003,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 12,
+        "name": "card_209",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 427.2,
+          "width": 489.6,
+          "height": 216
+        }
+      },
+      {
+        "index": 13,
+        "name": "iconbg_210",
+        "text": "",
+        "frame": {
+          "left": 753.6,
+          "top": 451.2,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 14,
+        "name": "text_212",
+        "text": "Mức tín hiệu mic laptop",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 460.8,
+          "width": 355.2,
+          "height": 48
+        }
+      },
+      {
+        "index": 15,
+        "name": "text_213",
+        "text": "RMS từ PCM, loại thành phần DC rồi tính dBFS. Giá trị phụ thuộc micro và gain, cần hiệu chuẩn để suy ra dBA.",
+        "frame": {
+          "left": 753.6,
+          "top": 532.8000000000001,
+          "width": 446.40000000000003,
+          "height": 100.8
+        }
+      },
+      {
+        "index": 16,
+        "name": "Slide Number Placeholder 0",
+        "text": "10",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "13",
+        "frame": {
+          "left": 771.6,
+          "top": 229.20000000000002,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "18",
+        "frame": {
+          "left": 771.6,
+          "top": 469.20000000000005,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 11,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "THỰC TẾ  MIC LAPTOP",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Thu âm và xử lý trong trình duyệt",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_214",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 422.40000000000003,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_215",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 211.20000000000002,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_217",
+        "text": "Đầu vào âm thanh trực tiếp",
+        "frame": {
+          "left": 168,
+          "top": 220.8,
+          "width": 297.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_218",
+        "text": "Người dùng bấm Bật mic và cấp quyền\nMột micro thu tại vị trí laptop\nN01–N04 là nhãn cho từng phiên\nĐổi trạm sẽ dừng thu",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 307.2,
+          "width": 379.2,
+          "height": 316.8
+        }
+      },
+      {
+        "index": 6,
+        "name": "chip_219",
+        "text": "",
+        "frame": {
+          "left": 518.4,
+          "top": 187.20000000000002,
+          "width": 700.8000000000001,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "name": "text_220",
+        "text": "Hai bước xử lý của chế độ Mic",
+        "frame": {
+          "left": 547.2,
+          "top": 201.6,
+          "width": 643.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 8,
+        "name": "card_221",
+        "text": "",
+        "frame": {
+          "left": 547.2,
+          "top": 259.2,
+          "width": 307.2,
+          "height": 364.8
+        }
+      },
+      {
+        "index": 9,
+        "name": "iconbg_222",
+        "text": "",
+        "frame": {
+          "left": 566.4,
+          "top": 278.40000000000003,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 10,
+        "name": "text_224",
+        "text": "Thu mẫu và tính mức",
+        "frame": {
+          "left": 643.2,
+          "top": 278.40000000000003,
+          "width": 201.6,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_225",
+        "text": "getUserMedia và Web Audio\nĐọc cửa sổ 8.192 mẫu PCM\nCập nhật khoảng 100 ms\nLoại DC, tính RMS dBFS",
+        "frame": {
+          "left": 566.4,
+          "top": 360,
+          "width": 273.6,
+          "height": 249.60000000000002
+        }
+      },
+      {
+        "index": 12,
+        "name": "card_226",
+        "text": "",
+        "frame": {
+          "left": 878.4,
+          "top": 259.2,
+          "width": 307.2,
+          "height": 364.8
+        }
+      },
+      {
+        "index": 13,
+        "name": "iconbg_227",
+        "text": "",
+        "frame": {
+          "left": 897.6,
+          "top": 278.40000000000003,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 14,
+        "name": "text_229",
+        "text": "Đếm thời gian vượt mốc",
+        "frame": {
+          "left": 974.4000000000001,
+          "top": 278.40000000000003,
+          "width": 201.6,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 15,
+        "name": "text_230",
+        "text": "So sánh với ngưỡng đã đặt\nGiữ liên tục ít nhất 5 giây\nDưới mốc thì đếm lại\nBáo đỏ và phát bíp một đợt",
+        "frame": {
+          "left": 897.6,
+          "top": 360,
+          "width": 273.6,
+          "height": 249.60000000000002
+        }
+      },
+      {
+        "index": 16,
+        "name": "Slide Number Placeholder 0",
+        "text": "11",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 99.60000000000001,
+          "top": 229.20000000000002,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "14",
+        "frame": {
+          "left": 582,
+          "top": 294,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 2,
+        "id": "19",
+        "frame": {
+          "left": 913.2,
+          "top": 294,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 12,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 2  MQTT",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Thiết kế kênh dữ liệu theo từng trạm",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_232",
+        "text": "",
+        "frame": {
+          "left": 916.8000000000001,
+          "top": 187.20000000000002,
+          "width": 302.40000000000003,
+          "height": 432
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_233",
+        "text": "",
+        "frame": {
+          "left": 1027.2,
+          "top": 211.20000000000002,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_235",
+        "text": "Tách theo trạm\nMỗi N01–N04 có data, command và ack riêng\n \nQoS hiện tại\nTruyền nhận bằng QoS 0\n \nTheo dõi lệnh\nID và ACK xác nhận kết quả, quá 10 giây sẽ báo timeout",
+        "frame": {
+          "left": 936,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 307.2
+        }
+      },
+      {
+        "index": 5,
+        "name": "Slide Number Placeholder 0",
+        "text": "12",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "frame": {
+          "left": 1046.4,
+          "top": 230.4,
+          "width": 38.4,
+          "height": 38.4
+        }
+      }
+    ],
+    "tables": [
+      {
+        "rows": 9
+      }
+    ]
+  },
+  {
+    "slide": 13,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 2  MQTT",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "MQTT Topics và cấu trúc gói tin",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_236",
+        "text": "Gốc: iot/<group>/airnoise/<node>     Định dạng JSON UTF-8     Ví dụ minh họa theo schema",
+        "frame": {
+          "left": 57.6,
+          "top": 153.6,
+          "width": 1161.6000000000001,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 3,
+        "name": "Slide Number Placeholder 0",
+        "text": "13",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "rows": 9
+      }
+    ]
+  },
+  {
+    "slide": 14,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 2  ĐỘ TIN CẬY",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Theo dõi lệnh và xử lý kết nối",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_238",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_239",
+        "text": "",
+        "frame": {
+          "left": 192,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_241",
+        "text": "Lệnh có ID và ACK",
+        "frame": {
+          "left": 76.8,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_242",
+        "text": "Middleware tạo ID cho từng lệnh, ghép ACK theo trạm và ID. Sau 10 giây chưa có ACK, giao diện hiển thị timeout.",
+        "frame": {
+          "left": 86.4,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_243",
+        "text": "",
+        "frame": {
+          "left": 451.2,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_244",
+        "text": "",
+        "frame": {
+          "left": 585.6,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_246",
+        "text": "Kiểm tra và chống lặp",
+        "frame": {
+          "left": 470.40000000000003,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_247",
+        "text": "ESP32 kiểm tra node, action, kiểu và khoảng giá trị. Bộ nhớ giữ 12 ID gần nhất để trả lại ACK cho lệnh lặp.",
+        "frame": {
+          "left": 480,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_248",
+        "text": "",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_249",
+        "text": "",
+        "frame": {
+          "left": 979.2,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_251",
+        "text": "Giới hạn triển khai hiện tại",
+        "frame": {
+          "left": 864,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_252",
+        "text": "MQTT QoS 0, broker công cộng. Cần bổ sung TLS, tài khoản, ACL và xác thực web trước khi triển khai rộng.",
+        "frame": {
+          "left": 873.6,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 14,
+        "name": "Slide Number Placeholder 0",
+        "text": "14",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 216,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 609.6,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "frame": {
+          "left": 1003.2,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 15,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 3  MIDDLEWARE",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Các nhánh xử lý trên Node.js",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_253",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 3,
+        "name": "badge_254",
+        "text": "1",
+        "frame": {
+          "left": 76.8,
+          "top": 200.64000000000001,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_255",
+        "text": "Nhận dữ liệu",
+        "frame": {
+          "left": 148.8,
+          "top": 187.20000000000002,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_256",
+        "text": "Kiểm tra schema, node và nguồn",
+        "frame": {
+          "left": 393.6,
+          "top": 187.20000000000002,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_257",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 280.32,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 7,
+        "name": "badge_258",
+        "text": "2",
+        "frame": {
+          "left": 76.8,
+          "top": 293.76,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_259",
+        "text": "Phân mức",
+        "frame": {
+          "left": 148.8,
+          "top": 280.32,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_260",
+        "text": "Chọn mốc theo giờ, tách trạm",
+        "frame": {
+          "left": 393.6,
+          "top": 280.32,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_261",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 373.44,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 11,
+        "name": "badge_262",
+        "text": "3",
+        "frame": {
+          "left": 76.8,
+          "top": 386.88,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_263",
+        "text": "Quản lý sự cố",
+        "frame": {
+          "left": 148.8,
+          "top": 373.44,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_264",
+        "text": "Mở, phục hồi và lưu lịch sử",
+        "frame": {
+          "left": 393.6,
+          "top": 373.44,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 14,
+        "name": "card_265",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 466.56,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 15,
+        "name": "badge_266",
+        "text": "4",
+        "frame": {
+          "left": 76.8,
+          "top": 480,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_267",
+        "text": "Theo dõi kết nối",
+        "frame": {
+          "left": 148.8,
+          "top": 466.56,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_268",
+        "text": "Cập nhật online / offline",
+        "frame": {
+          "left": 393.6,
+          "top": 466.56,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 18,
+        "name": "card_269",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 559.6800000000001,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 19,
+        "name": "badge_270",
+        "text": "5",
+        "frame": {
+          "left": 76.8,
+          "top": 573.12,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 20,
+        "name": "text_271",
+        "text": "Lệnh và ACK",
+        "frame": {
+          "left": 148.8,
+          "top": 559.6800000000001,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 21,
+        "name": "text_272",
+        "text": "Gửi lệnh, ghép ACK, timeout",
+        "frame": {
+          "left": 393.6,
+          "top": 559.6800000000001,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 22,
+        "name": "flowbox_273",
+        "text": "ESP32\nMQTT",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 187.20000000000002,
+          "width": 278.40000000000003,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 23,
+        "name": "arrow_274",
+        "text": "",
+        "frame": {
+          "left": 1060.8,
+          "top": 273.6,
+          "width": 38.4,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 24,
+        "name": "flowbox_275",
+        "text": "Node.js",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 326.40000000000003,
+          "width": 278.40000000000003,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 25,
+        "name": "arrow_276",
+        "text": "",
+        "frame": {
+          "left": 1060.8,
+          "top": 412.8,
+          "width": 38.4,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 26,
+        "name": "flowbox_277",
+        "text": "Dashboard",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 465.6,
+          "width": 134.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 27,
+        "name": "flowbox_278",
+        "text": "JSONL / JSON",
+        "frame": {
+          "left": 1084.8,
+          "top": 465.6,
+          "width": 134.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 28,
+        "name": "text_279",
+        "text": "Mỗi trạm có engine riêng. Mic laptop xử lý cục bộ trong trình duyệt.",
+        "frame": {
+          "left": 921.6,
+          "top": 561.6,
+          "width": 316.8,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 29,
+        "name": "Slide Number Placeholder 0",
+        "text": "15",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": []
+  },
+  {
+    "slide": 16,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 3  LUẬT TỰ ĐỘNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Hai luật quản lý sự cố IoT",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_280",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "tag_281",
+        "text": "LUẬT 1",
+        "frame": {
+          "left": 86.4,
+          "top": 211.20000000000002,
+          "width": 124.80000000000001,
+          "height": 48
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_282",
+        "text": "Mở sự cố khi đỏ kéo dài",
+        "frame": {
+          "left": 86.4,
+          "top": 273.6,
+          "width": 508.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_283",
+        "text": "Mức mô phỏng lớn hơn mốc hiện hành\nDuy trì liên tục ít nhất 15 giây\nTạo sự cố riêng cho trạm, lưu đỉnh\nGửi Telegram nếu đã cấu hình",
+        "frame": {
+          "left": 86.4,
+          "top": 364.8,
+          "width": 508.8,
+          "height": 264
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_284",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "name": "tag_285",
+        "text": "LUẬT 2",
+        "frame": {
+          "left": 681.6,
+          "top": 211.20000000000002,
+          "width": 124.80000000000001,
+          "height": 48
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_286",
+        "text": "Phục hồi khi xanh ổn định",
+        "frame": {
+          "left": 681.6,
+          "top": 273.6,
+          "width": 508.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_287",
+        "text": "Mức mô phỏng xuống dưới mốc trừ 5\nDuy trì vùng xanh ít nhất 15 giây\nĐóng sự cố, lưu thời điểm phục hồi\nGhi gián đoạn nếu mất dữ liệu",
+        "frame": {
+          "left": 681.6,
+          "top": 364.8,
+          "width": 508.8,
+          "height": 264
+        }
+      },
+      {
+        "index": 10,
+        "name": "Slide Number Placeholder 0",
+        "text": "16",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": []
+  },
+  {
+    "slide": 17,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 3  BẤT THƯỜNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Kịch bản bất thường và lưu trữ",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_288",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_289",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_291",
+        "text": "Thiết bị mất tín hiệu",
+        "frame": {
+          "left": 192,
+          "top": 216,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_292",
+        "text": "Quá 30 giây không nhận mẫu mới, middleware báo offline. Không suy diễn dữ liệu trong khoảng mất kết nối.",
+        "frame": {
+          "left": 192,
+          "top": 264,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_293",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_294",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_296",
+        "text": "Khởi động lại dịch vụ",
+        "frame": {
+          "left": 787.2,
+          "top": 216,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_297",
+        "text": "Khôi phục snapshot và lịch sử. Trạm chờ mẫu mới, sự cố có khoảng trống được đánh dấu gián đoạn.",
+        "frame": {
+          "left": 787.2,
+          "top": 264,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_298",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_299",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_301",
+        "text": "Lệnh không có phản hồi",
+        "frame": {
+          "left": 192,
+          "top": 446.40000000000003,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_302",
+        "text": "Sau 10 giây chưa có ACK đúng ID và trạm, lệnh báo timeout để người dùng kiểm tra lại thiết bị.",
+        "frame": {
+          "left": 192,
+          "top": 494.40000000000003,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 14,
+        "name": "card_303",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "name": "iconbg_304",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_306",
+        "text": "Dữ liệu và hàng đợi thông báo",
+        "frame": {
+          "left": 787.2,
+          "top": 446.40000000000003,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "name": "text_307",
+        "text": "Lưu JSONL / JSON. Tách file outbox hỏng để server vẫn khởi động, giữ lịch sử và xử lý gửi lại.",
+        "frame": {
+          "left": 787.2,
+          "top": 494.40000000000003,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 18,
+        "name": "Slide Number Placeholder 0",
+        "text": "17",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 106.8,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 702,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "frame": {
+          "left": 106.8,
+          "top": 471.6,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "frame": {
+          "left": 702,
+          "top": 471.6,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 18,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 4  ỨNG DỤNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Giao diện Web Dashboard",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "iconbg_309",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 196.8,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 3,
+        "name": "text_311",
+        "text": "Chọn trạm N01–N04",
+        "frame": {
+          "left": 902.4,
+          "top": 187.20000000000002,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_312",
+        "text": "Dropdown và bốn nút trạm, giữ lựa chọn khi đổi chế độ.",
+        "frame": {
+          "left": 902.4,
+          "top": 225.6,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 5,
+        "name": "iconbg_313",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 312,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_315",
+        "text": "Số đo và kết nối",
+        "frame": {
+          "left": 902.4,
+          "top": 302.40000000000003,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 7,
+        "name": "text_316",
+        "text": "Mức ồn, mốc tham chiếu, nguồn input và trạng thái thiết bị.",
+        "frame": {
+          "left": 902.4,
+          "top": 340.8,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 8,
+        "name": "iconbg_317",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 427.2,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_319",
+        "text": "Biểu đồ và lịch sử",
+        "frame": {
+          "left": 902.4,
+          "top": 417.6,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "text_320",
+        "text": "Diễn biến, sự cố, CSV và phiếu in theo trạm.",
+        "frame": {
+          "left": 902.4,
+          "top": 456,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_321",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 542.4,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_323",
+        "text": "Lệnh điều khiển",
+        "frame": {
+          "left": 902.4,
+          "top": 532.8000000000001,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_324",
+        "text": "Đặt mức mô phỏng, mute 60 giây và theo dõi ACK.",
+        "frame": {
+          "left": 902.4,
+          "top": 571.2,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 14,
+        "name": "Slide Number Placeholder 0",
+        "text": "18",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 15,
+        "name": "NoiseWatch editable label",
+        "text": "Ảnh giao diện từ kiểm thử với thiết bị phần mềm, không phải số đo vật lý",
+        "frame": {
+          "left": 60,
+          "top": 620,
+          "width": 728,
+          "height": 28
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "5",
+        "frame": {
+          "left": 104.550656167979,
+          "top": 218.5644094488189,
+          "width": 635.6985826771654,
+          "height": 393.2711811023622
+        }
+      },
+      {
+        "index": 1,
+        "id": "7",
+        "frame": {
+          "left": 836.4,
+          "top": 212.4,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 2,
+        "id": "11",
+        "frame": {
+          "left": 836.4,
+          "top": 327.6,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 3,
+        "id": "15",
+        "frame": {
+          "left": 836.4,
+          "top": 442.8,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 4,
+        "id": "19",
+        "frame": {
+          "left": 836.4,
+          "top": 558,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 19,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "TẦNG 4  MIC LAPTOP",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Ngưỡng mic và cảnh báo sau 5 giây",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_325",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 537.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "name": "text_326",
+        "text": "Mức tín hiệu và bộ đếm",
+        "frame": {
+          "left": 86.4,
+          "top": 206.4,
+          "width": 480,
+          "height": 48
+        }
+      },
+      {
+        "index": 4,
+        "name": "iconbg_327",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 278.40000000000003,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_329",
+        "text": "RMS dBFS",
+        "frame": {
+          "left": 182.4,
+          "top": 278.40000000000003,
+          "width": 393.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "text_330",
+        "text": "Ngưỡng mặc định −25 dBFS\nCó thể chỉnh từ −90 đến 0",
+        "frame": {
+          "left": 182.4,
+          "top": 326.40000000000003,
+          "width": 393.6,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_331",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_333",
+        "text": "Đếm liên tục 5 giây",
+        "frame": {
+          "left": 182.4,
+          "top": 451.2,
+          "width": 393.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_334",
+        "text": "Dưới mốc, đổi ngưỡng hoặc gián đoạn\nthì tính lại từ đầu",
+        "frame": {
+          "left": 182.4,
+          "top": 499.20000000000005,
+          "width": 393.6,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_335",
+        "text": "",
+        "frame": {
+          "left": 633.6,
+          "top": 187.20000000000002,
+          "width": 585.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 11,
+        "name": "text_336",
+        "text": "Thao tác trên trang /mic",
+        "frame": {
+          "left": 662.4,
+          "top": 206.4,
+          "width": 528,
+          "height": 48
+        }
+      },
+      {
+        "index": 12,
+        "name": "button_337",
+        "text": "BẬT MIC",
+        "frame": {
+          "left": 662.4,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 13,
+        "name": "button_338",
+        "text": "DỪNG MIC",
+        "frame": {
+          "left": 842.88,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 14,
+        "name": "button_339",
+        "text": "ÁP NGƯỠNG",
+        "frame": {
+          "left": 1023.36,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 15,
+        "name": "ackbar_340",
+        "text": "ĐỦ 5 GIÂY: BÁO ĐỎ VÀ PHÁT BÍP",
+        "frame": {
+          "left": 662.4,
+          "top": 360,
+          "width": 528,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 16,
+        "name": "text_341",
+        "text": "Bấm Bật mic và cho phép trình duyệt truy cập\nTạo tiếng động vượt ngưỡng đủ 5 giây\nMỗi đợt chỉ phát một cặp tiếng bíp\nDừng thu khi đổi trạm hoặc rời tab\nTải CSV trước khi đóng / tải lại trang",
+        "frame": {
+          "left": 662.4,
+          "top": 441.6,
+          "width": 532.8000000000001,
+          "height": 192
+        }
+      },
+      {
+        "index": 17,
+        "name": "Slide Number Placeholder 0",
+        "text": "19",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "frame": {
+          "left": 104.4,
+          "top": 296.40000000000003,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 104.4,
+          "top": 469.20000000000005,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 20,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "MINH CHỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Nhật ký CSV kiểm thử cảnh báo mic",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_362",
+        "text": "Trích mic-N01.csv ngày 27/11/2026, giờ Việt Nam, đầu vào âm thanh tổng hợp",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "name": "card_364",
+        "text": "",
+        "frame": {
+          "left": 902.4,
+          "top": 187.20000000000002,
+          "width": 316.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 4,
+        "name": "iconbg_365",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 211.20000000000002,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_367",
+        "text": "Kết quả quan sát\n4,501 giây chưa báo động. Tới 5,002 giây, cờ cảnh báo bật. Khi mức giảm dưới mốc, bộ đếm về 0.\n\nChrome dùng âm thanh tổng hợp. Chưa kiểm tra micro và loa vật lý của laptop.",
+        "frame": {
+          "left": 926.4000000000001,
+          "top": 316.8,
+          "width": 273.6,
+          "height": 307.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "Slide Number Placeholder 0",
+        "text": "20",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "9",
+        "frame": {
+          "left": 1039.2,
+          "top": 232.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": [
+      {
+        "rows": 7
+      }
+    ]
+  },
+  {
+    "slide": 21,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "ĐÁNH GIÁ",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "So sánh hai chế độ Wokwi và mic laptop",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "Slide Number Placeholder 0",
+        "text": "21",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "rows": 6
+      }
+    ]
+  },
+  {
+    "slide": 22,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "Text 0",
+        "text": "KẾT LUẬN",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "name": "Text 0",
+        "text": "Kết quả và hướng phát triển",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "name": "card_405",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 1161.6000000000001,
+          "height": 148.8
+        }
+      },
+      {
+        "index": 3,
+        "name": "iconbg_406",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_408",
+        "text": "NoiseWatch đã có luồng IoT bốn tầng cho N01–N04, lệnh và ACK theo trạm, lưu sự cố và dashboard. Phần mic laptop xử lý RMS dBFS, cảnh báo sau 5 giây và xuất CSV. Kiểm thử phần mềm đạt, phần đo âm học cần kiểm chứng bằng thiết bị thực.",
+        "frame": {
+          "left": 192,
+          "top": 187.20000000000002,
+          "width": 998.4000000000001,
+          "height": 148.8
+        }
+      },
+      {
+        "index": 5,
+        "name": "text_409",
+        "text": "Hướng phát triển",
+        "frame": {
+          "left": 57.6,
+          "top": 364.8,
+          "width": 576,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "card_410",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 566.4,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 7,
+        "name": "iconbg_411",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 8,
+        "name": "text_413",
+        "text": "Cảm biến và hiệu chuẩn",
+        "frame": {
+          "left": 196.8,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "name": "text_414",
+        "text": "Bổ sung micro cho ESP32, thử nguồn và mạch tải, hiệu chuẩn với thiết bị đo chuẩn.",
+        "frame": {
+          "left": 196.8,
+          "top": 499.20000000000005,
+          "width": 408,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 10,
+        "name": "card_415",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 422.40000000000003,
+          "width": 566.4,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 11,
+        "name": "iconbg_416",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "name": "text_418",
+        "text": "Bảo mật và vận hành",
+        "frame": {
+          "left": 792,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "name": "text_419",
+        "text": "MQTT TLS, tài khoản và ACL, xác thực web, xoay log và cơ sở dữ liệu khi cần.",
+        "frame": {
+          "left": 792,
+          "top": 499.20000000000005,
+          "width": 408,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 14,
+        "name": "Slide Number Placeholder 0",
+        "text": "22",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "frame": {
+          "left": 106.8,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "frame": {
+          "left": 108,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "frame": {
+          "left": 703.2,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 23,
+    "shapes": [
+      {
+        "index": 0,
+        "name": "text_420",
+        "text": "NOISEWATCH  •  ĐỒ ÁN INTERNET OF THINGS",
+        "frame": {
+          "left": 67.2,
+          "top": 124.80000000000001,
+          "width": 633.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "name": "text_421",
+        "text": "Cảm ơn thầy cô\nvà các bạn\nđã theo dõi",
+        "frame": {
+          "left": 67.2,
+          "top": 177.6,
+          "width": 633.6,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 2,
+        "name": "text_422",
+        "text": "Nhóm sẵn sàng trao đổi và trình diễn hệ thống",
+        "frame": {
+          "left": 67.2,
+          "top": 403.2,
+          "width": 633.6,
+          "height": 52.800000000000004
+        }
+      },
+      {
+        "index": 3,
+        "name": "card_423",
+        "text": "",
+        "frame": {
+          "left": 67.2,
+          "top": 484.8,
+          "width": 576,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 4,
+        "name": "text_424",
+        "text": "Bốn trạm IoT N01–N04\nMic laptop cảnh báo sau 5 giây\nNhóm thực hiện: …",
+        "frame": {
+          "left": 96,
+          "top": 489.6,
+          "width": 528,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 5,
+        "name": "card_425",
+        "text": "",
+        "frame": {
+          "left": 758.4,
+          "top": 86.4,
+          "width": 460.8,
+          "height": 547.2
+        }
+      },
+      {
+        "index": 6,
+        "name": "iconbg_426",
+        "text": "",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 177.6,
+          "width": 288,
+          "height": 288
+        }
+      },
+      {
+        "index": 7,
+        "name": "text_428",
+        "text": "Hỏi và đáp",
+        "frame": {
+          "left": 758.4,
+          "top": 494.40000000000003,
+          "width": 460.8,
+          "height": 57.6
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "10",
+        "frame": {
+          "left": 916.8000000000001,
+          "top": 249.60000000000002,
+          "width": 144,
+          "height": 144
+        }
+      }
+    ],
+    "tables": []
+  }
+]

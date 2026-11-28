@@ -1,0 +1,24 @@
+{
+  "name": "noisewatch-fleet",
+  "version": "1.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "scripts": {
+    "start": "node middleware/server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:mqtt": "node tests/fleet-integration.cjs",
+    "sync:stations": "node tools/sync-stations.cjs",
+    "device:demo": "node tools/device-demo.cjs",
+    "telegram:chats": "node tools/telegram-chats.cjs",
+    "telegram:setup": "powershell -NoProfile -File tools/setup-telegram.ps1",
+    "verify:n01": "node tools/verify-wokwi.cjs",
+    "verify:four": "node tools/verify-fleet-wokwi.cjs",
+    "verify:mic": "node tools/verify-mic.cjs",
+    "verify:telegram": "node tools/verify-telegram-n01.cjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import { Presentation, PresentationFile } from '@oai/artifact-tool';
+import { createRequire } from 'node:module';
+const { FontLibrary }=createRequire(import.meta.resolve('@oai/artifact-tool'))('skia-canvas');
+console.log('Arial installed:',FontLibrary.families.includes('Arial'));
+const p=Presentation.create({slideSize:{width:1280,height:720}});
+const s=p.slides.add();s.background.fill='#F5F4EF';
+const t=s.shapes.add({geometry:'textbox',position:{left:72,top:72,width:1100,height:100},fill:'none',line:{fill:'none',width:0}});
+t.text='NoiseWatch · Giám sát tiếng ồn';t.text.style={typeface:'Arial',fontSize:'36pt',bold:true,color:'#12343B',insets:{left:0,top:0,right:0,bottom:0}};
+const tbl=s.tables.add({rows:2,columns:2,left:72,top:240,width:1100,height:180,values:[['Mục','Kết quả'],['Kiểm thử','30/30 đạt']]});
+tbl.cells.block({row:0,column:0,rowCount:2,columnCount:2}).assign({fill:'#F5F4EF',textStyle:{fontFamily:'Arial',typeface:'Arial',fontSize:28,color:'#12343B'},margins:{left:16,right:16,top:12,bottom:12}});
+const blob=await p.export({slide:s,format:'png',scale:1});await fs.writeFile(new URL('./probe.png',import.meta.url),new Uint8Array(await blob.arrayBuffer()));
+await(await PresentationFile.exportPptx(p)).save(new URL('./probe.pptx',import.meta.url).pathname.replace(/^\//,''));
+console.log('probe rendered');

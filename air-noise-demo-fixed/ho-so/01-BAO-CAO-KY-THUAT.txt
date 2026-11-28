@@ -1,0 +1,229 @@
+BÁO CÁO KỸ THUẬT — NOISEWATCH
+TRẠM GIÁM SÁT VÀ CẢNH BÁO TIẾNG ỒN ỨNG DỤNG IoT
+Bản nội dung kỹ thuật: 27/11/2026
+
+THÔNG TIN CẦN BỔ SUNG TRƯỚC KHI NỘP
+Trường/khoa: [chưa được cung cấp]
+Môn học: [chưa được cung cấp]
+Giảng viên: [chưa được cung cấp]
+Thành viên, MSSV, lớp: [chưa được cung cấp]
+Tài liệu này là nội dung kỹ thuật theo mã nguồn hiện có. Chưa áp dụng mẫu
+trình bày của môn học vì chưa được cung cấp; không tự tạo thông tin nhóm.
+
+CHƯƠNG 1. BÀI TOÁN, MỤC TIÊU VÀ PHẠM VI
+
+1.1. Bài toán
+Người phụ trách cần theo dõi tiếng ồn giao thông tại nhiều vị trí và nhận biết
+khi mức mô phỏng vượt mốc kéo dài. Theo dõi bằng một số tức thời không đủ
+thể hiện diễn biến; cần lịch sử, sự kiện và trạng thái kết nối để xem lại.
+Hệ thống tự phân mức, điều khiển cảnh báo tại trạm và cung cấp giao diện
+theo dõi tập trung. Khi cấu hình Telegram, sự cố được chuyển tới người nhận.
+
+1.2. Mục tiêu
+- Xây dựng mô phỏng ESP32 có input tiếng ồn và output OLED/LED/còi.
+- Truyền dữ liệu lên MQTT và nhận lệnh điều khiển theo chiều ngược lại.
+- Middleware thực hiện phân mức, quản lý sự cố, kiểm tra mất tín hiệu,
+  lưu dữ liệu và gửi thông báo; không chỉ chuyển tiếp bản tin.
+- Dashboard hiển thị trạng thái và lịch sử, có điều khiển được xác nhận ACK.
+- Kiểm tra N01 xuyên suốt trước, sau đó mở rộng thành bốn trạm độc lập.
+
+1.3. Phạm vi chuyên môn
+Chỉ tập trung tiếng ồn; không đo nhiệt độ, độ ẩm, bụi hoặc chất lượng không khí.
+N01–N04 là bốn vị trí đo cùng một đại lượng, không phải bốn loại cảm biến.
+N01: khu dân cư gần đường lớn; N02: khu dân cư gần giao lộ;
+N03: trường học gần đường; N04: bệnh viện gần đường.
+Địa điểm là bối cảnh minh họa, chưa có tọa độ hay khảo sát vị trí thật.
+
+1.4. Bốn chế độ
+A. /demo: chạy trong trình duyệt; input thanh trượt; không dùng MQTT, không
+   gửi Telegram, không ghi vào lịch sử thiết bị. Không thay thế demo bốn tầng.
+B. /: ESP32 Wokwi đọc biến trở hoặc input web, chạy đủ luồng IoT hai chiều.
+C. /real: nhận dữ liệu thiết bị trên topic airnoise-real. Hiện chưa có firmware
+   đo cảm biến vật lý và chưa có kết quả hiệu chuẩn; không tự sinh số đo.
+D. /mic: thu âm thanh trực tiếp từ mic laptop, hiển thị RMS dBFS tương đối.
+   Người dùng bật mic và đặt ngưỡng; đạt/vượt liên tục 5 giây thì web báo đỏ
+   và phát tiếng bíp. Dữ liệu giữ trong tab, xuất CSV; không lưu/gửi bản ghi
+   âm thanh hoặc điều khiển ESP32. N01–N04 là nhãn phiên thu, không phải
+   bốn micro/vị trí vật lý đồng thời. Chưa hiệu chuẩn sang dBA.
+
+1.5. Giới hạn đo lường
+Wokwi ánh xạ ADC sang 30–110 dB* để tạo các tình huống kiểm thử. Đây không
+phải phép chuyển đổi vật lý từ điện áp micro sang dBA. Số hiển thị chưa đại
+diện LAeq đã đo đúng phương pháp. Hệ thống không kết luận vi phạm quy chuẩn.
+Phần cứng thực tế là tùy chọn/bonus theo bảng yêu cầu môn học đã cung cấp.
+
+CHƯƠNG 2. USE CASE VÀ YÊU CẦU
+
+Tác nhân: người vận hành, ESP32, broker MQTT, dịch vụ Telegram.
+
+UC01 — Theo dõi trạm
+Tiền điều kiện: middleware chạy; ESP32 gửi dữ liệu.
+Luồng: nhận telemetry -> tính mức -> lưu -> web cập nhật số đo, biểu đồ,
+trạng thái kết nối. Ngoại lệ: không có dữ liệu thì hiển thị chờ/mất tín hiệu.
+
+UC02 — Tạo input mô phỏng từ web
+Người vận hành chọn trạm và mức 30–110 dB*. Middleware phát set_noise,
+ESP32 chuyển sang input web, trả ACK và telemetry. Chỉ hoàn tất khi ACK
+applied; nếu timeout/rejected thì giao diện không được coi đã thực thi.
+
+UC03 — Quay về biến trở
+Web gửi use_sensor; ESP32 đọc GPIO33 và xác nhận inputSource=potentiometer.
+
+UC04 — Tạm tắt còi
+Web gửi mute với seconds=60. Đèn cảnh báo vẫn thể hiện mức đo. ESP32 tự
+cho phép còi trở lại sau 60 giây theo millis, hoặc nhận unmute sớm hơn.
+
+UC05 — Xử lý sự cố tự động
+Đỏ liên tục >=15 giây theo đồng hồ middleware -> mở một sự cố, lưu mã,
+thời điểm, đỉnh và mốc. Xanh liên tục >=15 giây -> ghi phục hồi. Vàng không
+đủ điều kiện đóng sự cố. Telegram được xếp hàng nếu đã cấu hình.
+
+UC06 — Mất tín hiệu và kết nối lại
+Không có mẫu quá 30 giây -> offline. Nếu đang có sự cố thì ghi gián đoạn.
+Mẫu hợp lệ mới -> kết nối lại. Không suy ra mức ồn trong khoảng không đo được.
+
+UC07 — Xuất và xem lại
+Xem lịch sử theo trạm, tải CSV hoặc mở phiếu sự cố để in/lưu PDF.
+
+CHƯƠNG 3. KIẾN TRÚC BỐN TẦNG
+
+Tầng 1 — Sensing/Physical
+ESP32, biến trở GPIO33, OLED I2C, LED ba màu và buzzer.
+Firmware đọc input, cập nhật output và xử lý lệnh. Có phân mức cục bộ dự
+phòng khi lệnh điều khiển từ middleware hết lease.
+
+Tầng 2 — Network
+Wi-Fi Wokwi-GUEST và broker MQTT. Mỗi trạm có data/command/ack riêng.
+Telemetry và command đang dùng QoS 0, không retained. ACK là xác nhận ở
+tầng ứng dụng, không phải bảo đảm giao nhận tuyệt đối của MQTT.
+
+Tầng 3 — Middleware
+Node.js nhận telemetry, kiểm tra node/noise, tính ngưỡng theo giờ Việt Nam,
+quản lý pending command và timeout, phát hiện sự cố và offline. Mỗi trạm
+có Engine riêng. Lịch sử ghi JSONL; snapshot phục hồi sau restart.
+Telegram dùng hàng đợi lưu đĩa để thử lại khi mạng lỗi.
+
+Tầng 4 — Application
+Web cho theo dõi/chọn trạm, chỉnh input mô phỏng, mute/unmute, xem ACK,
+biểu đồ, sự cố, CSV và phiếu in. Telegram là kênh thông báo bổ sung.
+
+Uplink:
+Biến trở -> ESP32 -> MQTT data -> middleware -> API -> dashboard.
+Downlink:
+Dashboard -> POST command -> middleware -> MQTT command -> ESP32
+-> MQTT ack -> middleware -> API -> dashboard.
+
+Sơ đồ đi kèm: 02-SO-DO-LUONG.mmd. BOM và wiring: 03-BOM-WIRING.txt.
+Hợp đồng truyền tin: 04-MQTT-API.txt.
+
+CHƯƠNG 4. THUẬT TOÁN VÀ CÁC LUẬT TỰ ĐỘNG
+
+4.1. Input firmware
+Đọc 12 giá trị ADC, lấy trung bình và ánh xạ:
+noise = 30 + (ADC trung bình / 4095) * 80.
+Web input: giữ giá trị người dùng chọn cho tới use_sensor hoặc reset ESP32.
+Lấy mẫu mỗi 1 giây và publish mỗi 2 giây theo thời gian mô phỏng ESP32.
+
+4.2. Mốc tham chiếu L
+Mốc tham chiếu QCVN 26:2025/BNNMT, theo giờ Asia/Ho_Chi_Minh:
+N01: giao thông đường bộ tác động vùng A/B/C, Bảng 5, 68 (06–22h), 58 (22–06h).
+N02: máy móc/thiết bị mục 1.3.3.1 tác động vùng B, mốc cơ sở Bảng 1:
+55 (06–18h), 50 (18–22h), 45 (22–06h).
+N03/N04: nguồn mục 1.3.3.1 tác động trường học/bệnh viện vùng A:
+50 (06–18h), 45 (18–22h), 40 (22–06h).
+Đơn vị quy chuẩn: dBA. Input Wokwi là dB* mô phỏng. Bảng 1 chưa áp dụng
+hiệu chỉnh thời gian phát ồn tại Bảng 2; cảnh báo demo không kết luận vi phạm.
+Browser/server dùng website/noise-policy.js; sync:stations sinh cấu hình C++.
+Firmware chưa đồng bộ NTP sẽ dùng mốc đêm của trạm, có cờ timeSynced=false.
+Mic laptop dùng RMS dBFS tương đối và ngưỡng riêng, chưa quy đổi sang dBA.
+
+4.3. Ba mức vận hành
+Xanh: noise < L-5; LED xanh, còi tắt.
+Vàng: L-5 <= noise <= L; LED vàng; còi 1400 Hz, 150 ms mỗi 1500 ms.
+Đỏ: noise > L; LED đỏ; còi 2400 Hz, 150 ms mỗi 350 ms.
+Khoảng cảnh báo sớm 5 dB và nhịp còi là thiết kế của đồ án, không phải
+phân hạng màu do quy chuẩn yêu cầu. Đúng bằng L vẫn thuộc vùng vàng.
+
+4.4. Luật sự cố và phục hồi
+Đỏ kéo dài >=15 giây mở sự cố; giữ đỉnh đã quan sát trong thời gian theo dõi.
+Xanh >=15 giây ghi phục hồi; đỏ ngắn và xanh ngắn không đủ điều kiện tương ứng.
+Lịch sử không được đóng giả một sự cố chỉ vì mất dữ liệu.
+
+4.5. Luật mất tín hiệu và lỗi điều khiển
+Mẫu cuối quá 30 giây -> offline. Lệnh pending quá 10 giây -> timeout.
+Chặn lệnh khi trạm đã stale ngay cả trước lượt tick tiếp theo.
+ACK chỉ cập nhật khi khớp ID lệnh và mã trạm; rejected được ghi nhận riêng.
+Firmware nhớ 12 ID gần nhất để ACK lại lệnh trùng mà không thực thi lại.
+
+4.6. Lease điều khiển
+Lệnh set_alert được phát khi thay đổi mức/mốc hoặc làm mới khoảng 10 giây.
+Firmware dùng lease 20 giây theo millis. Hết lease -> phân mức cục bộ.
+Timer mute 60 giây và lịch lấy mẫu dùng thời gian ESP32; sự cố/offline dùng
+đồng hồ middleware. Khi mô phỏng chạy chậm, hai loại thời gian có thể lệch nhau.
+
+4.7. Telegram
+incident_open -> một tin cảnh báo; incident_recovered -> một tin phục hồi.
+Token/Chat ID lấy từ .env. Không cấu hình thì không gửi bù sự cố cũ.
+Lỗi mạng/giới hạn tần suất được thử lại; lỗi 400/401/403 cần sửa cấu hình.
+Giao nhận có khả năng trùng nếu Telegram nhận tin nhưng phản hồi bị mất;
+không tuyên bố bảo đảm exactly-once. Nhận tin trên điện thoại phải thử riêng.
+
+CHƯƠNG 5. LƯU TRỮ VÀ GIAO DIỆN
+
+data/samples.jsonl: mẫu Wokwi, thời điểm middleware nhận, noise, limit, level.
+data/events.jsonl: sự kiện và trạng thái lệnh.
+data/incidents.jsonl: journal sự cố độc lập với danh sách sự kiện gần nhất.
+data/state.json: snapshot mẫu/biểu đồ/sự cố để khôi phục sau restart.
+data/telegram-outbox.json: trạng thái xếp hàng và gửi Telegram.
+data/real/: dữ liệu kênh thiết bị được tách riêng.
+
+Sau restart, trạm chờ mẫu mới mới trở lại online. Sự cố đang mở được đánh
+dấu gián đoạn. Khi không đủ dữ liệu, thời gian sự kiện không được suy đoán.
+Dashboard giữ tối đa 180 mẫu cho biểu đồ và giới hạn số dòng hiển thị;
+không đồng nghĩa file mẫu trên đĩa đã bị xóa. Chưa có chính sách xoay log tự động.
+
+Giao diện phân biệt lệnh đã gửi với ACK applied, ghi rõ nguồn dữ liệu và
+không tạo số đo cho trạm chưa kết nối. CSV/phiếu chỉ phục vụ báo cáo mô phỏng.
+
+CHƯƠNG 6. KIỂM THỬ VÀ ĐÁNH GIÁ
+
+Có ba cấp bằng chứng:
+A. Unit/DOM: kiểm tra logic với thời gian và giao diện giả lập.
+B. MQTT integration: thiết bị phần mềm qua broker thật, kiểm tra giao thức.
+C. Wokwi: chạy firmware ESP32 trong mô phỏng, kiểm tra telemetry và ACK.
+Không dùng cấp A/B để tuyên bố đã kiểm tra phần cứng hoặc quan sát LED/OLED.
+
+Kết quả mới nhất: TEST-REPORT.md và data/verification/.
+Bảng test có bước thao tác và tiêu chí: 05-BANG-KIEM-THU.txt.
+Các kết quả cũ phải ghi đúng ngày; không coi là minh chứng cho thay đổi mới
+nếu thay đổi đó chưa được chạy lại. Chưa có dữ liệu đo với cảm biến vật lý.
+
+CHƯƠNG 7. HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN
+
+- Chưa có cảm biến âm thanh và chuỗi xử lý/hiệu chuẩn cho dBA/LAeq thực.
+- Broker hiện là broker công cộng, không phải cấu hình triển khai sản xuất.
+  Nhóm topic giúp tổ chức dữ liệu, không phải cơ chế xác thực truy cập.
+- Telegram cần bot và người nhận cấu hình thật; chưa tự tạo tài khoản/bot.
+- Web local mặc định chỉ nghe 127.0.0.1; điện thoại không truy cập qua Wi-Fi
+  được nếu chưa cấu hình triển khai phù hợp. Có thể xem responsive trên PC.
+- Chưa có tài khoản web, phân quyền, xoay log và triển khai dịch vụ dài hạn.
+- Phần cứng thật nếu bổ sung phải có lựa chọn cảm biến, firmware lấy mẫu,
+  xử lý và hiệu chuẩn; không đổi cờ simulated để coi dữ liệu biến trở là thật.
+
+KẾT LUẬN KỸ THUẬT
+Hệ thống xây dựng luồng IoT hai chiều cho giám sát và cảnh báo tiếng ồn
+mô phỏng, có xử lý tự động tại middleware và kiểm soát trạng thái dữ liệu.
+Mức hoàn thành nghiệm thu được xác nhận bằng bảng test và minh chứng cụ thể,
+không chỉ bằng số lượng chức năng trên giao diện.
+
+TÀI LIỆU THAM KHẢO
+[1] QCVN 26:2025/BNNMT, Bảng 5 và phần phương pháp đo. Bản từ Cổng Chính phủ:
+https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/5/01-bnnmt-1.pdf
+[2] Telegram Bot API — sendMessage, getMe, getUpdates, ResponseParameters:
+https://core.telegram.org/bots/api
+[3] Hướng dẫn mô phỏng ESP32 chính thức:
+https://docs.wokwi.com/guides/esp32
+[4] Mã nguồn thực tế của dự án: src/main.cpp, middleware/*.cjs,
+website/station.*, website/experience.*, tests/ và tools/.
+
+Thông số trong báo cáo phải được đối chiếu lại nếu sửa mã nguồn sau ngày lập.

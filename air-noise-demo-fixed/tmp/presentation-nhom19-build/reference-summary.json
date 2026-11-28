@@ -1,0 +1,5270 @@
+[
+  {
+    "slide": 1,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "3",
+        "name": "text_1",
+        "text": "ĐỒ ÁN MÔN HỌC INTERNET OF THINGS",
+        "frame": {
+          "left": 67.2,
+          "top": 96,
+          "width": 614.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "id": "4",
+        "name": "text_2",
+        "text": "Hệ thống bãi đỗ xe mini thông minh",
+        "frame": {
+          "left": 67.2,
+          "top": 148.8,
+          "width": 614.4,
+          "height": 192
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_3",
+        "text": "Đề tài 13 theo kiến trúc IoT 4 tầng",
+        "frame": {
+          "left": 67.2,
+          "top": 350.40000000000003,
+          "width": 614.4,
+          "height": 48
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "card_4",
+        "text": "",
+        "frame": {
+          "left": 67.2,
+          "top": 441.6,
+          "width": 576,
+          "height": 163.20000000000002
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "text_5",
+        "text": "Nhóm thực hiện: Nhóm 19\nNguyễn Tiến Đạt, Nguyễn Lê Đăng Khoa, Hoàng Đức Tú\nGiảng viên hướng dẫn: ThS. Võ Hoàng Hải",
+        "frame": {
+          "left": 96,
+          "top": 460.8,
+          "width": 528,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 5,
+        "id": "8",
+        "name": "card_6",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 86.4,
+          "width": 489.6,
+          "height": 547.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "9",
+        "name": "text_7",
+        "text": "BÃI XE MINI",
+        "frame": {
+          "left": 758.4,
+          "top": 105.60000000000001,
+          "width": 288,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 7,
+        "id": "10",
+        "name": "lcd_8",
+        "text": "CÒN 1 CHỖ",
+        "frame": {
+          "left": 1003.2,
+          "top": 100.8,
+          "width": 192,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 8,
+        "id": "11",
+        "name": "slot_9",
+        "text": "",
+        "frame": {
+          "left": 763.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 9,
+        "id": "13",
+        "name": "text_11",
+        "text": "Ô 1",
+        "frame": {
+          "left": 763.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "14",
+        "name": "slot_12",
+        "text": "",
+        "frame": {
+          "left": 907.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 11,
+        "id": "15",
+        "name": "text_13",
+        "text": "TRỐNG",
+        "frame": {
+          "left": 907.2,
+          "top": 240,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "16",
+        "name": "text_14",
+        "text": "Ô 2",
+        "frame": {
+          "left": 907.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 13,
+        "id": "17",
+        "name": "slot_15",
+        "text": "",
+        "frame": {
+          "left": 1051.2,
+          "top": 172.8,
+          "width": 124.80000000000001,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 14,
+        "id": "19",
+        "name": "text_17",
+        "text": "Ô 3",
+        "frame": {
+          "left": 1051.2,
+          "top": 326.40000000000003,
+          "width": 124.80000000000001,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 15,
+        "id": "20",
+        "name": "lane_18",
+        "text": "",
+        "frame": {
+          "left": 763.2,
+          "top": 422.40000000000003,
+          "width": 412.8,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 16,
+        "id": "21",
+        "name": "gatepost_19",
+        "text": "",
+        "frame": {
+          "left": 796.8000000000001,
+          "top": 408,
+          "width": 24,
+          "height": 144
+        }
+      },
+      {
+        "index": 17,
+        "id": "22",
+        "name": "gatebar_20",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 470.40000000000003,
+          "width": 249.60000000000002,
+          "height": 15.360000000000001
+        }
+      },
+      {
+        "index": 18,
+        "id": "24",
+        "name": "text_22",
+        "text": "Thanh chắn tự động",
+        "frame": {
+          "left": 763.2,
+          "top": 561.6,
+          "width": 412.8,
+          "height": 38.4
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 792,
+          "top": 225.6,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "18",
+        "alt": "",
+        "frame": {
+          "left": 1080,
+          "top": 225.6,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "23",
+        "alt": "",
+        "frame": {
+          "left": 1089.6000000000001,
+          "top": 441.6,
+          "width": 72,
+          "height": 72
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 2,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "GIỚI THIỆU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Thành viên nhóm 19",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_23",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_24",
+        "text": "",
+        "frame": {
+          "left": 175.20000000000002,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_26",
+        "text": "Nguyễn Tiến Đạt",
+        "frame": {
+          "left": 57.6,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_27",
+        "text": "MSSV: 2001230161",
+        "frame": {
+          "left": 57.6,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 6,
+        "id": "11",
+        "name": "card_29",
+        "text": "",
+        "frame": {
+          "left": 456,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 7,
+        "id": "12",
+        "name": "iconbg_30",
+        "text": "",
+        "frame": {
+          "left": 573.6,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 8,
+        "id": "14",
+        "name": "text_32",
+        "text": "Nguyễn Lê Đăng Khoa",
+        "frame": {
+          "left": 456,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "id": "15",
+        "name": "text_33",
+        "text": "MSSV: 2001230399",
+        "frame": {
+          "left": 456,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "17",
+        "name": "card_35",
+        "text": "",
+        "frame": {
+          "left": 854.4,
+          "top": 196.8,
+          "width": 369.6,
+          "height": 422.40000000000003
+        }
+      },
+      {
+        "index": 11,
+        "id": "18",
+        "name": "iconbg_36",
+        "text": "",
+        "frame": {
+          "left": 972,
+          "top": 278.6871391076116,
+          "width": 134.4,
+          "height": 134.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "20",
+        "name": "text_38",
+        "text": "Hoàng Đức Tú",
+        "frame": {
+          "left": 854.4,
+          "top": 437.08713910761156,
+          "width": 369.6,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "id": "21",
+        "name": "text_39",
+        "text": "MSSV: 2001230842",
+        "frame": {
+          "left": 854.4,
+          "top": 489.8871391076116,
+          "width": 369.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 14,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "2",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 208.8,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "13",
+        "alt": "",
+        "frame": {
+          "left": 607.2,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "19",
+        "alt": "",
+        "frame": {
+          "left": 1005.6,
+          "top": 312.28713910761155,
+          "width": 67.2,
+          "height": 67.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 3,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "MỞ ĐẦU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Bối cảnh và đặt vấn đề",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_41",
+        "text": "Bãi xe thủ công",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 576,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "card_42",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 249.60000000000002,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "iconbg_43",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 268.8,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_45",
+        "text": "Tài xế không biết bãi còn chỗ hay đã đầy nên dễ ùn tắc ngay tại cổng vào",
+        "frame": {
+          "left": 168,
+          "top": 259.2,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_46",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 374.40000000000003,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_47",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 393.6,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_49",
+        "text": "Đóng mở thanh chắn bằng tay tốn nhân lực, dễ hạ thanh chắn trúng xe",
+        "frame": {
+          "left": 168,
+          "top": 384,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "card_50",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 499.20000000000005,
+          "width": 576,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "iconbg_51",
+        "text": "",
+        "frame": {
+          "left": 76.8,
+          "top": 518.4,
+          "width": 67.2,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 11,
+        "id": "17",
+        "name": "text_53",
+        "text": "Không có số liệu xe vào ra theo thời gian thực để phục vụ quản lý",
+        "frame": {
+          "left": 168,
+          "top": 508.8,
+          "width": 446.40000000000003,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_54",
+        "text": "Mô hình IoT đơn giản trước đây",
+        "frame": {
+          "left": 681.6,
+          "top": 187.20000000000002,
+          "width": 537.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "card_55",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 249.60000000000002,
+          "width": 537.6,
+          "height": 168
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "iconbg_56",
+        "text": "",
+        "frame": {
+          "left": 700.8000000000001,
+          "top": 297.6,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 15,
+        "id": "22",
+        "name": "text_58",
+        "text": "Gửi toàn bộ trạng thái bãi mỗi 2 giây dù không có gì thay đổi, tốn băng thông và dễ tràn bộ đệm khi thêm ô",
+        "frame": {
+          "left": 796.8000000000001,
+          "top": 264,
+          "width": 403.2,
+          "height": 139.20000000000002
+        }
+      },
+      {
+        "index": 16,
+        "id": "23",
+        "name": "card_59",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 436.8,
+          "width": 537.6,
+          "height": 168
+        }
+      },
+      {
+        "index": 17,
+        "id": "24",
+        "name": "iconbg_60",
+        "text": "",
+        "frame": {
+          "left": 700.8000000000001,
+          "top": 484.8,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 18,
+        "id": "26",
+        "name": "text_62",
+        "text": "Trạng thái ô đỗ do phần mềm tự đoán thay vì đọc trực tiếp từ cảm biến đặt tại ô",
+        "frame": {
+          "left": 796.8000000000001,
+          "top": 451.2,
+          "width": 403.2,
+          "height": 139.20000000000002
+        }
+      },
+      {
+        "index": 19,
+        "id": "4",
+        "name": "Slide Number Placeholder 0",
+        "text": "3",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "alt": "",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 285.6,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 410.40000000000003,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 2,
+        "id": "16",
+        "alt": "",
+        "frame": {
+          "left": 93.60000000000001,
+          "top": 535.2,
+          "width": 33.6,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 3,
+        "id": "21",
+        "alt": "",
+        "frame": {
+          "left": 718.8000000000001,
+          "top": 315.6,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 4,
+        "id": "25",
+        "alt": "",
+        "frame": {
+          "left": 718.8000000000001,
+          "top": 502.8,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 4,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "MỞ ĐẦU",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Mục tiêu và phạm vi đề tài",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_63",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_64",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_66",
+        "text": "Tự động hóa tại chỗ",
+        "frame": {
+          "left": 196.8,
+          "top": 216,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_67",
+        "text": "Đếm chỗ trống từ cảm biến từng ô, tự đóng mở thanh chắn, chống hạ trúng xe và khóa cổng khi bãi đầy",
+        "frame": {
+          "left": 196.8,
+          "top": 264,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_68",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_69",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 220.8,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_71",
+        "text": "Truyền tin theo sự kiện",
+        "frame": {
+          "left": 792,
+          "top": 216,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_72",
+        "text": "Mỗi ô đỗ có kênh dữ liệu riêng, chỉ gửi khi trạng thái thay đổi, mỗi gói tin chỉ khoảng 45 byte",
+        "frame": {
+          "left": 792,
+          "top": 264,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_73",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "iconbg_74",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_76",
+        "text": "Dễ mở rộng số ô",
+        "frame": {
+          "left": 196.8,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_77",
+        "text": "Thêm ô đỗ chỉ cần khai báo thêm chân cảm biến, giao diện Dashboard tự sinh thêm ô tương ứng",
+        "frame": {
+          "left": 196.8,
+          "top": 494.40000000000003,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "card_78",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "id": "21",
+        "name": "iconbg_79",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 16,
+        "id": "23",
+        "name": "text_81",
+        "text": "Giám sát và điều khiển hai chiều",
+        "frame": {
+          "left": 792,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "id": "24",
+        "name": "text_82",
+        "text": "Dashboard cập nhật thời gian thực, mở cổng từ xa có mã xác thực và nhận phản hồi xác nhận",
+        "frame": {
+          "left": 792,
+          "top": 494.40000000000003,
+          "width": 408,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 18,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "4",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 108,
+          "top": 242.4,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 703.2,
+          "top": 242.4,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 108,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "alt": "",
+        "frame": {
+          "left": 703.2,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 5,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "KIẾN TRÚC",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Kiến trúc IoT 4 tầng tổng thể",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_83",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_84",
+        "text": "",
+        "frame": {
+          "left": 148.8,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_86",
+        "text": "Tầng 1",
+        "frame": {
+          "left": 57.6,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_87",
+        "text": "Cảm biến và chấp hành",
+        "frame": {
+          "left": 72,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "text_88",
+        "text": "ESP32 mô phỏng trên Wokwi\n3 cảm biến ô đỗ, 3 đèn LED\nCảm biến siêu âm ở cổng\nServo thanh chắn, LCD, còi",
+        "frame": {
+          "left": 76.8,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "arrow_89",
+        "text": "",
+        "frame": {
+          "left": 330.24,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 8,
+        "id": "12",
+        "name": "card_90",
+        "text": "",
+        "frame": {
+          "left": 362.88,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 9,
+        "id": "13",
+        "name": "iconbg_91",
+        "text": "",
+        "frame": {
+          "left": 454.08000000000004,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "text_93",
+        "text": "Tầng 2",
+        "frame": {
+          "left": 362.88,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "text_94",
+        "text": "Mạng và kết nối",
+        "frame": {
+          "left": 377.28000000000003,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 12,
+        "id": "17",
+        "name": "text_95",
+        "text": "WiFi và giao thức MQTT\nBroker giữ trạng thái mới nhất\nTự báo khi thiết bị mất kết nối\nLưu đệm khi rớt mạng",
+        "frame": {
+          "left": 382.08000000000004,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 13,
+        "id": "18",
+        "name": "arrow_96",
+        "text": "",
+        "frame": {
+          "left": 635.52,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 14,
+        "id": "19",
+        "name": "card_97",
+        "text": "",
+        "frame": {
+          "left": 668.1600000000001,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 15,
+        "id": "20",
+        "name": "iconbg_98",
+        "text": "",
+        "frame": {
+          "left": 759.36,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 16,
+        "id": "22",
+        "name": "text_100",
+        "text": "Tầng 3",
+        "frame": {
+          "left": 668.1600000000001,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 17,
+        "id": "23",
+        "name": "text_101",
+        "text": "Xử lý trung gian Node-RED",
+        "frame": {
+          "left": 682.5600000000001,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 18,
+        "id": "24",
+        "name": "text_102",
+        "text": "Tổng hợp trạng thái các ô\nChạy 2 luật tự động\nGiám sát kết nối thiết bị\nGhi nhật ký ra file CSV",
+        "frame": {
+          "left": 687.36,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 19,
+        "id": "25",
+        "name": "arrow_103",
+        "text": "",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 235.20000000000002,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 20,
+        "id": "26",
+        "name": "card_104",
+        "text": "",
+        "frame": {
+          "left": 973.44,
+          "top": 187.20000000000002,
+          "width": 268.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 21,
+        "id": "27",
+        "name": "iconbg_105",
+        "text": "",
+        "frame": {
+          "left": 1064.64,
+          "top": 206.4,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 22,
+        "id": "29",
+        "name": "text_107",
+        "text": "Tầng 4",
+        "frame": {
+          "left": 973.44,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 23,
+        "id": "30",
+        "name": "text_108",
+        "text": "Ứng dụng Web Dashboard",
+        "frame": {
+          "left": 987.84,
+          "top": 336,
+          "width": 240,
+          "height": 72
+        }
+      },
+      {
+        "index": 24,
+        "id": "31",
+        "name": "text_109",
+        "text": "Sơ đồ bãi xe trực quan\nBiểu đồ lưu lượng xe\nCảnh báo tức thời\nĐiều khiển cổng từ xa",
+        "frame": {
+          "left": 992.64,
+          "top": 417.6,
+          "width": 235.20000000000002,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 25,
+        "id": "4",
+        "name": "Slide Number Placeholder 0",
+        "text": "5",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 170.4,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 1,
+        "id": "14",
+        "alt": "",
+        "frame": {
+          "left": 475.68,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "21",
+        "alt": "",
+        "frame": {
+          "left": 780.96,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 3,
+        "id": "28",
+        "alt": "",
+        "frame": {
+          "left": 1086.24,
+          "top": 228,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 6,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "KIẾN TRÚC",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Luồng dữ liệu hai chiều",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_110",
+        "text": "Chiều lên: từ thiết bị tới ứng dụng",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "card_111",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "iconbg_112",
+        "text": "",
+        "frame": {
+          "left": 129.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_114",
+        "text": "Cảm biến ô đỗ và siêu âm",
+        "frame": {
+          "left": 67.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "arrow_115",
+        "text": "",
+        "frame": {
+          "left": 266.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "card_116",
+        "text": "",
+        "frame": {
+          "left": 297.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 8,
+        "id": "12",
+        "name": "iconbg_117",
+        "text": "",
+        "frame": {
+          "left": 369.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_119",
+        "text": "ESP32 lọc nhiễu",
+        "frame": {
+          "left": 307.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "arrow_120",
+        "text": "",
+        "frame": {
+          "left": 506.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "card_121",
+        "text": "",
+        "frame": {
+          "left": 537.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "17",
+        "name": "iconbg_122",
+        "text": "",
+        "frame": {
+          "left": 609.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_124",
+        "text": "Gửi qua MQTT",
+        "frame": {
+          "left": 547.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "arrow_125",
+        "text": "",
+        "frame": {
+          "left": 746.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 15,
+        "id": "21",
+        "name": "card_126",
+        "text": "",
+        "frame": {
+          "left": 777.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 16,
+        "id": "22",
+        "name": "iconbg_127",
+        "text": "",
+        "frame": {
+          "left": 849.6,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 17,
+        "id": "24",
+        "name": "text_129",
+        "text": "Node-RED xử lý và ghi log",
+        "frame": {
+          "left": 787.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 18,
+        "id": "25",
+        "name": "arrow_130",
+        "text": "",
+        "frame": {
+          "left": 986.88,
+          "top": 297.6,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 19,
+        "id": "26",
+        "name": "card_131",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 235.20000000000002,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 20,
+        "id": "27",
+        "name": "iconbg_132",
+        "text": "",
+        "frame": {
+          "left": 1089.6000000000001,
+          "top": 249.60000000000002,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 21,
+        "id": "29",
+        "name": "text_134",
+        "text": "Hiển thị trên Dashboard",
+        "frame": {
+          "left": 1027.2,
+          "top": 312,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 22,
+        "id": "30",
+        "name": "text_135",
+        "text": "Chiều xuống: từ ứng dụng tới thiết bị",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 23,
+        "id": "31",
+        "name": "card_136",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 24,
+        "id": "32",
+        "name": "iconbg_137",
+        "text": "",
+        "frame": {
+          "left": 129.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 25,
+        "id": "34",
+        "name": "text_139",
+        "text": "Quản lý bấm nút trên Dashboard",
+        "frame": {
+          "left": 67.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 26,
+        "id": "35",
+        "name": "arrow_140",
+        "text": "",
+        "frame": {
+          "left": 266.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 27,
+        "id": "36",
+        "name": "card_141",
+        "text": "",
+        "frame": {
+          "left": 297.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 28,
+        "id": "37",
+        "name": "iconbg_142",
+        "text": "",
+        "frame": {
+          "left": 369.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 29,
+        "id": "39",
+        "name": "text_144",
+        "text": "Node-RED tạo mã lệnh và mã xác thực",
+        "frame": {
+          "left": 307.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 30,
+        "id": "40",
+        "name": "arrow_145",
+        "text": "",
+        "frame": {
+          "left": 506.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 31,
+        "id": "41",
+        "name": "card_146",
+        "text": "",
+        "frame": {
+          "left": 537.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 32,
+        "id": "42",
+        "name": "iconbg_147",
+        "text": "",
+        "frame": {
+          "left": 609.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 33,
+        "id": "44",
+        "name": "text_149",
+        "text": "Gửi lệnh qua MQTT",
+        "frame": {
+          "left": 547.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 34,
+        "id": "45",
+        "name": "arrow_150",
+        "text": "",
+        "frame": {
+          "left": 746.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 35,
+        "id": "46",
+        "name": "card_151",
+        "text": "",
+        "frame": {
+          "left": 777.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 36,
+        "id": "47",
+        "name": "iconbg_152",
+        "text": "",
+        "frame": {
+          "left": 849.6,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 37,
+        "id": "49",
+        "name": "text_154",
+        "text": "ESP32 kiểm tra và điều khiển cổng",
+        "frame": {
+          "left": 787.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 38,
+        "id": "50",
+        "name": "arrow_155",
+        "text": "",
+        "frame": {
+          "left": 986.88,
+          "top": 532.8000000000001,
+          "width": 24,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 39,
+        "id": "51",
+        "name": "card_156",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 470.40000000000003,
+          "width": 201.6,
+          "height": 158.4
+        }
+      },
+      {
+        "index": 40,
+        "id": "52",
+        "name": "iconbg_157",
+        "text": "",
+        "frame": {
+          "left": 1089.6000000000001,
+          "top": 484.8,
+          "width": 57.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 41,
+        "id": "54",
+        "name": "text_159",
+        "text": "Trả phản hồi xác nhận",
+        "frame": {
+          "left": 1027.2,
+          "top": 547.2,
+          "width": 182.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 42,
+        "id": "4",
+        "name": "Slide Number Placeholder 0",
+        "text": "6",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "alt": "",
+        "frame": {
+          "left": 144,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 1,
+        "id": "13",
+        "alt": "",
+        "frame": {
+          "left": 384,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 2,
+        "id": "18",
+        "alt": "",
+        "frame": {
+          "left": 624,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 3,
+        "id": "23",
+        "alt": "",
+        "frame": {
+          "left": 864,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 4,
+        "id": "28",
+        "alt": "",
+        "frame": {
+          "left": 1104,
+          "top": 264,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 5,
+        "id": "33",
+        "alt": "",
+        "frame": {
+          "left": 144,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 6,
+        "id": "38",
+        "alt": "",
+        "frame": {
+          "left": 384,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 7,
+        "id": "43",
+        "alt": "",
+        "frame": {
+          "left": 624,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 8,
+        "id": "48",
+        "alt": "",
+        "frame": {
+          "left": 864,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      },
+      {
+        "index": 9,
+        "id": "53",
+        "alt": "",
+        "frame": {
+          "left": 1104,
+          "top": 499.20000000000005,
+          "width": 28.8,
+          "height": 28.8
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 7,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 1  PHẦN CỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Linh kiện và sơ đồ mạch mô phỏng Wokwi",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_160",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 633.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "8",
+        "name": "text_163",
+        "text": "Vi điều khiển ESP32 DevKit V1",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 187.20000000000002,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 4,
+        "id": "10",
+        "name": "text_165",
+        "text": "3 công tắc gạt mô phỏng cảm biến hồng ngoại ô đỗ",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 237.12,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 5,
+        "id": "12",
+        "name": "text_167",
+        "text": "3 đèn LED đỏ báo ô đang có xe",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 287.04,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 6,
+        "id": "14",
+        "name": "text_169",
+        "text": "Cảm biến siêu âm HC-SR04 đặt ở lối vào",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 336.96000000000004,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 7,
+        "id": "16",
+        "name": "text_171",
+        "text": "Servo SG90 làm thanh chắn cổng",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 386.88,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 8,
+        "id": "18",
+        "name": "text_173",
+        "text": "Màn hình LCD 16x2 giao tiếp I2C và còi báo",
+        "frame": {
+          "left": 772.8000000000001,
+          "top": 436.8,
+          "width": 451.2,
+          "height": 44.160000000000004
+        }
+      },
+      {
+        "index": 9,
+        "id": "19",
+        "name": "card_174",
+        "text": "",
+        "frame": {
+          "left": 720,
+          "top": 499.20000000000005,
+          "width": 499.20000000000005,
+          "height": 144
+        }
+      },
+      {
+        "index": 10,
+        "id": "20",
+        "name": "text_175",
+        "text": "Vì sao dùng công tắc gạt?\nGạt công tắc nối xuống đất cho tín hiệu mức thấp khi có xe, mức cao khi trống, giống hệt module hồng ngoại thật ngoài phòng Lab.",
+        "frame": {
+          "left": 744,
+          "top": 508.8,
+          "width": 460.8,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 11,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "7",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "6",
+        "alt": "",
+        "frame": {
+          "left": 67.2,
+          "top": 233.25490813648295,
+          "width": 614.4,
+          "height": 363.89028871391076
+        }
+      },
+      {
+        "index": 1,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 193.92000000000002,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 2,
+        "id": "9",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 243.84,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 3,
+        "id": "11",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 293.76,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 4,
+        "id": "13",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 343.68,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 5,
+        "id": "15",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 393.6,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 6,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 724.8000000000001,
+          "top": 443.52000000000004,
+          "width": 30.720000000000002,
+          "height": 30.720000000000002
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 8,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 1  PHẦN CỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Bảng đấu nối chân phần cứng",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "8",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "index": 0,
+        "id": "9",
+        "rows": 7
+      }
+    ]
+  },
+  {
+    "slide": 9,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 1  FIRMWARE",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Kiến trúc phần mềm trên ESP32",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_177",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_178",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 216,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_180",
+        "text": "Quản lý ô đỗ",
+        "frame": {
+          "left": 177.6,
+          "top": 216,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_181",
+        "text": "Quét cảm biến từng ô, lọc nhiễu 100 ms, bật tắt LED, chỉ báo khi ô thực sự đổi trạng thái",
+        "frame": {
+          "left": 177.6,
+          "top": 264,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_182",
+        "text": "",
+        "frame": {
+          "left": 744,
+          "top": 187.20000000000002,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_183",
+        "text": "",
+        "frame": {
+          "left": 768,
+          "top": 216,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_185",
+        "text": "Điều khiển cổng",
+        "frame": {
+          "left": 864,
+          "top": 216,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_186",
+        "text": "Đo khoảng cách bằng ngắt phần cứng, đóng mở thanh chắn, chống hạ trúng xe",
+        "frame": {
+          "left": 864,
+          "top": 264,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_187",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "iconbg_188",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 451.2,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_190",
+        "text": "Hiển thị và còi",
+        "frame": {
+          "left": 177.6,
+          "top": 451.2,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_191",
+        "text": "Chỉ cập nhật ký tự thay đổi nên LCD không nháy, còi kêu mà không làm dừng chương trình",
+        "frame": {
+          "left": 177.6,
+          "top": 499.20000000000005,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "card_192",
+        "text": "",
+        "frame": {
+          "left": 744,
+          "top": 422.40000000000003,
+          "width": 475.20000000000005,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "id": "21",
+        "name": "iconbg_193",
+        "text": "",
+        "frame": {
+          "left": 768,
+          "top": 451.2,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 16,
+        "id": "23",
+        "name": "text_195",
+        "text": "Mạng và MQTT",
+        "frame": {
+          "left": 864,
+          "top": 451.2,
+          "width": 336,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "id": "24",
+        "name": "text_196",
+        "text": "Chạy trên nhân riêng của ESP32, gom và gửi dữ liệu, lưu đệm khi mất mạng",
+        "frame": {
+          "left": 864,
+          "top": 499.20000000000005,
+          "width": 336,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 18,
+        "id": "25",
+        "name": "hub_197",
+        "text": "Chương trình chính\nnối các khối lại với nhau",
+        "frame": {
+          "left": 537.6,
+          "top": 302.40000000000003,
+          "width": 201.6,
+          "height": 201.6
+        }
+      },
+      {
+        "index": 19,
+        "id": "4",
+        "name": "Slide Number Placeholder 0",
+        "text": "9",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 100.8,
+          "top": 235.20000000000002,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 787.2,
+          "top": 235.20000000000002,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 100.8,
+          "top": 470.40000000000003,
+          "width": 38.4,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "alt": "",
+        "frame": {
+          "left": 787.2,
+          "top": 470.40000000000003,
+          "width": 38.4,
+          "height": 38.4
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 10,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 1  HIỆU CHUẨN",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Lọc nhiễu, hiệu chuẩn và chống kẹp xe",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_198",
+        "text": "100 ms",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "text_199",
+        "text": "Cảm biến ô phải ổn định liên tục mới xác nhận xe vào hoặc rời ô",
+        "frame": {
+          "left": 316.8,
+          "top": 187.20000000000002,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "text_200",
+        "text": "100 cm",
+        "frame": {
+          "left": 57.6,
+          "top": 340.8,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 5,
+        "id": "8",
+        "name": "text_201",
+        "text": "Ngưỡng phát hiện xe ở cổng, chỉ coi là xe đi khỏi khi vượt 110 cm để thanh chắn không đóng mở liên tục",
+        "frame": {
+          "left": 316.8,
+          "top": 340.8,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 6,
+        "id": "9",
+        "name": "text_202",
+        "text": "1,8 giây",
+        "frame": {
+          "left": 57.6,
+          "top": 494.40000000000003,
+          "width": 249.60000000000002,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 7,
+        "id": "10",
+        "name": "text_203",
+        "text": "Thời gian giữ cổng mở sau khi xe đã đi qua",
+        "frame": {
+          "left": 316.8,
+          "top": 494.40000000000003,
+          "width": 374.40000000000003,
+          "height": 129.6
+        }
+      },
+      {
+        "index": 8,
+        "id": "11",
+        "name": "card_204",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 187.20000000000002,
+          "width": 489.6,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 9,
+        "id": "12",
+        "name": "iconbg_205",
+        "text": "",
+        "frame": {
+          "left": 753.6,
+          "top": 211.20000000000002,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 10,
+        "id": "14",
+        "name": "text_207",
+        "text": "Chống kẹp xe",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 220.8,
+          "width": 355.2,
+          "height": 48
+        }
+      },
+      {
+        "index": 11,
+        "id": "15",
+        "name": "text_208",
+        "text": "Khi cảm biến siêu âm còn thấy xe dưới thanh chắn, thời gian mở cổng liên tục được gia hạn nên thanh chắn không bao giờ hạ xuống thân xe.",
+        "frame": {
+          "left": 753.6,
+          "top": 292.8,
+          "width": 446.40000000000003,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 12,
+        "id": "16",
+        "name": "card_209",
+        "text": "",
+        "frame": {
+          "left": 729.6,
+          "top": 427.2,
+          "width": 489.6,
+          "height": 216
+        }
+      },
+      {
+        "index": 13,
+        "id": "17",
+        "name": "iconbg_210",
+        "text": "",
+        "frame": {
+          "left": 753.6,
+          "top": 451.2,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 14,
+        "id": "19",
+        "name": "text_212",
+        "text": "Đồng bộ một chạm",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 460.8,
+          "width": 355.2,
+          "height": 48
+        }
+      },
+      {
+        "index": 15,
+        "id": "20",
+        "name": "text_213",
+        "text": "Khi một ô đỗ đổi trạng thái, cổng tự mở và hệ thống ghi nhận một lượt xe vào hoặc xe ra tương ứng.",
+        "frame": {
+          "left": 753.6,
+          "top": 532.8000000000001,
+          "width": 446.40000000000003,
+          "height": 100.8
+        }
+      },
+      {
+        "index": 16,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "10",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "13",
+        "alt": "",
+        "frame": {
+          "left": 771.6,
+          "top": 229.20000000000002,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "18",
+        "alt": "",
+        "frame": {
+          "left": 771.6,
+          "top": 469.20000000000005,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 11,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 1  ĐA NHIỆM",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Chia việc cho hai nhân ESP32, không bị treo",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_214",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 422.40000000000003,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_215",
+        "text": "",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 211.20000000000002,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_217",
+        "text": "Vấn đề khi chạy tuần tự",
+        "frame": {
+          "left": 168,
+          "top": 220.8,
+          "width": 297.6,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_218",
+        "text": "Mỗi lần đo siêu âm phải chờ tới 30 ms\nKết nối lại MQTT khi mạng chập chờn có thể treo 2 đến 5 giây\nTrong lúc chờ, cảm biến và thanh chắn bị đơ, không phản ứng",
+        "frame": {
+          "left": 81.60000000000001,
+          "top": 307.2,
+          "width": 379.2,
+          "height": 316.8
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "chip_219",
+        "text": "",
+        "frame": {
+          "left": 518.4,
+          "top": 187.20000000000002,
+          "width": 700.8000000000001,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "text_220",
+        "text": "ESP32 hai nhân",
+        "frame": {
+          "left": 547.2,
+          "top": 201.6,
+          "width": 643.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 8,
+        "id": "12",
+        "name": "card_221",
+        "text": "",
+        "frame": {
+          "left": 547.2,
+          "top": 259.2,
+          "width": 307.2,
+          "height": 364.8
+        }
+      },
+      {
+        "index": 9,
+        "id": "13",
+        "name": "iconbg_222",
+        "text": "",
+        "frame": {
+          "left": 566.4,
+          "top": 278.40000000000003,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "text_224",
+        "text": "Nhân 1: xử lý tại chỗ",
+        "frame": {
+          "left": 643.2,
+          "top": 278.40000000000003,
+          "width": 201.6,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "text_225",
+        "text": "Cảm biến ô đỗ\nSiêu âm đo bằng ngắt phần cứng\nLCD và servo thanh chắn\nPhản hồi dưới 1 ms",
+        "frame": {
+          "left": 566.4,
+          "top": 360,
+          "width": 273.6,
+          "height": 249.60000000000002
+        }
+      },
+      {
+        "index": 12,
+        "id": "17",
+        "name": "card_226",
+        "text": "",
+        "frame": {
+          "left": 878.4,
+          "top": 259.2,
+          "width": 307.2,
+          "height": 364.8
+        }
+      },
+      {
+        "index": 13,
+        "id": "18",
+        "name": "iconbg_227",
+        "text": "",
+        "frame": {
+          "left": 897.6,
+          "top": 278.40000000000003,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "text_229",
+        "text": "Nhân 0: lo kết nối",
+        "frame": {
+          "left": 974.4000000000001,
+          "top": 278.40000000000003,
+          "width": 201.6,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 15,
+        "id": "21",
+        "name": "text_230",
+        "text": "WiFi và MQTT\nHàng đợi gửi tin\nBộ đệm sự kiện khi rớt mạng\nDữ liệu dùng chung có khóa bảo vệ",
+        "frame": {
+          "left": 897.6,
+          "top": 360,
+          "width": 273.6,
+          "height": 249.60000000000002
+        }
+      },
+      {
+        "index": 16,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "11",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 99.60000000000001,
+          "top": 229.20000000000002,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "14",
+        "alt": "",
+        "frame": {
+          "left": 582,
+          "top": 294,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 2,
+        "id": "19",
+        "alt": "",
+        "frame": {
+          "left": 913.2,
+          "top": 294,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 12,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 2  MQTT",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Thiết kế kênh dữ liệu MQTT theo từng ô",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "6",
+        "name": "card_232",
+        "text": "",
+        "frame": {
+          "left": 916.8000000000001,
+          "top": 187.20000000000002,
+          "width": 302.40000000000003,
+          "height": 432
+        }
+      },
+      {
+        "index": 3,
+        "id": "7",
+        "name": "iconbg_233",
+        "text": "",
+        "frame": {
+          "left": 1027.2,
+          "top": 211.20000000000002,
+          "width": 76.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 4,
+        "id": "9",
+        "name": "text_235",
+        "text": "Gói tin nhỏ\nMỗi lần ô đổi trạng thái chỉ gửi khoảng 45 byte\n \nĐảm bảo nhận\nMọi kênh dùng QoS 1, riêng nhịp tim dùng QoS 0\n \nDễ mở rộng\nChung một gốc kênh theo bãi, thêm bãi mới không cần sửa Node-RED",
+        "frame": {
+          "left": 936,
+          "top": 302.40000000000003,
+          "width": 268.8,
+          "height": 307.2
+        }
+      },
+      {
+        "index": 5,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "12",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "alt": "",
+        "frame": {
+          "left": 1046.4,
+          "top": 230.4,
+          "width": 38.4,
+          "height": 38.4
+        }
+      }
+    ],
+    "tables": [
+      {
+        "index": 0,
+        "id": "13",
+        "rows": 9
+      }
+    ]
+  },
+  {
+    "slide": 13,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 2  MQTT",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Danh sách MQTT Topics và cấu trúc gói tin thực tế",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_236",
+        "text": "Gốc kênh dữ liệu: huit/nhom19/parking/lot1      |      Định dạng: JSON UTF 8",
+        "frame": {
+          "left": 57.6,
+          "top": 153.6,
+          "width": 1161.6000000000001,
+          "height": 30.720000000000002
+        }
+      },
+      {
+        "index": 3,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "13",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "index": 0,
+        "id": "14",
+        "rows": 9
+      }
+    ]
+  },
+  {
+    "slide": 14,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 2  ĐỘ TIN CẬY",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Truyền tin tin cậy và lệnh điều khiển an toàn",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_238",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_239",
+        "text": "",
+        "frame": {
+          "left": 192,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_241",
+        "text": "Tách trạng thái và sự kiện",
+        "frame": {
+          "left": 76.8,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_242",
+        "text": "Trạng thái được broker giữ lại nên Dashboard vừa mở là thấy ngay. Sự kiện và lệnh không giữ lại để tránh đếm trùng lượt xe hoặc tự mở cổng khi ESP32 khởi động lại.",
+        "frame": {
+          "left": 86.4,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_243",
+        "text": "",
+        "frame": {
+          "left": 451.2,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_244",
+        "text": "",
+        "frame": {
+          "left": 585.6,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_246",
+        "text": "Bộ đệm khi rớt mạng",
+        "frame": {
+          "left": 470.40000000000003,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_247",
+        "text": "Lưu tối đa 16 sự kiện trong bộ nhớ, mỗi sự kiện có mã riêng không trùng, tự động gửi bù ngay khi có mạng lại.",
+        "frame": {
+          "left": 480,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_248",
+        "text": "",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 187.20000000000002,
+          "width": 364.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "iconbg_249",
+        "text": "",
+        "frame": {
+          "left": 979.2,
+          "top": 216,
+          "width": 96,
+          "height": 96
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_251",
+        "text": "Lệnh điều khiển an toàn",
+        "frame": {
+          "left": 864,
+          "top": 331.2,
+          "width": 326.40000000000003,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_252",
+        "text": "Mỗi lệnh kèm mã xác thực và mã lệnh riêng. Lệnh sai mã xác thực hoặc gửi lặp lại đều bị ESP32 bỏ qua.",
+        "frame": {
+          "left": 873.6,
+          "top": 393.6,
+          "width": 307.2,
+          "height": 230.4
+        }
+      },
+      {
+        "index": 14,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "14",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 216,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 609.6,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 1003.2,
+          "top": 240,
+          "width": 48,
+          "height": 48
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 15,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 3  MIDDLEWARE",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Các nhánh xử lý trung tâm trên Node-RED",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_253",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "badge_254",
+        "text": "1",
+        "frame": {
+          "left": 76.8,
+          "top": 200.64000000000001,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "text_255",
+        "text": "Đồng bộ trạng thái ô",
+        "frame": {
+          "left": 148.8,
+          "top": 187.20000000000002,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 5,
+        "id": "8",
+        "name": "text_256",
+        "text": "Nhận trạng thái mọi ô và chỉ cập nhật đúng ô vừa thay đổi",
+        "frame": {
+          "left": 393.6,
+          "top": 187.20000000000002,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 6,
+        "id": "9",
+        "name": "card_257",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 280.32,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 7,
+        "id": "10",
+        "name": "badge_258",
+        "text": "2",
+        "frame": {
+          "left": 76.8,
+          "top": 293.76,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 8,
+        "id": "11",
+        "name": "text_259",
+        "text": "Tổng hợp chỉ số",
+        "frame": {
+          "left": 148.8,
+          "top": 280.32,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 9,
+        "id": "12",
+        "name": "text_260",
+        "text": "Tính chỗ trống, tỷ lệ lấp đầy và chạy luật 2 cảnh báo bãi đầy",
+        "frame": {
+          "left": 393.6,
+          "top": 280.32,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 10,
+        "id": "13",
+        "name": "card_261",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 373.44,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 11,
+        "id": "14",
+        "name": "badge_262",
+        "text": "3",
+        "frame": {
+          "left": 76.8,
+          "top": 386.88,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 12,
+        "id": "15",
+        "name": "text_263",
+        "text": "Xử lý sự kiện xe",
+        "frame": {
+          "left": 148.8,
+          "top": 373.44,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 13,
+        "id": "16",
+        "name": "text_264",
+        "text": "Chạy luật 1 đếm lượt vào ra, loại sự kiện trùng và ghi file CSV",
+        "frame": {
+          "left": 393.6,
+          "top": 373.44,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 14,
+        "id": "17",
+        "name": "card_265",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 466.56,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 15,
+        "id": "18",
+        "name": "badge_266",
+        "text": "4",
+        "frame": {
+          "left": 76.8,
+          "top": 480,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 16,
+        "id": "19",
+        "name": "text_267",
+        "text": "Giám sát kết nối",
+        "frame": {
+          "left": 148.8,
+          "top": 466.56,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 17,
+        "id": "20",
+        "name": "text_268",
+        "text": "Theo dõi nhịp tim và tín hiệu mất kết nối, kiểm tra mỗi 5 giây",
+        "frame": {
+          "left": 393.6,
+          "top": 466.56,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 18,
+        "id": "21",
+        "name": "card_269",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 559.6800000000001,
+          "width": 768,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 19,
+        "id": "22",
+        "name": "badge_270",
+        "text": "5",
+        "frame": {
+          "left": 76.8,
+          "top": 573.12,
+          "width": 51.84,
+          "height": 51.84
+        }
+      },
+      {
+        "index": 20,
+        "id": "23",
+        "name": "text_271",
+        "text": "Điều khiển cổng",
+        "frame": {
+          "left": 148.8,
+          "top": 559.6800000000001,
+          "width": 240,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 21,
+        "id": "24",
+        "name": "text_272",
+        "text": "Tạo lệnh gửi xuống ESP32 và đối chiếu phản hồi xác nhận",
+        "frame": {
+          "left": 393.6,
+          "top": 559.6800000000001,
+          "width": 417.6,
+          "height": 78.72
+        }
+      },
+      {
+        "index": 22,
+        "id": "25",
+        "name": "flowbox_273",
+        "text": "ESP32 qua MQTT",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 187.20000000000002,
+          "width": 278.40000000000003,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 23,
+        "id": "26",
+        "name": "arrow_274",
+        "text": "",
+        "frame": {
+          "left": 1060.8,
+          "top": 273.6,
+          "width": 38.4,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 24,
+        "id": "27",
+        "name": "flowbox_275",
+        "text": "Node-RED",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 326.40000000000003,
+          "width": 278.40000000000003,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 25,
+        "id": "28",
+        "name": "arrow_276",
+        "text": "",
+        "frame": {
+          "left": 1060.8,
+          "top": 412.8,
+          "width": 38.4,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 26,
+        "id": "29",
+        "name": "flowbox_277",
+        "text": "Dashboard",
+        "frame": {
+          "left": 940.8000000000001,
+          "top": 465.6,
+          "width": 134.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 27,
+        "id": "30",
+        "name": "flowbox_278",
+        "text": "File CSV",
+        "frame": {
+          "left": 1084.8,
+          "top": 465.6,
+          "width": 134.4,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 28,
+        "id": "31",
+        "name": "text_279",
+        "text": "Node-RED là trung tâm nhận, xử lý và phân phối dữ liệu",
+        "frame": {
+          "left": 921.6,
+          "top": 561.6,
+          "width": 316.8,
+          "height": 67.2
+        }
+      },
+      {
+        "index": 29,
+        "id": "4",
+        "name": "Slide Number Placeholder 0",
+        "text": "15",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": []
+  },
+  {
+    "slide": 16,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 3  LUẬT TỰ ĐỘNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Hai luật tự động hóa bắt buộc",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_280",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "tag_281",
+        "text": "Luật 1",
+        "frame": {
+          "left": 86.4,
+          "top": 211.20000000000002,
+          "width": 124.80000000000001,
+          "height": 48
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "text_282",
+        "text": "Kiểm soát lưu lượng và khóa cổng khi đầy",
+        "frame": {
+          "left": 86.4,
+          "top": 273.6,
+          "width": 508.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 5,
+        "id": "8",
+        "name": "text_283",
+        "text": "Nhận mọi sự kiện xe vào, xe ra, bị từ chối\nLoại bỏ sự kiện bị gửi lặp lại\nCộng tổng lượt vào, lượt ra và thống kê theo từng giờ\nXe cố vào khi bãi đã đầy: cảnh báo ngay trên Dashboard và ghi nhật ký",
+        "frame": {
+          "left": 86.4,
+          "top": 364.8,
+          "width": 508.8,
+          "height": 264
+        }
+      },
+      {
+        "index": 6,
+        "id": "9",
+        "name": "card_284",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 456
+        }
+      },
+      {
+        "index": 7,
+        "id": "10",
+        "name": "tag_285",
+        "text": "Luật 2",
+        "frame": {
+          "left": 681.6,
+          "top": 211.20000000000002,
+          "width": 124.80000000000001,
+          "height": 48
+        }
+      },
+      {
+        "index": 8,
+        "id": "11",
+        "name": "text_286",
+        "text": "Cảnh báo bãi đầy kéo dài quá 30 giây",
+        "frame": {
+          "left": 681.6,
+          "top": 273.6,
+          "width": 508.8,
+          "height": 76.8
+        }
+      },
+      {
+        "index": 9,
+        "id": "12",
+        "name": "text_287",
+        "text": "Khi chỗ trống về 0 thì bắt đầu đếm 30 giây\nCó xe rời bãi trước 30 giây thì hủy đếm, tránh cảnh báo giả\nĐầy liên tục quá 30 giây thì bật cảnh báo trên Dashboard và gửi kênh cảnh báo",
+        "frame": {
+          "left": 681.6,
+          "top": 364.8,
+          "width": 508.8,
+          "height": 264
+        }
+      },
+      {
+        "index": 10,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "16",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": []
+  },
+  {
+    "slide": 17,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 3  BẤT THƯỜNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Kịch bản bất thường và lưu trữ bền vững",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_288",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_289",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_291",
+        "text": "Mất kết nối tức thì",
+        "frame": {
+          "left": 192,
+          "top": 216,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_292",
+        "text": "Khi ESP32 mất điện đột ngột, broker tự báo thiết bị ngoại tuyến. Dashboard khóa ngay nút điều khiển và hiện cảnh báo đỏ.",
+        "frame": {
+          "left": 192,
+          "top": 264,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_293",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 187.20000000000002,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_294",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_296",
+        "text": "Giám sát nhịp tim",
+        "frame": {
+          "left": 787.2,
+          "top": 216,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_297",
+        "text": "Node-RED kiểm tra nhịp tim mỗi 5 giây, quá 60 giây không có tín hiệu thì tự báo thiết bị mất kết nối.",
+        "frame": {
+          "left": 787.2,
+          "top": 264,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_298",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "iconbg_299",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_301",
+        "text": "Lệnh quá hạn",
+        "frame": {
+          "left": 192,
+          "top": 446.40000000000003,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_302",
+        "text": "Sau 5 giây không nhận được phản hồi khớp mã lệnh, giao diện báo lỗi quá hạn để người quản lý biết.",
+        "frame": {
+          "left": 192,
+          "top": 494.40000000000003,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 14,
+        "id": "20",
+        "name": "card_303",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 417.6,
+          "width": 566.4,
+          "height": 206.4
+        }
+      },
+      {
+        "index": 15,
+        "id": "21",
+        "name": "iconbg_304",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 16,
+        "id": "23",
+        "name": "text_306",
+        "text": "Lưu trữ bền vững",
+        "frame": {
+          "left": 787.2,
+          "top": 446.40000000000003,
+          "width": 412.8,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 17,
+        "id": "24",
+        "name": "text_307",
+        "text": "Số liệu thống kê và nhật ký CSV được lưu ra ổ đĩa, không bị mất khi khởi động lại Node-RED.",
+        "frame": {
+          "left": 787.2,
+          "top": 494.40000000000003,
+          "width": 412.8,
+          "height": 120
+        }
+      },
+      {
+        "index": 18,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "17",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 106.8,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 702,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 106.8,
+          "top": 471.6,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 3,
+        "id": "22",
+        "alt": "",
+        "frame": {
+          "left": 702,
+          "top": 471.6,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 18,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 4  ỨNG DỤNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Giao diện Web Dashboard trung tâm",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "6",
+        "name": "iconbg_309",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 196.8,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 3,
+        "id": "8",
+        "name": "text_311",
+        "text": "Tình trạng bãi",
+        "frame": {
+          "left": 902.4,
+          "top": 187.20000000000002,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 4,
+        "id": "9",
+        "name": "text_312",
+        "text": "Vòng tròn số chỗ trống, số xe đang đỗ, đang vào và công suất",
+        "frame": {
+          "left": 902.4,
+          "top": 225.6,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 5,
+        "id": "10",
+        "name": "iconbg_313",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 312,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 6,
+        "id": "12",
+        "name": "text_315",
+        "text": "Sơ đồ bãi xe",
+        "frame": {
+          "left": 902.4,
+          "top": 302.40000000000003,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 7,
+        "id": "13",
+        "name": "text_316",
+        "text": "Ô có xe kèm thời gian đã đỗ, ô trống sẵn sàng đón xe và trạng thái cổng",
+        "frame": {
+          "left": 902.4,
+          "top": 340.8,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 8,
+        "id": "14",
+        "name": "iconbg_317",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 427.2,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 9,
+        "id": "16",
+        "name": "text_319",
+        "text": "Biểu đồ",
+        "frame": {
+          "left": 902.4,
+          "top": 417.6,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "17",
+        "name": "text_320",
+        "text": "Công suất theo thời gian và lượt vào ra theo từng giờ",
+        "frame": {
+          "left": 902.4,
+          "top": 456,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 11,
+        "id": "18",
+        "name": "iconbg_321",
+        "text": "",
+        "frame": {
+          "left": 820.8000000000001,
+          "top": 542.4,
+          "width": 62.400000000000006,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 12,
+        "id": "20",
+        "name": "text_323",
+        "text": "Điều khiển và hoạt động",
+        "frame": {
+          "left": 902.4,
+          "top": 532.8000000000001,
+          "width": 316.8,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 13,
+        "id": "21",
+        "name": "text_324",
+        "text": "Nút mở cổng vào, mở cổng ra, đóng cổng và lịch sử sự kiện",
+        "frame": {
+          "left": 902.4,
+          "top": 571.2,
+          "width": 316.8,
+          "height": 72
+        }
+      },
+      {
+        "index": 14,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "18",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "5",
+        "alt": "",
+        "frame": {
+          "left": 57.6,
+          "top": 218.5644094488189,
+          "width": 729.6,
+          "height": 393.2711811023622
+        }
+      },
+      {
+        "index": 1,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 836.4,
+          "top": 212.4,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 2,
+        "id": "11",
+        "alt": "",
+        "frame": {
+          "left": 836.4,
+          "top": 327.6,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 3,
+        "id": "15",
+        "alt": "",
+        "frame": {
+          "left": 836.4,
+          "top": 442.8,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      },
+      {
+        "index": 4,
+        "id": "19",
+        "alt": "",
+        "frame": {
+          "left": 836.4,
+          "top": 558,
+          "width": 31.200000000000003,
+          "height": 31.200000000000003
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 19,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "TẦNG 4  ỨNG DỤNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Biểu đồ phân tích và cụm điều khiển cổng",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_325",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 537.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "text_326",
+        "text": "Biểu đồ thời gian thực",
+        "frame": {
+          "left": 86.4,
+          "top": 206.4,
+          "width": 480,
+          "height": 48
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "iconbg_327",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 278.40000000000003,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_329",
+        "text": "Công suất bãi xe theo thời gian",
+        "frame": {
+          "left": 182.4,
+          "top": 278.40000000000003,
+          "width": 393.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "text_330",
+        "text": "Biểu đồ vùng cho thấy bãi đầy dần hay vơi dần",
+        "frame": {
+          "left": 182.4,
+          "top": 326.40000000000003,
+          "width": 393.6,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_331",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_333",
+        "text": "Lượt xe vào và ra theo giờ",
+        "frame": {
+          "left": 182.4,
+          "top": 451.2,
+          "width": 393.6,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_334",
+        "text": "Biểu đồ cột đôi cho 12 khung giờ gần nhất",
+        "frame": {
+          "left": 182.4,
+          "top": 499.20000000000005,
+          "width": 393.6,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_335",
+        "text": "",
+        "frame": {
+          "left": 633.6,
+          "top": 187.20000000000002,
+          "width": 585.6,
+          "height": 456
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "text_336",
+        "text": "Cụm điều khiển cổng",
+        "frame": {
+          "left": 662.4,
+          "top": 206.4,
+          "width": 528,
+          "height": 48
+        }
+      },
+      {
+        "index": 12,
+        "id": "17",
+        "name": "button_337",
+        "text": "Mở cổng vào",
+        "frame": {
+          "left": 662.4,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 13,
+        "id": "18",
+        "name": "button_338",
+        "text": "Mở cổng ra",
+        "frame": {
+          "left": 842.88,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 14,
+        "id": "19",
+        "name": "button_339",
+        "text": "Đóng cổng",
+        "frame": {
+          "left": 1023.36,
+          "top": 273.6,
+          "width": 163.20000000000002,
+          "height": 62.400000000000006
+        }
+      },
+      {
+        "index": 15,
+        "id": "20",
+        "name": "ackbar_340",
+        "text": "Mở cổng vào: Đã thực hiện, 38 ms",
+        "frame": {
+          "left": 662.4,
+          "top": 360,
+          "width": 528,
+          "height": 57.6
+        }
+      },
+      {
+        "index": 16,
+        "id": "21",
+        "name": "text_341",
+        "text": "Nút đóng cần bấm xác nhận 2 lần để chống bấm nhầm\nThanh phản hồi hiện kết quả ESP32 trả về kèm độ trễ tính bằng mili giây\nKhi bãi đầy hoặc thiết bị mất kết nối, lệnh bị từ chối hoặc nút bị khóa",
+        "frame": {
+          "left": 662.4,
+          "top": 441.6,
+          "width": 532.8000000000001,
+          "height": 192
+        }
+      },
+      {
+        "index": 17,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "19",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "8",
+        "alt": "",
+        "frame": {
+          "left": 104.4,
+          "top": 296.40000000000003,
+          "width": 36,
+          "height": 36
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 104.4,
+          "top": 469.20000000000005,
+          "width": 36,
+          "height": 36
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 20,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "MINH CHỨNG",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Nhật ký dữ liệu lưu ra file CSV",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_362",
+        "text": "Trích từ file nhật ký parking_events.csv",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 768,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 3,
+        "id": "7",
+        "name": "card_364",
+        "text": "",
+        "frame": {
+          "left": 902.4,
+          "top": 187.20000000000002,
+          "width": 316.8,
+          "height": 456
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "iconbg_365",
+        "text": "",
+        "frame": {
+          "left": 1017.6,
+          "top": 211.20000000000002,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 5,
+        "id": "10",
+        "name": "text_367",
+        "text": "Ý nghĩa\nChứng minh tầng 3 thực sự xử lý nghiệp vụ và lưu lại dấu vết mọi lượt xe để kiểm tra về sau.\n \nMỗi dòng ghi thời điểm, ô phát sinh sự kiện và tổng lượt vào ra cộng dồn.",
+        "frame": {
+          "left": 926.4000000000001,
+          "top": 316.8,
+          "width": 273.6,
+          "height": 307.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "20",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "9",
+        "alt": "",
+        "frame": {
+          "left": 1039.2,
+          "top": 232.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": [
+      {
+        "index": 0,
+        "id": "22",
+        "rows": 7
+      }
+    ]
+  },
+  {
+    "slide": 21,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "ĐÁNH GIÁ",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "So sánh thiết kế truyền thống và kiến trúc của nhóm",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "21",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [],
+    "tables": [
+      {
+        "index": 0,
+        "id": "23",
+        "rows": 6
+      }
+    ]
+  },
+  {
+    "slide": 22,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "2",
+        "name": "Text 0",
+        "text": "KẾT LUẬN",
+        "frame": {
+          "left": 57.6,
+          "top": 38.4,
+          "width": 864,
+          "height": 33.6
+        }
+      },
+      {
+        "index": 1,
+        "id": "3",
+        "name": "Text 0",
+        "text": "Kết luận và hướng phát triển",
+        "frame": {
+          "left": 57.6,
+          "top": 74.88000000000001,
+          "width": 1161.6000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "card_405",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 187.20000000000002,
+          "width": 1161.6000000000001,
+          "height": 148.8
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "iconbg_406",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 220.8,
+          "width": 81.60000000000001,
+          "height": 81.60000000000001
+        }
+      },
+      {
+        "index": 4,
+        "id": "8",
+        "name": "text_408",
+        "text": "Hệ thống vận hành ổn định, giải quyết bài toán đếm chỗ trống, tự động đóng mở thanh chắn an toàn và giám sát tập trung theo kiến trúc IoT 4 tầng.",
+        "frame": {
+          "left": 192,
+          "top": 187.20000000000002,
+          "width": 998.4000000000001,
+          "height": 148.8
+        }
+      },
+      {
+        "index": 5,
+        "id": "9",
+        "name": "text_409",
+        "text": "Hướng phát triển",
+        "frame": {
+          "left": 57.6,
+          "top": 364.8,
+          "width": 576,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "10",
+        "name": "card_410",
+        "text": "",
+        "frame": {
+          "left": 57.6,
+          "top": 422.40000000000003,
+          "width": 566.4,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "iconbg_411",
+        "text": "",
+        "frame": {
+          "left": 86.4,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 8,
+        "id": "13",
+        "name": "text_413",
+        "text": "Nhận diện biển số xe",
+        "frame": {
+          "left": 196.8,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 48
+        }
+      },
+      {
+        "index": 9,
+        "id": "14",
+        "name": "text_414",
+        "text": "Gắn camera ESP32 CAM tại cổng vào và cổng ra để tự động nhận diện biển số",
+        "frame": {
+          "left": 196.8,
+          "top": 499.20000000000005,
+          "width": 408,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 10,
+        "id": "15",
+        "name": "card_415",
+        "text": "",
+        "frame": {
+          "left": 652.8000000000001,
+          "top": 422.40000000000003,
+          "width": 566.4,
+          "height": 220.8
+        }
+      },
+      {
+        "index": 11,
+        "id": "16",
+        "name": "iconbg_416",
+        "text": "",
+        "frame": {
+          "left": 681.6,
+          "top": 451.2,
+          "width": 86.4,
+          "height": 86.4
+        }
+      },
+      {
+        "index": 12,
+        "id": "18",
+        "name": "text_418",
+        "text": "Đặt chỗ và thanh toán",
+        "frame": {
+          "left": 792,
+          "top": 446.40000000000003,
+          "width": 408,
+          "height": 48
+        }
+      },
+      {
+        "index": 13,
+        "id": "19",
+        "name": "text_419",
+        "text": "Cho phép đặt chỗ trước và thanh toán không tiền mặt bằng mã QR trên web",
+        "frame": {
+          "left": 792,
+          "top": 499.20000000000005,
+          "width": 408,
+          "height": 124.80000000000001
+        }
+      },
+      {
+        "index": 14,
+        "id": "25",
+        "name": "Slide Number Placeholder 0",
+        "text": "22",
+        "frame": {
+          "left": 1171.2,
+          "top": 667.2,
+          "width": 48,
+          "height": 28.8
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "7",
+        "alt": "",
+        "frame": {
+          "left": 106.8,
+          "top": 241.20000000000002,
+          "width": 40.800000000000004,
+          "height": 40.800000000000004
+        }
+      },
+      {
+        "index": 1,
+        "id": "12",
+        "alt": "",
+        "frame": {
+          "left": 108,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      },
+      {
+        "index": 2,
+        "id": "17",
+        "alt": "",
+        "frame": {
+          "left": 703.2,
+          "top": 472.8,
+          "width": 43.2,
+          "height": 43.2
+        }
+      }
+    ],
+    "tables": []
+  },
+  {
+    "slide": 23,
+    "shapes": [
+      {
+        "index": 0,
+        "id": "3",
+        "name": "text_420",
+        "text": "NHÓM 19   |   ĐỀ TÀI 13",
+        "frame": {
+          "left": 67.2,
+          "top": 124.80000000000001,
+          "width": 633.6,
+          "height": 38.4
+        }
+      },
+      {
+        "index": 1,
+        "id": "4",
+        "name": "text_421",
+        "text": "Cảm ơn thầy và các bạn đã lắng nghe",
+        "frame": {
+          "left": 67.2,
+          "top": 177.6,
+          "width": 633.6,
+          "height": 211.20000000000002
+        }
+      },
+      {
+        "index": 2,
+        "id": "5",
+        "name": "text_422",
+        "text": "Mời hội đồng đặt câu hỏi",
+        "frame": {
+          "left": 67.2,
+          "top": 403.2,
+          "width": 633.6,
+          "height": 52.800000000000004
+        }
+      },
+      {
+        "index": 3,
+        "id": "6",
+        "name": "card_423",
+        "text": "",
+        "frame": {
+          "left": 67.2,
+          "top": 484.8,
+          "width": 576,
+          "height": 115.2
+        }
+      },
+      {
+        "index": 4,
+        "id": "7",
+        "name": "text_424",
+        "text": "Nguyễn Tiến Đạt, Nguyễn Lê Đăng Khoa, Hoàng Đức Tú\nGiảng viên hướng dẫn: ThS. Võ Hoàng Hải",
+        "frame": {
+          "left": 96,
+          "top": 489.6,
+          "width": 528,
+          "height": 105.60000000000001
+        }
+      },
+      {
+        "index": 5,
+        "id": "8",
+        "name": "card_425",
+        "text": "",
+        "frame": {
+          "left": 758.4,
+          "top": 86.4,
+          "width": 460.8,
+          "height": 547.2
+        }
+      },
+      {
+        "index": 6,
+        "id": "9",
+        "name": "iconbg_426",
+        "text": "",
+        "frame": {
+          "left": 844.8000000000001,
+          "top": 177.6,
+          "width": 288,
+          "height": 288
+        }
+      },
+      {
+        "index": 7,
+        "id": "11",
+        "name": "text_428",
+        "text": "Hỏi và đáp",
+        "frame": {
+          "left": 758.4,
+          "top": 494.40000000000003,
+          "width": 460.8,
+          "height": 57.6
+        }
+      }
+    ],
+    "images": [
+      {
+        "index": 0,
+        "id": "10",
+        "alt": "",
+        "frame": {
+          "left": 916.8000000000001,
+          "top": 249.60000000000002,
+          "width": 144,
+          "height": 144
+        }
+      }
+    ],
+    "tables": []
+  }
+]

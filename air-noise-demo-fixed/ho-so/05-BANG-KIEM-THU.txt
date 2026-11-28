@@ -1,0 +1,65 @@
+BẢNG KIỂM THỬ VÀ BẰNG CHỨNG — NOISEWATCH
+
+Quy ước bằng chứng:
+UNIT = logic/DOM giả lập; MQTT = thiết bị Node.js qua broker thật;
+WOKWI = firmware ESP32 mô phỏng; UI = quan sát giao diện;
+PHONE = người nhận kiểm tra Telegram trên điện thoại.
+PASS của UNIT/MQTT không thay cho WOKWI/UI/PHONE.
+
+Mã   Thao tác / đầu vào                  Kết quả mong đợi
+T01  Khởi động N01 Wokwi                 Có telemetry uptimeMillis và MQTT online.
+T02  Web set_noise 40                   ACK applied, noise 40, deviceLevel=0.
+T03  Web set_noise L-3                  ACK applied, deviceLevel=1.
+T04  Web set_noise L+7                  ACK applied, deviceLevel=2.
+T05  Giữ đỏ >=15 giây middleware        Một incident_open; có mã, đỉnh, thời gian.
+T06  Mute N01 khi đỏ                    ACK muted=true; mức đỏ giữ nguyên.
+T07  Chờ 60 giây ESP32                  muted=false, còi lại theo mức hiện tại.
+T08  Về 40, giữ xanh >=15 giây           incident_recovered đúng mã sự cố.
+T09  use_sensor                        ACK và inputSource=potentiometer.
+T10  Đổi biến trở trực tiếp             Noise thay đổi, web cập nhật đúng trạm.
+T11  Quan sát OLED/LED/còi              Khớp xanh/vàng/đỏ và mute; không chỉ xem ACK.
+T12  Dừng Wokwi                         Offline khi tuổi mẫu >30 giây.
+T13  Có sự cố rồi mất tín hiệu          Đánh dấu interrupted, không giả thời gian đo.
+T14  Restart middleware khi Wokwi dừng  Giữ lịch sử, mẫu cuối, sự cố; trạng thái offline.
+T15  Chạy lại Wokwi                     Reconnected, mẫu mới, nhận lệnh lại và ACK.
+T16  Xanh sau sự cố có khoảng trống     Recovered, interrupted=true, durationMs=null.
+T17  ACK sai ID hoặc node               Không hoàn tất nhầm lệnh.
+T18  Lệnh không có ACK >10 giây          Timeout, không hiển thị đã thực thi.
+T19  Input noise thiếu/sai/ngoài biên    Bị từ chối; không tạo số đo hợp lệ giả.
+T20  N01–N04 có mức 40/L-3/L+7/50       Bốn số riêng, không tác động chéo.
+T21  Mute N03                           N01/N02/N04 không bị mute.
+T22  Một trạm dừng                      Các trạm khác tiếp tục nhận dữ liệu.
+T23  Publish payload node sai topic     Bị từ chối.
+T24  Demo trình duyệt đổi mức           Không phát lệnh/ghi log vào thiết bị.
+T25  Kênh thực tế chưa có thiết bị      latest=null, chờ; không tự tạo số đo.
+T26  Kênh thực tế nhận simulated:true   Bị từ chối; set_noise cũng bị cấm.
+T27  CSV theo trạm và CSV tổng          Đúng mẫu, node và nguồn; tải được.
+T28  CSV sự cố                          Mã, đỉnh, trạng thái, gap/duration đúng.
+T29  Phiếu in                           Đúng trạm/mã; không truy cập nhầm trạm.
+T30  Mở trên desktop và viewport nhỏ   Không tràn controls, bảng có cuộn ngang.
+T31  Telegram chưa cấu hình             Ghi rõ chưa cấu hình, không giả đã gửi.
+T32  Bot cá nhân cấu hình thật          Nhận đỏ và phục hồi đúng mã trên điện thoại.
+T33  Nhiều mẫu đỏ cùng sự cố            Không xếp hàng lại theo mỗi mẫu.
+T34  Telegram lỗi mạng/429              Chờ và thử lại, không dừng đo/cảnh báo tại trạm.
+T35  Sai token/quyền gửi                Báo lỗi; không ghi nhận sent giả.
+T36  Restart Telegram outbox            Giữ tin pending/sent, không lặp sự kiện đã ghi.
+T37  Giải nén gói nộp, npm ci           Khởi động và chạy được theo README.
+T38  Outbox Telegram hỏng/sai cấu trúc  Server chạy tiếp, giữ file gốc, xử lý tin mới được.
+T39  Restart kênh thiết bị thực tế      Giữ 300 sự kiện mới nhất, lọc trạm, không phát lại thông báo.
+T40  Chọn N01–N04 trên ba chế độ web   Dropdown/thẻ/URL đồng bộ, chọn được khi offline hoặc chờ lệnh; không lẫn dữ liệu/lệnh.
+T41  Mic laptop và ngưỡng 5 giây       Chỉ thu sau khi bật; RMS dBFS; không báo sớm/lặp; dưới ngưỡng/gap reset; dừng/đổi trạm giải phóng mic.
+
+Tệp bằng chứng được tạo bởi các lệnh:
+- npm test: test logic/DOM; xem kết quả lưu trong data/verification/ nếu có.
+- npm run test:mqtt: bốn thiết bị phần mềm, nhóm MQTT test riêng.
+- npm run verify:n01: Wokwi N01 đã chạy; data/wokwi-verification.json
+  và bản lưu theo lần chạy trong data/verification/n01-*.json.
+- node tools/verify-lifecycle.cjs prepare|offline|restored|reconnected:
+  data/verification/n01-lifecycle.json. Các giai đoạn phải chạy theo thứ tự,
+  dừng/chạy mô phỏng và restart middleware thực giữa các giai đoạn.
+- npm run verify:four: bốn Wokwi đang chạy; data/fleet-wokwi-verification.json.
+
+Kết quả thực tế và các mục còn chờ được ghi trong TEST-REPORT.md.
+Không tự điền PASS cho PHONE, quan sát OLED/còi hoặc thiết bị vật lý khi
+chưa có người quan sát hay minh chứng phù hợp. Nghe loa từ xa không được
+xác nhận chỉ bằng việc firmware báo muted=false.

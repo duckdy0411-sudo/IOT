@@ -1,0 +1,19 @@
+BỘ HỒ SƠ NOISEWATCH
+
+01-BAO-CAO-KY-THUAT.txt: nội dung báo cáo theo code, có chỗ cần điền nhóm/môn.
+02-SO-DO-LUONG.mmd: sơ đồ kiến trúc bốn tầng bằng Mermaid.
+03-BOM-WIRING.txt: linh kiện và nối dây theo diagram.json.
+04-MQTT-API.txt: topic, payload và hợp đồng HTTP.
+05-BANG-KIEM-THU.txt: bước thử và kết quả mong đợi T01–T37.
+06-HUONG-DAN-CHAY-VA-DEMO.txt: cài đặt, chạy, demo, Telegram và xử lý lỗi.
+07-PHAN-CONG-VA-NHAT-KY.txt: khung điền tên, nhiệm vụ và số giờ thực tế.
+08-LUU-DO-FIRMWARE.mmd: thuật toán firmware và xử lý command.
+09-LUU-DO-MIDDLEWARE.mmd: nhận mẫu, ACK, sự cố, timeout và hàng đợi gửi.
+10-KET-QUA-KIEM-THU.txt: kết quả thực tế, phạm vi và nguồn bằng chứng từng test.
+
+Các file .mmd là mã sơ đồ Mermaid, có thể mở bằng trình xem Mermaid trong
+VS Code hoặc công cụ Mermaid để xuất ảnh đưa vào báo cáo. Không cần upload
+.env hoặc token khi mở/xuất sơ đồ.
+
+Chưa có mẫu báo cáo và thông tin nhóm: phải bổ sung trước khi nộp. Các chỗ
+trống không phải nội dung đã xác nhận. Video/ảnh cần nộp riêng nếu thầy yêu cầu.

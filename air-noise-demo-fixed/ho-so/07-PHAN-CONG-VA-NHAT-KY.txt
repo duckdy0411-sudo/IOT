@@ -1,0 +1,37 @@
+PHÂN CÔNG VÀ NHẬT KÝ — CẦN NHÓM ĐIỀN THEO THỰC TẾ
+
+Không điền giả người thực hiện, số giờ hoặc ngày hoàn thành.
+Thời lượng yêu cầu theo bảng môn học: 10 tuần x 6 giờ/tuần/sinh viên.
+Mỗi sinh viên cần giải thích được toàn bộ kiến trúc, không chỉ phần mình làm.
+
+Thành viên 1: [họ tên, MSSV, lớp]
+Nhiệm vụ thực tế: [điền]
+Thành viên 2 (nếu có): [họ tên, MSSV, lớp]
+Nhiệm vụ thực tế: [điền]
+Thành viên 3 (nếu có): [họ tên, MSSV, lớp]
+Nhiệm vụ thực tế: [điền]
+
+Các nhóm công việc để phân công:
+A. Phân tích bài toán, use case, kiến trúc, BOM và wiring.
+B. Firmware, Wokwi, output và kết nối MQTT.
+C. Middleware, luật tự động, sự cố, lưu trữ, Telegram.
+D. Dashboard, điều khiển, CSV và phiếu in.
+E. Kiểm thử, bằng chứng, báo cáo, slide và demo.
+
+Khung nhật ký (chép thêm dòng theo từng buổi):
+Ngày | Thành viên | Công việc cụ thể | Giờ thực tế | File/commit/bằng chứng | Kết quả
+[ ]  | [ ]        | [ ]             | [ ]         | [ ]                    | [ ]
+
+Đối chiếu mốc theo kế hoạch môn học:
+Tuần 1: bài toán, use case, BOM, kiến trúc, phân công.
+Tuần 2: mô phỏng tầng vật lý chạy được.
+Tuần 3: firmware và bảng test input/xử lý/output.
+Tuần 4: MQTT uplink + downlink, topic và payload.
+Tuần 5: middleware xử lý và luật tự động.
+Tuần 6: application, điều khiển từ xa, đủ bốn tầng.
+Tuần 7: ít nhất hai luật và một tình huống bất thường.
+Tuần 8: tích hợp end-to-end hai chiều ổn định.
+Tuần 9: kiểm thử, sửa lỗi, chuẩn hóa tài liệu và video nháp.
+Tuần 10: regression, live demo, báo cáo và trả lời cá nhân.
+
+Đây là khung để đối chiếu, không chứng nhận nhóm đã thực hiện đủ số giờ.
