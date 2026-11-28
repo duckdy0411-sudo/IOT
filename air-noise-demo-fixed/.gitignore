@@ -1,5 +1,7 @@
 .pio
 node_modules/
+node-red/.config.*
+node-red/flows_cred.json
 .env
 .env.*
 !.env.example

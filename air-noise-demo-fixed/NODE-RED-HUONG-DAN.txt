@@ -1,0 +1,31 @@
+NOISEWATCH - NODE-RED
+
+1. Chạy npm ci nếu vừa nhận project. Chạy npm start tại thư mục project.
+2. Web: http://localhost:8000/ ; trình sửa flow: http://localhost:1880/
+3. Nếu server cũ còn chạy: bấm Khoi-dong-lai-NoiseWatch.vbs.
+4. Start Simulator trong từng project Wokwi N01 đến N04 như trước.
+
+Flow: MQTT In -> NoiseWatch Engine -> MQTT Out.
+Status theo dõi kết nối MQTT, chuyển trạng thái tới Engine.
+Engine là custom node viết bằng JavaScript, tái sử dụng Fleet/Engine,
+IncidentStore và API hiện có. Chưa tách từng luật thành các Function node.
+Node-RED quản lý vòng đời node và kết nối MQTT, không chạy server.cjs song song.
+Editor cho phép Deploy lại flow. Deploy sẽ khởi tạo lại runtime; trạm chờ mẫu mới.
+
+Giữ nguyên: ngưỡng từng trạm theo giờ VN; đỏ 15s mở sự cố, xanh 15s phục hồi;
+offline 30s; lệnh/ACK 10s; nhật ký JSONL, CSV, phiếu sự cố; mic laptop trong browser.
+Mic không gửi MQTT. Firmware và topic Wokwi không cần đổi.
+
+Flow: node-red/flows.json; custom node: node-red/nodes/noisewatch.js và .html;
+runtime nghiệp vụ/API: middleware/node-red-runtime.cjs;
+khởi động: middleware/node-red.cjs.
+Sau khi sửa flow, bấm Deploy; lưu bản flows.json để nộp bài.
+Không chạy npm run start:legacy cùng lúc (chỉ dùng để quay về bản cũ).
+
+Kiểm tra: chọn trạm, xem mẫu và bộ đếm tăng; đặt Xanh/Vàng/Đỏ và xem ACK;
+giữ Đỏ 15s, Xanh 15s; xuất CSV; stop simulator và chờ quá 30s.
+Nếu web không vào: kiểm tra terminal và cổng 8000. Editor dùng cổng riêng 1880.
+Chỉ có Wokwi chạy chưa đủ: phải chạy npm start để bật Node-RED và web.
+
+PPT/TXT giải thích trước đây mô tả middleware Node.js cũ; dùng hướng dẫn này
+cho phiên bản Node-RED. Node-RED vẫn chạy trên nền Node.js.

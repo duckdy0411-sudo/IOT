@@ -10,7 +10,7 @@ if ($listener -and $Restart) {
     }
     foreach ($serverId in @($listener.OwningProcess | Sort-Object -Unique)) {
         $process = Get-CimInstance Win32_Process -Filter "ProcessId=$serverId"
-        if ($process.Name -ne 'node.exe' -or $process.CommandLine -notmatch 'middleware[/\\]server\.cjs') {
+        if ($process.Name -ne 'node.exe' -or $process.CommandLine -notmatch 'middleware[/\\](?:server|node-red)\.cjs') {
             throw 'The listener is not the NoiseWatch Node server. Stop it in its own terminal.'
         }
         Stop-Process -Id $serverId -ErrorAction Stop
@@ -27,7 +27,7 @@ if (-not $listener) {
     if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules/mqtt'))) {
         throw 'Run npm install in the project folder first.'
     }
-    $arguments = '"' + (Join-Path $PSScriptRoot 'middleware/server.cjs') + '"'
+    $arguments = '"' + (Join-Path $PSScriptRoot 'middleware/node-red.cjs') + '"'
     $env:PORT = [string]$Port
     $logDirectory = Join-Path $PSScriptRoot 'tmp'
     New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null

@@ -6,9 +6,10 @@
     "node": ">=22.11.0"
   },
   "scripts": {
-    "start": "node middleware/server.cjs",
+    "start": "node middleware/node-red.cjs",
     "test": "node --test tests/*.test.cjs",
     "test:mqtt": "node tests/fleet-integration.cjs",
+    "test:node-red": "node tests/node-red-integration.cjs",
     "sync:stations": "node tools/sync-stations.cjs",
     "device:demo": "node tools/device-demo.cjs",
     "telegram:chats": "node tools/telegram-chats.cjs",
@@ -16,9 +17,11 @@
     "verify:n01": "node tools/verify-wokwi.cjs",
     "verify:four": "node tools/verify-fleet-wokwi.cjs",
     "verify:mic": "node tools/verify-mic.cjs",
-    "verify:telegram": "node tools/verify-telegram-n01.cjs"
+    "verify:telegram": "node tools/verify-telegram-n01.cjs",
+    "start:legacy": "node middleware/server.cjs"
   },
   "dependencies": {
-    "mqtt": "^5.0.0"
+    "mqtt": "^5.0.0",
+    "node-red": "5.0.10"
   }
 }

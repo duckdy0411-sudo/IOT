@@ -1,0 +1,87 @@
+[
+  {
+    "id": "noisewatch",
+    "type": "tab",
+    "label": "NoiseWatch • MQTT → xử lý → Web"
+  },
+  {
+    "id": "broker",
+    "type": "mqtt-broker",
+    "name": "HiveMQ",
+    "broker": "${MQTT_HOST}",
+    "port": "${MQTT_PORT}",
+    "clientid": "",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "input",
+    "type": "mqtt in",
+    "z": "noisewatch",
+    "name": "Số đo và ACK 4 trạm",
+    "topic": "${NOISEWATCH_TOPIC}",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "broker",
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "engine"
+      ]
+    ]
+  },
+  {
+    "id": "status",
+    "type": "status",
+    "z": "noisewatch",
+    "name": "Kết nối MQTT",
+    "scope": [
+      "input"
+    ],
+    "x": 180,
+    "y": 200,
+    "wires": [
+      [
+        "engine"
+      ]
+    ]
+  },
+  {
+    "id": "engine",
+    "type": "noisewatch-engine",
+    "z": "noisewatch",
+    "name": "Ngưỡng • sự cố • ACK • lưu file • API",
+    "x": 530,
+    "y": 140,
+    "wires": [
+      [
+        "output"
+      ]
+    ]
+  },
+  {
+    "id": "output",
+    "type": "mqtt out",
+    "z": "noisewatch",
+    "name": "Lệnh về đúng ESP32",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker",
+    "x": 900,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "comment",
+    "type": "comment",
+    "z": "noisewatch",
+    "name": "Web localhost:8000 | Mic chạy trong browser | Không chạy server.cjs cùng lúc",
+    "x": 480,
+    "y": 60,
+    "wires": []
+  }
+]
